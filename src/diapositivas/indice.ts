@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react'
 import Portada from './Portada'
 import Modalidades from './Modalidades'
+import Diagrama from './Diagrama'
 
 export type Diapositiva = {
   id: string
@@ -11,4 +12,5 @@ export type Diapositiva = {
 export const diapositivas = [
   { id: 'portada', pasos: 1, componente: Portada },
   { id: 'modalidades', pasos: 1, componente: Modalidades },
+  { id: 'diagrama', pasos: 1, componente: Diagrama },
 ] satisfies Diapositiva[]
