@@ -1,3 +1,6 @@
+import { diapositivas } from './diapositivas/indice'
+import Visor from './presentacion/Visor'
+
 export default function App() {
-  return null
+  return <Visor diapositivas={diapositivas} />
 }
