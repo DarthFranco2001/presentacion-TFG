@@ -4,10 +4,16 @@ import { mover } from './navegacion'
 import Icono from './Icono'
 import './visor.css'
 
+const temas = {
+  oscuro: { siguiente: 'claro', accion: 'Usar tema claro', icono: 'sol' },
+  claro: { siguiente: 'daltonismo', accion: 'Usar tema para daltonismo', icono: 'contraste' },
+  daltonismo: { siguiente: 'oscuro', accion: 'Usar tema oscuro', icono: 'luna' },
+} as const
+
 export default function Visor({ diapositivas }: { diapositivas: readonly Diapositiva[] }) {
   const marco = useRef<HTMLElement>(null)
   const [posicion, situar] = useState({ indice: 0, paso: 0 })
-  const [temaClaro, cambiarTemaClaro] = useState(false)
+  const [tema, cambiarTema] = useState<keyof typeof temas>('oscuro')
   const [completa, marcarCompleta] = useState(false)
   const [barraOculta, ocultarBarra] = useState(false)
   const [aviso, avisar] = useState('')
@@ -77,10 +83,10 @@ export default function Visor({ diapositivas }: { diapositivas: readonly Diaposi
   const { indice, paso } = posicion
   const { componente: Contenido, id, pasos } = diapositivas[indice]
   const mostrarFlechas = diapositivas.length > 1 || pasos > 1
-  const accionTema = temaClaro ? 'Usar tema oscuro' : 'Usar tema claro'
+  const controlTema = temas[tema]
   const accionPantalla = completa ? 'Salir de pantalla completa' : 'Pantalla completa'
   return (
-    <main className="visor" data-tema={temaClaro ? 'claro' : 'oscuro'} ref={marco}>
+    <main className="visor" data-tema={tema} ref={marco}>
       <div className="lienzo">
         <Contenido key={id} paso={paso} />
         <nav className="controles" data-oculta={completa && barraOculta} aria-label="Controles de presentación">
@@ -100,8 +106,8 @@ export default function Visor({ diapositivas }: { diapositivas: readonly Diaposi
             </div>
           )}
           <div className="grupo">
-            <button aria-label={accionTema} title={accionTema} onClick={() => cambiarTemaClaro(actual => !actual)}>
-              <Icono nombre={temaClaro ? 'luna' : 'sol'} />
+            <button aria-label={controlTema.accion} title={controlTema.accion} onClick={() => cambiarTema(actual => temas[actual].siguiente)}>
+              <Icono nombre={controlTema.icono} />
             </button>
             <button aria-label={accionPantalla} title={accionPantalla} onClick={alternarPantalla}>
               <Icono nombre={completa ? 'reducir' : 'ampliar'} />
