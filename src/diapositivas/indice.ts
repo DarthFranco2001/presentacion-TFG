@@ -14,5 +14,5 @@ export const diapositivas = [
   { id: 'portada', pasos: 1, componente: Portada },
   { id: 'modalidades', pasos: 1, componente: Modalidades },
   { id: 'diagrama', pasos: 1, componente: Diagrama },
-  { id: 'disposicion', pasos: 1, componente: Disposicion },
+  { id: 'disposicion', pasos: 6, componente: Disposicion },
 ] satisfies Diapositiva[]

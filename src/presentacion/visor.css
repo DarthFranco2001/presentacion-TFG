@@ -42,3 +42,42 @@ body { margin: 0; font-family: Inter, system-ui, sans-serif; }
 [data-tema="oscuro"] .tejido-oscuro,
 [data-tema="claro"] .tejido-claro,
 [data-tema="daltonismo"] .tejido-daltonismo { display: inline; }
+
+.frente-laser {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: emitir-pulso 480ms linear;
+}
+.huella-laser { animation: iluminar-tejido 680ms ease-out; }
+
+@keyframes emitir-pulso {
+  0% { opacity: 0; }
+  15% { opacity: .95; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(121px) scale(2.55, 3.2); }
+}
+@keyframes iluminar-tejido {
+  0% { opacity: .55; }
+  70% { opacity: 1; filter: brightness(1.15); }
+  100% { opacity: 1; filter: brightness(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .frente-laser, .huella-laser { animation: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .capa-fluencia { animation: mostrar-fluencia 360ms ease-out both; }
+}
+@keyframes mostrar-fluencia {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.volumen-absorcion { opacity: 0; }
+[data-absorcion="true"] .volumen-absorcion { opacity: 1; }
+[data-absorcion="true"] :is(.volumen-fluencia, .tejido) { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .volumen-fluencia, .volumen-absorcion, .tejido { transition: opacity 900ms ease-in-out; }
+}
+
+[data-presion="true"] .tejido { opacity: .15; }
