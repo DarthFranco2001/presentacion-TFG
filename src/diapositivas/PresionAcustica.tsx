@@ -38,7 +38,9 @@ export default function PresionAcustica({ recepcion }: { recepcion: boolean }) {
     <g>
       <svg x="160" y="0" width="640" height="570" overflow="hidden"
         viewBox={`${(fotograma % 8) * 320} ${Math.floor(fotograma / 8) * 285} 320 285`}>
-        <image href={atlas} width="2560" height="2280" onLoad={() => preparar(true)} />
+        <image className="ondas-signos" href={import.meta.env.BASE_URL + 'figuras/januspa/ondas-840-signos.png'}
+          width="2560" height="2280" />
+        <image className="ondas-color" href={atlas} width="2560" height="2280" onLoad={() => preparar(true)} />
       </svg>
       {recepcion && receptores.map(({ x, y, angulo, muestras }, i) => {
         const senal = muestras[fotograma]
@@ -70,8 +72,11 @@ export default function PresionAcustica({ recepcion }: { recepcion: boolean }) {
         <text fontSize="22">{fotograma === 0 ? 'Presión inicial' : 'Presión acústica'}</text>
         <text y="28" fontSize="18">p₀ = Γ H</text>
         <text y="55" fontSize="17">t = {(fotograma / 10).toFixed(1).replace('.', ',')} μs</text>
-        <circle cy="83" r="5" fill="#d7690d" /><text x="13" y="89" fontSize="16">Compresión (+)</text>
-        <circle cy="108" r="5" fill="#3194e0" /><text x="13" y="114" fontSize="16">Rarefacción (−)</text>
+        <g className="ondas-signos" fontSize="23" textAnchor="middle">
+          <text y="90">+</text><text y="115">−</text>
+        </g>
+        <circle className="ondas-color" cy="83" r="5" fill="#d7690d" /><text x="13" y="89" fontSize="16">Compresión (+)</text>
+        <circle className="ondas-color" cy="108" r="5" fill="#3194e0" /><text x="13" y="114" fontSize="16">Rarefacción (−)</text>
       </g>}
     </g>
   )

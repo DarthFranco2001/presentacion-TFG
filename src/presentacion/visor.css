@@ -81,3 +81,6 @@ body { margin: 0; font-family: Inter, system-ui, sans-serif; }
 }
 
 [data-presion="true"] .tejido { opacity: .15; }
+
+.ondas-signos, [data-tema="daltonismo"] .ondas-color { display: none; }
+[data-tema="daltonismo"] .ondas-signos { display: inline; }
