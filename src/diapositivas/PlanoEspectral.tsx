@@ -160,6 +160,27 @@ function Diferencias({t}: {t:number}) {
   </>
 }
 
+function Cono({ espacio }: { espacio: boolean }) {
+  // Direcciones de la figura cono-fondos-espectrales del capítulo 3.
+  const vectores: [Punto, string][] = [
+    [[76,249], '1'], [[152,203], '2'], [[234,135], '3'], [[264,64], 'N'],
+  ]
+  return <>
+    <path d={espacio ? 'M0 0H315V315H0Z' : 'M0 0L96.15 315H315V76.36Z'} className="azul" fill="currentColor" fillOpacity=".18"/>
+    {vectores.map(([p,n]) => <g key={n} className="azul">
+      <Flecha b={p} tinta="azul"/>
+      <text x={p[0]+6} y={-p[1]-9} transform="scale(1 -1)">𝜿<tspan dy="5" fontSize="13">{n}</tspan></text>
+    </g>)}
+    <g className="azul" fill="currentColor">
+      {[0,1,2].map(i => <circle key={i} cx={262+5*i} cy={118-12*i} r="1.9"/>)}
+    </g>
+    {!espacio && <>
+      <circle cx="236" cy="226" r="5" fill="currentColor"/>
+      <Nombre p={[250,236]} texto="𝐟"/>
+    </>}
+  </>
+}
+
 export default function PlanoEspectral({pagina,paso,eje}: {pagina:number;paso:number;eje:string}) {
   const t=useEtapa(paso)
   const transformacion=pagina===50 ? limitar(t) : pagina===48 ? limitar(t-4) : 0
@@ -173,6 +194,11 @@ export default function PlanoEspectral({pagina,paso,eje}: {pagina:number;paso:nu
         {pagina===48 && <Construccion t={t}/>}
         {(pagina===51 || pagina===52) && <Regiones t={t} libre={pagina===52}/>}
         {pagina===53 && <Diferencias t={t}/>}
+        {(pagina===55 || pagina===56 || pagina===57) && <Cono espacio={pagina!==55}/>}
+        {pagina===57 && <>
+          <Flecha b={[294,32]} tinta="oro"/>
+          <Nombre p={[314,32]} tinta="oro" texto="𝜿ₘ"/>
+        </>}
       </g>
       {pagina===48 && t>5 && <g opacity={limitar(t-5)}>
         <path d={`M0 ${total[1]*y}H${total[0]*x}V0`} stroke="currentColor" strokeDasharray="5 5" fill="none"/>

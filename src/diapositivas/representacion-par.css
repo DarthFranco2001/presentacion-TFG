@@ -38,3 +38,4 @@
 @media (prefers-reduced-motion: no-preference) {
   .desarrollo-par { animation: entrada-voxel .4s both; }
 }
+.llave-cono { display: inline-block; vertical-align: middle; font-size: 2em; transform: scaleY(2.35); }

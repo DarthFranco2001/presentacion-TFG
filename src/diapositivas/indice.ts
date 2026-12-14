@@ -45,6 +45,10 @@ import Observaciones from './Observaciones'
 import FormulacionDeteccion from './FormulacionDeteccion'
 import Fibras from './Fibras'
 import CriterioFibras from './CriterioFibras'
+import CriterioConico from './CriterioConico'
+import EspacioGenerado from './EspacioGenerado'
+import ConoFondos from './ConoFondos'
+import GeometriaEspectral from './GeometriaEspectral'
 import IdentificabilidadPar from './IdentificabilidadPar'
 import Instancias from './Instancias'
 import DeteccionBinaria from './DeteccionBinaria'
@@ -126,6 +130,10 @@ export const diapositivas = [
   { id: 'regiones-par', pasos: 4, componente: RegionesPar },
   { id: 'libre-combinacion', pasos: 3, componente: LibreCombinacion },
   { id: 'diferencias-fondos', pasos: 5, componente: DiferenciasFondos },
+  { id: 'geometria-espectral', pasos: 1, componente: GeometriaEspectral },
+  { id: 'cono-fondos', pasos: 1, componente: ConoFondos },
+  { id: 'espacio-generado', pasos: 1, componente: EspacioGenerado },
+  { id: 'criterio-conico', pasos: 1, componente: CriterioConico },
   { id: 'referencias', pasos: 1, componente: PortadaReferencias },
   ...bibliografia,
 ] satisfies Diapositiva[]
