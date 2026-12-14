@@ -1,0 +1,36 @@
+.resumen-sim {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4cqw;
+}
+.resumen-sim > div {
+  width: 28cqw;
+  position: relative;
+  display: grid;
+  grid-template-rows: 4cqw 23cqw 3cqw;
+  align-items: center;
+  font-size: 1.9cqw;
+}
+.resumen-sim[data-etapa="0"] > div { width: 40cqw; grid-template-rows: 4cqw 30cqw; }
+.resumen-sim[data-etapa="1"] > div { width: 38cqw; }
+.resumen-sim > div + div::before {
+  content: '→';
+  position: absolute;
+  left: -4cqw;
+  width: 4cqw;
+  font-size: 3.3cqw;
+  color: var(--secundario);
+}
+.resumen-sim .volumenes { grid-row: 2/-1; }
+.resumen-sim .volumenes canvas { height: 23cqw; }
+.resumen-sim[data-etapa="0"] .volumenes canvas { height: 27cqw; }
+.resumen-sim .nombres { line-height: 3cqw; font-weight: 400; font-size: 1.9cqw; }
+.resumen-sim .espectros { display: grid; justify-items: center; gap: 1.4cqw; }
+.resumen-sim .leyenda-espectros { gap: 1cqw; font-size: 1.45cqw; }
+.resumen-sim .leyenda-espectros span { gap: .25cqw; }
+.resumen-sim .leyenda-espectros svg { width: 1.8cqw; }
+.resumen-sim .grafico-espectros { width: 100%; }
+.transporte-sim { height: 23cqw; overflow: hidden; }
+.transporte-sim > svg { width: 100% !important; height: 100% !important; }
+.niveles-snr { font-size: 4.4cqw; font-weight: 600; }

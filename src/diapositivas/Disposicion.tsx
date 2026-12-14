@@ -20,10 +20,10 @@ function Bloque({ x, y, z, ancho, largo, alto, tejido = false }: {
   </g>
 }
 
-export default function Disposicion({ paso }: { paso: number }) {
+export default function Disposicion({ paso, compacto = false }: { paso: number; compacto?: boolean }) {
   const absorcion = paso === 3
   return (
-    <svg data-absorcion={absorcion} data-presion={paso === 4} viewBox="0 0 960 570" role="img" aria-labelledby="titulo-disposicion" style={{ width: '100%', height: '89%', color: 'var(--texto)' }}>
+    <svg data-absorcion={absorcion} data-presion={paso === 4} viewBox={compacto ? "250 22 460 540" : "0 0 960 570"} role="img" aria-labelledby="titulo-disposicion" style={{ width: '100%', height: '89%', color: 'var(--texto)' }}>
       <title id="titulo-disposicion">Tejido con un emisor láser circular sobre su cara superior{paso === 4 && '. La expansión termoelástica genera presión inicial y las ondas se propagan desde las regiones absorbentes.'}{absorcion && '. Energía absorbida por unidad de volumen, calculada como la fluencia por el coeficiente de absorción local.'}{paso === 2 && '. La fluencia simulada a 840 nm se revela desde la superficie hasta el fondo del tejido.'}{paso === 1 && '. El pulso ilumina toda la cara superior del tejido.'}</title>
       <Bloque x={-6.4} y={-6.4} z={0} ancho={12.8} largo={12.8} alto={12.8} tejido />
       {(['oscuro', 'claro', 'daltonismo'] as const).map(tema => (
@@ -67,7 +67,7 @@ export default function Disposicion({ paso }: { paso: number }) {
           </g>
           <image className="volumen-absorcion" x="279" y="128.6" width="402" height="410"
             href={import.meta.env.BASE_URL + 'figuras/januspa/absorcion-840-volumen.png'} />
-          <g transform="translate(738 280)" fill="currentColor">
+          <g display={compacto ? "none" : undefined} transform="translate(738 280)" fill="currentColor">
             <text x="78" textAnchor="middle" fontSize="22">
               <tspan x="78" y="-28">{absorcion ? 'Energía absorbida' : 'Fluencia'}</tspan>
               <tspan x="78" y="0" fontSize="19">{absorcion ? '(kJ/m³)' : '(J/m²)'}</tspan>
@@ -84,11 +84,11 @@ export default function Disposicion({ paso }: { paso: number }) {
         <path d="M402 63a78 22 0 0 0 156 0v16a78 22 0 0 1-156 0Z" fill="#657580" />
         <ellipse cx="480" cy="63" rx="78" ry="22" fill="#b7c0c6" />
       </g>
-      <g fill="none" stroke="currentColor" opacity=".65">
+      <g display={compacto ? "none" : undefined} fill="none" stroke="currentColor" opacity=".65">
         <path d="M567 68h105" />
         <path d="M256 259h30l23-25" />
       </g>
-      <g fill="currentColor" fontSize="23">
+      <g display={compacto ? "none" : undefined} fill="currentColor" fontSize="23">
         <text x="684" y="76">Emisor láser</text>
         <text x="244" y="267" textAnchor="end">Tejido</text>
       </g>

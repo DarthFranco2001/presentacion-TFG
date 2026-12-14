@@ -160,7 +160,7 @@ const catalogo = {
   },
   Analisis: {
     autor: 'F. Castro Chaves', titulo: 'Formulación del problema de detección e identificabilidad del par y de las operaciones algebraicas',
-    detalle: 'Desarrollo propio del TFG, cap. 3, §§ 3.1–3.3 · Resultados 1–6 y 8–12, 16, 18 y 19 · Márgenes y oscilación del fondo',
+    detalle: 'Desarrollo propio del TFG, cap. 3, §§ 3.1–3.3 · Resultados 1–6 y 8–12, 16 y 18–20 · Márgenes y oscilación del fondo',
   },
   Tu: {
     autor: 'L. W. Tu (2011)', titulo: 'An Introduction to Manifolds',
@@ -239,6 +239,18 @@ const porDiapositiva: Record<string, Citas | ((paso: number) => Citas)> = {
   'producto-libre': ['Analisis'],
   'margenes-separacion': ['Analisis'],
   'respuesta-concentracion': ['Analisis'],
+  estadisticos: ['Detectores'],
+  'calibracion-umbrales': ['Janus','Detectores'],
+  'criterios-seleccion': ['Detectores'],
+  'resumen-simulacion': paso => {
+    if (paso === 0) return ['Janus','Murray','Kruger','Oro']
+    if (paso === 4) return []
+    const fuentes: Fuente[] = ['Janus','Jacques','Prahl','Agua','Lipidos','Bosschaart']
+    if (paso >= 2) fuentes.push('MCML')
+    if (paso === 3) fuentes.push('Cox')
+    return fuentes
+  },
+  'variacion-fluencia': ['Analisis'],
   'critica-cociente': ['Analisis'],
   'derivada-cociente': ['Analisis','Lasphys'],
   'critica-resta': ['Analisis'],

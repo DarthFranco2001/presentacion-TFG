@@ -1,37 +1,62 @@
-import { Flecha } from './PlanoEspectral'
-import { Distancia, Fraccion, Intervalo, Pagina } from './GraficasConcentracion'
+import { Fraccion, Pagina } from './GraficasConcentracion'
 
-export default function VariacionFluencia({paso}:{paso:number}) {
-  // Intervalos ilustrativos Q₀=[1,2], Q₁=[3,4]. Cada extremo se escala por r₋ o r₊.
-  const delta = [0,.12,.32,.32][paso]
-  const bajo = 1-delta
-  const alto = 1+delta
-  const x = (q:number)=>12+78*q
-  const a = x(2*alto), b = x(3*bajo)
-  return <Pagina titulo="Resultado 20 · Variaciones de la fluencia óptica" nota="Cada razón intrínseca puede combinarse con cualquier razón de fluencias del intervalo común.">
-    <div className="columnas-c">
+// Mismos intervalos de absorción y misma escala en ambos ejemplos.
+function Margen({ variacion }: { variacion: number }) {
+  const menor = 1 - variacion
+  const mayor = 1 + variacion
+  const izquierda = 160 * mayor
+  const derecha = 280 * menor
+  const titulo = variacion ? 'Fluencia variable' : 'Fluencia común (ρ = 1)'
+  return <div>
+    <h2>{titulo}</h2>
+    <svg viewBox="0 0 460 110" role="img" aria-label={titulo + (variacion ? ', margen reducido' : ', margen amplio')}>
+      <path d="M12 52H447l-7-5m7 5-7 5" fill="none" stroke="currentColor" opacity=".55"/>
+      <g className="azul">
+        <text x={(60*menor+izquierda)/2} y="32">Sin oro</text>
+        <rect x={60*menor} y="45" width={izquierda-60*menor} height="14" fill="currentColor"/>
+      </g>
+      <g className="oro">
+        <text x={(derecha+360*mayor)/2} y="32">Con oro</text>
+        <rect x={derecha} y="45" width={360*mayor-derecha} height="14" fill="currentColor"/>
+      </g>
+      {[
+        { x: izquierda, lado: -1, color: 'azul', etiqueta: variacion ? 'r₊ sup Q₀' : 'sup Q₀' },
+        { x: derecha, lado: 1, color: 'oro', etiqueta: variacion ? 'r₋ inf Q₁' : 'inf Q₁' },
+      ].map(({ x, lado, color, etiqueta }) => (
+        <g key={color} className={color}>
+          <path d={`M${x} 52l${lado*25} 24h${lado*16}`} fill="none" stroke="currentColor" strokeWidth="1.8"/>
+          <circle cx={x} cy="52" r="5" fill="currentColor" stroke="var(--fondo)" strokeWidth="2"/>
+          <text x={x+lado*49} y="82" textAnchor={lado<0 ? 'end' : 'start'}>{etiqueta}</text>
+        </g>
+      ))}
+      <path d={`M${izquierda} 64v11H${derecha}V64`} fill="none" stroke="currentColor" strokeWidth="1.6"/>
+      <text x={(izquierda+derecha)/2} y="99">Margen</text>
+    </svg>
+  </div>
+}
+
+export default function VariacionFluencia() {
+  return <Pagina titulo="Resultado 20 · ¿Cuánto puede variar la fluencia?"
+    nota="Caso ascendente · Cada cociente de absorción admite cualquier razón de fluencias del intervalo">
+    <div className="columnas-c variacion-fluencia">
       <div>
-        <div role="math">ρ<sub>i</sub> ≔ <Fraccion arriba="ϕᵢ(λ₁)" abajo="ϕᵢ(λ₂)"/> ∈ [r<sub>−</sub>, r<sub>+</sub>]</div>
-        {paso<3 ? <p className="detalle-c">Q₀ y Q₁ reúnen las razones de absorción sin el cromóforo y con él, respectivamente.</p> :
-          <div className="entrada-c">
-            <div role="math"><i>M</i><span className="indices-voxel"><span>↑</span><span>⊘</span></span> = <span className="oro">r<sub>−</sub> inf Q₁</span> − <span className="azul">r<sub>+</sub> sup Q₀</span></div>
-            <p className="detalle-c">El margen ascendente es positivo si y solo si</p>
-            <div role="math"><span className="oro">r<sub>−</sub> inf Q₁</span> &gt; <span className="azul">r<sub>+</sub> sup Q₀</span></div>
-          </div>}
+        <div role="math">
+          <i>ρ<sub>i</sub></i> = <Fraccion arriba={<>φ<sub>i</sub>(λ₁)</>} abajo={<>φ<sub>i</sub>(λ₂)</>}/> ∈ [<i>r</i><sub>−</sub>, <i>r</i><sub>+</sub>]
+        </div>
+        <div role="math" className="criterio-fluencia">
+          <span><Fraccion arriba={<i>r<sub>+</sub></i>} abajo={<i>r<sub>−</sub></i>}/><small>Variación de fluencia</small></span>
+          &lt;
+          <span><Fraccion arriba={<>inf <i className="oro">Q₁</i></>} abajo={<>sup <i className="azul">Q₀</i></>}/><small>Separación espectral</small></span>
+        </div>
+        <p className="detalle-c">
+          La separación espectral entre los tejidos con y sin oro debe superar la variabilidad de la razón de fluencias.
+        </p>
       </div>
-      <div>
-        <h2>{['Razón de fluencias fija','El margen se reduce','Las clases se solapan','Se pierde el margen positivo'][paso]}</h2>
-        <svg viewBox="0 0 460 252" role="img" aria-label="Al variar la razón de fluencias, los intervalos de ausencia y presencia se ensanchan y llegan a solaparse.">
-          <Flecha a={[10,122]} b={[450,122]} fina/>
-          <Intervalo izquierda={x(bajo)} derecha={a} y={70} color="azul" nombre="Ausencia"/>
-          <Intervalo izquierda={b} derecha={x(4*alto)} y={183} color="oro" nombre="Presencia"/>
-          <rect className="movil-c azul" x={a} y="73" width="2" height="66" fill="currentColor"/>
-          <rect className="movil-c oro" x={b} y="105" width="2" height="73" fill="currentColor"/>
-          {a<b ? <Distancia key={paso} a={a} b={b} y={122} nombre="M↑"/> :
-            <rect className="medida-c" x={b} y="73" width={a-b} height="106" fill="currentColor" opacity=".14"/>}
-          <text y="237" x="230">Cociente de presiones</text>
-        </svg>
+      <div className="margenes-fluencia">
+        <Margen variacion={0}/>
+        <Margen variacion={.18}/>
       </div>
     </div>
+    <div className="pie-critica">Cuanto mayor sea la separación espectral, mayor será la variación de fluencia tolerable.</div>
   </Pagina>
 }

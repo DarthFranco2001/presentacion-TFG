@@ -1,4 +1,4 @@
-import { createElement, type ComponentType } from 'react'
+import { createElement, lazy, type ComponentType } from 'react'
 import Portada from './Portada'
 import ImagenesBiomedicas from './ImagenesBiomedicas'
 import Modalidades from './Modalidades'
@@ -47,6 +47,8 @@ import { SumaLibre, RestaLibre, ProductoLibre } from './CondicionesLibres'
 import FibrasOperaciones from './FibrasOperaciones'
 import HerenciaColisiones from './HerenciaColisiones'
 import RespuestaConcentracion from './RespuestaConcentracion'
+import PasoPractica from './PasoPractica'
+import VariacionFluencia from './VariacionFluencia'
 import CriticaCociente from './CriticaCociente'
 import DerivadaCociente from './DerivadaCociente'
 import CriticaResta from './CriticaResta'
@@ -78,6 +80,12 @@ export type Diapositiva = {
   pasos: number // Número de estados visibles, incluido el inicial.
   componente: ComponentType<{ paso: number }>
 }
+
+const PesoGlobal = lazy(() => import('./simulacion/PesoGlobal'))
+const Umbrales = lazy(() => import('./simulacion/Umbrales'))
+const CriteriosSeleccion = lazy(() => import('./simulacion/CriteriosSeleccion'))
+const Estadisticos = lazy(() => import('./simulacion/Estadisticos'))
+const ResumenSimulacion = lazy(() => import('./simulacion/ResumenSimulacion'))
 
 const porPagina = 5
 const bibliografia = Array.from({ length: Math.ceil(claves.length / porPagina) }, (_, pagina) => {
@@ -161,6 +169,13 @@ export const diapositivas = [
   { id: 'critica-resta', pasos: 5, componente: CriticaResta },
   { id: 'derivada-cociente', pasos: 3, componente: DerivadaCociente },
   { id: 'critica-cociente', pasos: 4, componente: CriticaCociente },
+  { id: 'variacion-fluencia', pasos: 1, componente: VariacionFluencia },
+  { id: 'paso-practica', pasos: 1, componente: PasoPractica },
+  { id: 'resumen-simulacion', pasos: 5, componente: ResumenSimulacion },
+  { id: 'estadisticos', pasos: 1, componente: Estadisticos },
+  { id: 'peso-global', pasos: 1, componente: PesoGlobal },
+  { id: 'calibracion-umbrales', pasos: 1, componente: Umbrales },
+  { id: 'criterios-seleccion', pasos: 1, componente: CriteriosSeleccion },
   { id: 'referencias', pasos: 1, componente: PortadaReferencias },
   ...bibliografia,
 ] satisfies Diapositiva[]

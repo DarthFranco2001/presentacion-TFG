@@ -1,0 +1,7 @@
+.peso-global { display: grid; place-items: center; }
+.peso-global .formula { font: 3.15cqw/1.45 math, serif; white-space: nowrap; }
+.peso-global :is(sub,sup) { font-size: .63em; }
+.minimo-peso { display: inline-grid; vertical-align: middle; line-height: 1.1; margin-right: .45em; }
+.minimo-peso small { font-size: .68em; }
+.radical-peso { border-top: .06em solid; }
+.peso-global .fraccion-c > span { padding: .15em .2em; }

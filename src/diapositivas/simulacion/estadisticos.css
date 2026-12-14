@@ -1,0 +1,21 @@
+.sim .estadisticos { display: grid; gap: 3cqw; margin-top: 4cqw; }
+.estadisticos [role="math"] { font: 2.75cqw/1.3 math, serif; white-space: nowrap; }
+.estadisticos sub { font-size: .63em; }
+.indices-est, .suma-est {
+  display: inline-grid;
+  vertical-align: middle;
+  line-height: 1.05;
+  margin-right: .16em;
+}
+.indices-est { font-size: .62em; text-align: left; gap: .24em; }
+.suma-est { font-size: 1.35em; margin-left: .28em; }
+.suma-est i { font-size: .45em; }
+.estadisticos .fraccion-c { margin-left: .3em; }
+.corchetes-est { display: inline-block; vertical-align: middle; border-inline: .06em solid; margin-left: .2em; }
+.corchetes-est::before, .corchetes-est::after {
+  content: '';
+  display: block;
+  height: .06em;
+  background: linear-gradient(to right,currentColor .3em,transparent .3em calc(100% - .3em),currentColor calc(100% - .3em));
+}
+.corchetes-est .fraccion-c { margin: .12em .28em; }

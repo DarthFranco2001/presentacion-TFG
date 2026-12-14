@@ -1,0 +1,14 @@
+.criterios-seleccion {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 4cqw;
+}
+.criterios-seleccion section + section {
+  border-left: 1px solid color-mix(in srgb, currentColor 26%, transparent);
+}
+.criterios-seleccion h2 { margin-bottom: 2.4cqw; font-size: 2.7cqw; }
+.criterios-seleccion [role="math"] { font: 2.85cqw/1.55 math, serif; margin: 1.3cqw 0 2.1cqw; }
+.criterios-seleccion [role="math"]:last-child { margin-bottom: 0; }
+.criterios-seleccion :is(sub,sup) { font-size: .62em; }
+.criterios-seleccion p { max-width: 39cqw; font-size: 1.85cqw; color: var(--secundario); }

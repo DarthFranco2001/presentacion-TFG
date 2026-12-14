@@ -58,7 +58,7 @@ function SumatoriaAbsorcion({ desarrollada }: { desarrollada: boolean }) {
   )
 }
 
-function GraficoEspectros() {
+export function GraficoEspectros({ compacto = false }: { compacto?: boolean }) {
   return (
     <>
       <div className="leyenda-espectros">
@@ -70,7 +70,17 @@ function GraficoEspectros() {
           </span>
         ))}
       </div>
-      <svg className="grafico-espectros" viewBox="0 0 1000 350" role="img" aria-labelledby="descripcion-espectros">
+      {compacto ? <svg className="grafico-espectros" viewBox="0 0 340 190" role="img" aria-label="Absorción en escala logarítmica de 680 a 970 nm">
+        <path d="M30 6V154H324" fill="none" stroke="currentColor"/>
+        <text x="0" y="0" transform="translate(18 80) rotate(-90)" textAnchor="middle">μₐ (m⁻¹)</text>
+        <text x="30" y="178">680</text>
+        <text x="177" y="178" textAnchor="middle">λ (nm)</text>
+        <text x="324" y="178" textAnchor="end">970</text>
+        {curvas.map(({ nombre, valores, trazo, clase }) => (
+          <polyline key={nombre} className={clase} fill="none" strokeWidth="2.8"
+            strokeDasharray={trazo} points={valores.map((mu, i) => (34+i)+','+(10+35*(3-Math.log10(mu)))).join(' ')} />
+        ))}
+      </svg> : <svg className="grafico-espectros" viewBox="0 0 1000 350" role="img" aria-labelledby="descripcion-espectros">
         <title id="descripcion-espectros">Contribuciones de absorción de 680 a 970 nm en escala logarítmica. Hemoglobina desoxigenada y oxigenada a las concentraciones del modelo, agua y lípidos sin ponderación tisular.</title>
         {[0.1, 1, 10, 100, 1000].map(valor => (
           <g key={valor}>
@@ -90,7 +100,7 @@ function GraficoEspectros() {
           <polyline key={nombre} className={clase} fill="none" strokeWidth="3"
             strokeDasharray={trazo} points={valores.map((mu, i) => `${x(680 + i)},${y(mu)}`).join(' ')} />
         ))}
-      </svg>
+      </svg>}
     </>
   )
 }
