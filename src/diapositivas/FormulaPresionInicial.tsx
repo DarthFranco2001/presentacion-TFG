@@ -1,30 +1,34 @@
 import FormulaPresion from './FormulaPresion'
-import { MarcoTejido, TejidoReferencia } from './TejidoReferencia'
 
-const figuras = import.meta.env.BASE_URL + 'figuras/januspa/'
-
-export default function FormulaPresionInicial({ paso }: { paso: number }) {
-  const resaltar = paso === 1
+export default function FormulaPresionInicial() {
   return (
-    <section className="portada" style={{ textAlign: 'center', alignContent: 'start', paddingTop: '5cqw' }}>
-      <FormulaPresion activo={resaltar ? 'presion' : undefined} />
-      {resaltar && <div style={{ display: 'flex', justifyContent: 'center', gap: '7cqw', marginTop: '2cqw' }}>
-        {[false, true].map(presion => (
-          <figure key={String(presion)} style={{ margin: 0 }}>
-            <svg viewBox="259 110 442 446" role="img" aria-label={presion ? 'Distribución de presión inicial' : 'Tejido de referencia'}
-              style={{ display: 'block', width: '27cqw' }}>
-              <MarcoTejido />
-              {presion ? (
-                // En esta simulación Γ = 1: H y P₀ tienen la misma distribución normalizada.
-                <image x="279" y="128.6" width="402" height="410" href={figuras + 'absorcion-840-volumen.png'} />
-              ) : <TejidoReferencia />}
-            </svg>
-            <figcaption style={{ marginTop: '.65cqw', fontSize: '2.1cqw' }}>
-              {presion ? 'Presión inicial (kPa)' : 'Tejido'}
-            </figcaption>
-          </figure>
-        ))}
-      </div>}
+    <section className="portada diagrama-presion" aria-label="Origen de la presión inicial">
+      <div className="flujo-presion">
+        <svg viewBox="0 0 760 456" aria-hidden="true" className="conexiones-presion">
+          <defs>
+            <marker id="flecha-presion" orient="auto" markerUnits="userSpaceOnUse"
+              markerWidth="13" markerHeight="11" refX="12" refY="5.5">
+              <path d="M0 0 12 5.5 0 11Z" fill="currentColor" />
+            </marker>
+          </defs>
+          <g fill="none" stroke="currentColor" strokeWidth="1.8" markerEnd="url(#flecha-presion)">
+            <path d="M380 50V80" />
+            <path d="M380 130V151H180V175" />
+            <path d="M380 151H580V175" />
+            <path d="M180 231V253H580V231" markerEnd="none" />
+            <path d="M380 253V277" />
+            <path d="M380 327V359" />
+          </g>
+        </svg>
+        <div className="bloque-presion">Tejido en equilibrio</div>
+        <div className="bloque-presion">Los fotones alteran el equilibrio</div>
+        <div className="leyes-presion">
+          <div className="bloque-presion">Leyes físicas</div>
+          <div className="bloque-presion">Leyes de conservación</div>
+        </div>
+        <div className="bloque-presion">Confinamiento térmico y mecánico</div>
+        <FormulaPresion />
+      </div>
     </section>
   )
 }

@@ -2,6 +2,7 @@ import type { ComponentType } from 'react'
 import Portada from './Portada'
 import ImagenesBiomedicas from './ImagenesBiomedicas'
 import Modalidades from './Modalidades'
+import Preguntas, { PreguntasUso } from './Preguntas'
 import EfectoFotoacustico from './EfectoFotoacustico'
 import Disposicion from './Disposicion'
 import ExperimentoMental from './ExperimentoMental'
@@ -18,6 +19,9 @@ import EspectrosAbsorcion from './EspectrosAbsorcion'
 
 import Fluencia, { pasosFluencia } from './Fluencia'
 
+import PresionInicial from './PresionInicial'
+import VasosPalmares from './VasosPalmares'
+
 export type Diapositiva = {
   id: string
   pasos: number // Número de estados visibles, incluido el inicial.
@@ -28,6 +32,7 @@ export const diapositivas = [
   { id: 'portada', pasos: 1, componente: Portada },
   { id: 'imagenes-biomedicas', pasos: 1, componente: ImagenesBiomedicas },
   { id: 'modalidades', pasos: 1, componente: Modalidades },
+  { id: 'preguntas', pasos: 1, componente: Preguntas },
   { id: 'efecto-fotoacustico', pasos: 1, componente: EfectoFotoacustico },
   { id: 'disposicion', pasos: 5, componente: Disposicion },
   { id: 'experimento-mental', pasos: 1, componente: ExperimentoMental },
@@ -36,8 +41,11 @@ export const diapositivas = [
   { id: 'arreglo-transductores', pasos: 1, componente: ArregloTransductores },
   { id: 'reconstruccion', pasos: 2, componente: Reconstruccion },
   { id: 'ecuacion-presion-inicial', pasos: 1, componente: EcuacionPresionInicial },
-  { id: 'formula-presion-inicial', pasos: 2, componente: FormulaPresionInicial },
+  { id: 'formula-presion-inicial', pasos: 1, componente: FormulaPresionInicial },
   { id: 'gruneisen', pasos: 1, componente: Gruneisen },
   { id: 'espectros-absorcion', pasos: 1, componente: EspectrosAbsorcion },
   { id: 'fluencia', pasos: pasosFluencia, componente: Fluencia },
+  { id: 'presion-inicial', pasos: 1, componente: PresionInicial },
+  { id: 'preguntas-uso', pasos: 1, componente: PreguntasUso },
+  { id: 'vasos-palmares', pasos: 1, componente: VasosPalmares },
 ] satisfies Diapositiva[]
