@@ -1,0 +1,19 @@
+.ejemplo-guia {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+  --vasos: 355 80%;
+  --tumor: 205 58%;
+  --oro: 44 100%;
+}
+[data-tema="claro"] .ejemplo-guia { --tumor: 24 55%; }
+[data-tema="daltonismo"] .ejemplo-guia { --vasos: 205 90%; --tumor: 30 94%; }
+.ejemplo-guia h1 { margin: 1.6cqw 0 0; font-size: 3.6cqw; letter-spacing: -.045em; }
+.ejemplo-guia p { margin: .3cqw 0; font-size: 2.35cqw; }
+.ejemplo-guia canvas { display: block; width: 100cqw; height: 29cqw; cursor: grab; touch-action: none; }
+.ejemplo-guia canvas:active { cursor: grabbing; }
+.rotulos-guia { display: grid; grid-template-columns: 1fr 1fr; margin: 0 5.4cqw; font-size: 2.1cqw; font-weight: 550; }
+.ejemplo-guia h2 { margin: 2.3cqw 0 0; font-size: 3cqw; letter-spacing: -.035em; color: var(--enfasis); }
+@media (prefers-reduced-motion: no-preference) {
+  .ejemplo-guia h2 { animation: entrada-voxel .45s both; }
+}

@@ -35,6 +35,7 @@ import OperacionAlgebraica from './OperacionAlgebraica'
 import AntecedentesDeteccion from './AntecedentesDeteccion'
 import EjemplosDeteccion from './EjemplosDeteccion'
 import PreguntaInvestigacion from './PreguntaInvestigacion'
+import EjemploGuia from './EjemploGuia'
 import ModeloDiscreto from './ModeloDiscreto'
 import Voxeles from './Voxeles'
 import HipotesisModelo from './HipotesisModelo'
@@ -82,6 +83,7 @@ export const diapositivas = [
   { id: 'antecedentes-deteccion', pasos: 1, componente: AntecedentesDeteccion },
   { id: 'ejemplos-deteccion', pasos: 1, componente: EjemplosDeteccion },
   { id: 'pregunta-investigacion', pasos: 1, componente: PreguntaInvestigacion },
+  { id: 'ejemplo-guia', pasos: 2, componente: EjemploGuia },
   { id: 'modelo-discreto', pasos: 1, componente: ModeloDiscreto },
   { id: 'voxeles', pasos: 6, componente: Voxeles },
   { id: 'hipotesis-modelo', pasos: 1, componente: HipotesisModelo },
