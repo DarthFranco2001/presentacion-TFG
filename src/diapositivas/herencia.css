@@ -1,0 +1,22 @@
+.herencia svg {
+  display: block;
+  width: 100%;
+  margin-top: 1cqw;
+  font-size: 22px;
+  text-anchor: middle;
+  fill: currentColor;
+}
+.herencia [role="math"] { font: 3.6cqw/1.2 math, serif; margin-top: 1cqw; }
+.herencia sub { font-size: .62em; }
+.herencia .sin-oro, .herencia .con-oro { transform: translateX(145px) scale(.88); }
+.herencia[data-paso="0"] .sin-oro { transform: translate(320px,80px) scale(1.52); }
+.herencia[data-paso="0"] .con-oro { transform: translate(680px,-78px) scale(1.52); }
+.herencia[data-paso="1"] .filas { transform: translateX(182px); }
+.herencia[data-paso="0"] .mediciones, .herencia:not([data-paso="2"]) .destino { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .herencia :is(.filas,.con-oro,.sin-oro) { transition: transform .7s ease-in-out; }
+  .herencia :is(.mediciones,.destino) { transition: opacity .22s; }
+  .herencia [aria-hidden="false"] { transition: opacity .38s .52s; }
+  .herencia [role="math"] { animation: implicacion .35s .88s both; }
+}
+@keyframes implicacion { from { opacity: 0; } }

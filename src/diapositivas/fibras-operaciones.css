@@ -1,0 +1,11 @@
+.familias { display:grid; grid-template-columns:repeat(4,1fr); gap:2cqw; margin: 3cqw 3cqw 2.4cqw; }
+.familias h2 { margin:0 0 .5cqw; font-size:2.1cqw; }
+.familias svg { display:block; width:100%; fill:currentColor; font:italic 20px math,serif; }
+.familias [role="math"] { margin-top:.7cqw; font:2.45cqw math,serif; }
+.fibras-operaciones > [role="math"] { font:3.1cqw math,serif; }
+.fibras-operaciones > [role="math"] span { margin:0 2cqw; font:2cqw system-ui; }
+.familias circle { offset-distance:100%; offset-rotate:0deg; }
+@media (prefers-reduced-motion:no-preference) {
+  .familias circle { animation: recorrer-fibra 1.25s ease-in-out both; }
+}
+@keyframes recorrer-fibra { from { offset-distance:0%; } to { offset-distance:100%; } }

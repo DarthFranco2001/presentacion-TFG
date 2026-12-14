@@ -1,0 +1,6 @@
+.condicion-libre .desarrollo-par { top: 14cqw; translate: none; }
+.condicion-libre h2 { margin: 0 auto .65cqw; font-size: 2.15cqw; }
+.condicion-libre [role="math"] { font-size: 2.78cqw; }
+.condicion-libre [role="math"] + h2 { margin-top: 2.4cqw; }
+.condicion-libre p { font-size: 1.78cqw; text-wrap: balance; }
+.condicion-libre[data-operacion="resta"] [role="math"] { font-size: 2.35cqw; }

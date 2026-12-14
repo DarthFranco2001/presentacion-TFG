@@ -45,6 +45,13 @@ import Observaciones from './Observaciones'
 import FormulacionDeteccion from './FormulacionDeteccion'
 import Fibras from './Fibras'
 import CriterioFibras from './CriterioFibras'
+import IdentificabilidadParametrosLibres from './IdentificabilidadParametrosLibres'
+import { SumaLibre, RestaLibre, ProductoLibre, CocienteLibre, CocienteFijo } from './CondicionesLibres'
+import FibrasOperaciones from './FibrasOperaciones'
+import HerenciaColisiones from './HerenciaColisiones'
+import DependenciaConcentracion from './DependenciaConcentracion'
+import IdentificabilidadOperaciones from './IdentificabilidadOperaciones'
+import ParametrosLibres from './ParametrosLibres'
 import ClasificacionEspectral from './ClasificacionEspectral'
 import CriterioConico from './CriterioConico'
 import EspacioGenerado from './EspacioGenerado'
@@ -136,6 +143,17 @@ export const diapositivas = [
   { id: 'espacio-generado', pasos: 1, componente: EspacioGenerado },
   { id: 'criterio-conico', pasos: 1, componente: CriterioConico },
   { id: 'clasificacion-espectral', pasos: 1, componente: ClasificacionEspectral },
+  { id: 'parametros-libres', pasos: 1, componente: ParametrosLibres },
+  { id: 'identificabilidad-operaciones', pasos: 1, componente: IdentificabilidadOperaciones },
+  { id: 'herencia-colisiones', pasos: 3, componente: HerenciaColisiones },
+  { id: 'fibras-operaciones', pasos: 4, componente: FibrasOperaciones },
+  { id: 'identificabilidad-parametros-libres', pasos: 1, componente: IdentificabilidadParametrosLibres },
+  { id: 'suma-libre', pasos: 1, componente: SumaLibre },
+  { id: 'producto-libre', pasos: 1, componente: ProductoLibre },
+  { id: 'resta-libre', pasos: 1, componente: RestaLibre },
+  { id: 'cociente-libre', pasos: 1, componente: CocienteLibre },
+  { id: 'cociente-fijo', pasos: 1, componente: CocienteFijo },
+  { id: 'dependencia-concentracion', pasos: 1, componente: DependenciaConcentracion },
   { id: 'referencias', pasos: 1, componente: PortadaReferencias },
   ...bibliografia,
 ] satisfies Diapositiva[]
