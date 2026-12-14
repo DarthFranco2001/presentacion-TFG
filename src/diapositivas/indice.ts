@@ -21,6 +21,7 @@ import Fluencia, { pasosFluencia } from './Fluencia'
 
 import PresionInicial from './PresionInicial'
 import VasosPalmares from './VasosPalmares'
+import Cuantificacion from './Cuantificacion'
 
 export type Diapositiva = {
   id: string
@@ -48,4 +49,5 @@ export const diapositivas = [
   { id: 'presion-inicial', pasos: 1, componente: PresionInicial },
   { id: 'preguntas-uso', pasos: 1, componente: PreguntasUso },
   { id: 'vasos-palmares', pasos: 1, componente: VasosPalmares },
+  { id: 'cuantificacion', pasos: 1, componente: Cuantificacion },
 ] satisfies Diapositiva[]

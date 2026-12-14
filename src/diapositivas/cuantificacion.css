@@ -1,0 +1,29 @@
+.portada.cuantificacion {
+  text-align: center;
+  padding: 0 3cqw;
+  gap: 5cqw;
+}
+
+.portada.cuantificacion h1 { font-size: 4cqw; }
+
+.cuantificacion .formula-presion,
+.suma-cromoforos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .7cqw;
+  font-size: 4.2cqw;
+}
+
+.suma-cromoforos::before,
+.suma-cromoforos::after {
+  content: '';
+  width: .9cqw;
+  align-self: stretch;
+  border-block: .17cqw solid;
+}
+
+.suma-cromoforos::before { border-left: .24cqw solid; }
+.suma-cromoforos::after { border-right: .24cqw solid; }
+.cuantificacion .concentracion { color: #ff922e; }
+[data-tema="claro"] .cuantificacion .concentracion { color: #c64e00; }
