@@ -23,6 +23,7 @@ import PresionInicial from './PresionInicial'
 import VasosPalmares from './VasosPalmares'
 import Cuantificacion from './Cuantificacion'
 import SpectralUnmixing from './SpectralUnmixing'
+import SpectralColoring from './SpectralColoring'
 
 export type Diapositiva = {
   id: string
@@ -52,4 +53,5 @@ export const diapositivas = [
   { id: 'vasos-palmares', pasos: 1, componente: VasosPalmares },
   { id: 'cuantificacion', pasos: 1, componente: Cuantificacion },
   { id: 'spectral-unmixing', pasos: 1, componente: SpectralUnmixing },
+  { id: 'spectral-coloring', pasos: 4, componente: SpectralColoring },
 ] satisfies Diapositiva[]

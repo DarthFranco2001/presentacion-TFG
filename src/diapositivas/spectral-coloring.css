@@ -1,0 +1,49 @@
+.portada.distorsion-espectral {
+  --resalte: #ff922e;
+  padding: 0 3cqw;
+  text-align: center;
+  justify-items: center;
+  gap: 4.5cqw;
+}
+
+.portada.distorsion-espectral h1 { font-size: 4.5cqw; }
+
+.dependencia-fluencia {
+  display: flex;
+  align-items: baseline;
+  gap: .4cqw;
+  font: 4.2cqw/1.2 math, serif;
+  white-space: nowrap;
+  padding-bottom: 3.5cqw;
+}
+
+.propiedad-optica { position: relative; }
+.dependencia-fluencia sub { font-size: .62em; }
+[data-tema="claro"] .distorsion-espectral { --resalte: #c64e00; }
+[data-tema="daltonismo"] .distorsion-espectral { --resalte: var(--enfasis); }
+
+.etiqueta-optica {
+  position: absolute;
+  inset: 100% 0 auto;
+  border-top: .13cqw solid;
+  padding-top: .65cqw;
+  color: var(--secundario);
+  font: 500 1.75cqw/1.2 Inter, system-ui, sans-serif;
+}
+
+.distorsion-espectral ol {
+  margin: 0;
+  height: 12cqw;
+  justify-self: stretch;
+  text-align: left;
+  padding-left: 40cqw;
+  font-size: 2.6cqw;
+  line-height: 4cqw;
+}
+
+.distorsion-espectral li { color: var(--secundario); }
+.dependencia-fluencia [data-activo="true"],
+.distorsion-espectral li[aria-current="step"] {
+  color: var(--resalte);
+  font-weight: 700;
+}
