@@ -3,29 +3,41 @@ import PlanoEspectral from './PlanoEspectral'
 import './voxeles.css'
 import './representacion-par.css'
 
-function Matriz({ children, diagonal = false }: { children: ReactNode; diagonal?: boolean }) {
-  return <span className={diagonal ? 'matriz-par diagonal-par' : 'matriz-par'}>{children}</span>
-}
-
-function Onda({ n }: { n: 1 | 2 }) {
-  return <>(<i>λ</i><sub>{n}</sub>)</>
-}
-
 function Kappa({ n = 'n' }: { n?: string }) {
   return <><b><i>κ</i></b><sub><i>{n}</i></sub></>
 }
 
 const indice = <sub><i>i</i></sub>
 const local = <><i>o</i><sub><i>p</i></sub>(<i>i</i>)</>
-const columna = <Matriz>{[1,2].map(n =>
-  <span key={n}><i>p</i><span className="indices-voxel"><span>{n}</span><i>i</i></span></span>
-)}</Matriz>
-
 const aporte = <span className="oro"><i>c</i><sub><i>m,i</i></sub><Kappa n="m"/></span>
 const f = <><b>f</b>{indice}</>
 const matriz = <><b>D</b><sub>Φ,<i>i</i></sub></>
 const gamma = <><i>γ</i>{indice}</>
-const producto = <>{local} = {gamma}&thinsp;{matriz}({f} + {aporte})</>
+
+function Termino({ color, nombre, children }: { color?: string; nombre: ReactNode; children: ReactNode }) {
+  return <span className={color}>
+    <span className="termino-par">
+      {children}
+      <svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M1 0 Q1 6 12 6 H41 Q50 6 50 12 Q50 6 59 6 H88 Q99 6 99 0"
+          fill="none" stroke="currentColor" strokeWidth="1.6" vectorEffect="non-scaling-stroke"/>
+      </svg>
+      <span className="etiqueta-par">{nombre}</span>
+    </span>
+  </span>
+}
+
+function Producto({ paso }: { paso: number }) {
+  return <>
+    {local} = <Termino color={paso === 2 ? 'verde' : undefined} nombre={<>Condiciones<br/>físicas</>}>
+      {gamma}&thinsp;{matriz}
+    </Termino> (<Termino color={paso === 0 ? 'azul' : undefined} nombre="Fondo">{f}</Termino>
+    {' + '}<Termino color={paso === 1 ? 'oro' : undefined} nombre={<>Cromóforo<br/>de interés</>}>
+      <i>c</i><sub><i>m,i</i></sub><Kappa n="m"/>
+    </Termino>)
+  </>
+}
+
 const F0 = <span className="azul">ℱ₀</span>
 const F1 = <span className="gris">ℱ₁</span>
 const C = <span className="oro">𝒞</span>
@@ -46,27 +58,15 @@ const libertad = 'Libre combinación de fondo y concentración'
 
 type Paso = { eje: string; titulo: ReactNode; formula: ReactNode; nota?: ReactNode }
 const pasos: Paso[] = [
-  { eje: 'Presión inicial', titulo: <>Observación local para <i>i</i> ≔ (<i>S</i>, <i>v</i>)</>, formula: <>{local} = {columna}</>,
-    nota: <><i>p</i><span className="indices-voxel"><i>j</i><i>i</i></span> ≔ <i>p</i><span className="indices-voxel"><i>S</i><i>v</i></span>(<i>λ</i><sub><i>j</i></sub>),&emsp;<i>j</i> ∈ {'{1, 2}'}</> },
-  { eje: 'Absorción molar', titulo: 'Vector de absorción molar', formula: <>
-    <span className="enfasis"><Kappa/></span> ≔ <Matriz>{([1,2] as const).map(n =>
-      <span key={n}><i>κ</i><sub><i>n</i></sub><Onda n={n}/></span>
-    )}</Matriz>
-  </> },
-  { eje: 'Aporte a la absorción', titulo: 'Peso de cada cromóforo', formula: <><i>c</i><sub><i>n,i</i></sub><Kappa/></>, nota: 'La concentración cambia la longitud del vector.' },
-  { eje: 'Absorción del fondo', titulo: 'Fondo espectral', formula: <>
-    <span className="enfasis"><b>f</b>{indice}</span> ≔ {' '}
-    <span className="producto-indices"><i>N</i><span>∑</span><span><i>n</i> = 1</span><span><i>n</i> ≠ <i>m</i></span></span>
-    {' '}<i>c</i><sub><i>n,i</i></sub><Kappa/>
-  </> },
-  { eje: 'Absorción total', titulo: 'Aporte de las nanopartículas de oro', formula: <>{f} + {aporte}</> },
-  { eje: 'Energía absorbida por volumen', titulo: 'Matriz de fluencias', formula: <>
-    <span className="enfasis"><b>D</b><sub>Φ,<i>i</i></sub></span> ≔ <Matriz diagonal>
-      <span><i>ϕ</i>{indice}<Onda n={1}/></span><span>0</span>
-      <span>0</span><span><i>ϕ</i>{indice}<Onda n={2}/></span>
-    </Matriz>
-  </> },
-  { eje: 'Presión inicial', titulo: 'Representación por instancia', formula: producto, nota: 'El parámetro de Grüneisen escala ambas componentes por igual.' },
+  { eje: 'Absorción del fondo', titulo: 'Absorción de la sangre', formula: <Producto paso={0}/>,
+    nota: <span className="suma-sangre">
+      <span className="azul">{f}</span> = <span className="gris"><i>c</i><sub>Hb,<i>i</i></sub><Kappa n="Hb"/></span>
+      {' + '}<span className="verde"><i>c</i><sub>HbO₂,<i>i</i></sub><Kappa n="HbO₂"/></span>
+    </span> },
+  { eje: 'Absorción total', titulo: 'Aporte de las nanopartículas de oro', formula: <Producto paso={1}/>,
+    nota: 'La firma del oro fija la dirección del vector y su concentración determina la longitud.' },
+  { eje: 'Presión inicial', titulo: 'Condiciones físicas', formula: <Producto paso={2}/>,
+    nota: 'La fluencia puede variar con λ. El parámetro de Grüneisen es común a ambas mediciones.' },
 ]
 
 const secuencia: { titulo:string; pasos:Paso[] }[] = [
@@ -108,7 +108,7 @@ function Escena({ pagina,paso }: {pagina:number;paso:number}) {
   const actual = escena.pasos[paso]
   return <section className="representacion-par">
     <h1>{escena.titulo}</h1>
-    <div key={paso} className="desarrollo-par">
+    <div key={pagina === 48 ? pagina : paso} className={pagina === 48 ? 'desarrollo-par formula-conjunta' : 'desarrollo-par'}>
       <h2>{actual.titulo}</h2>
       <div role="math">{actual.formula}</div>
       {actual.nota && <p>{actual.nota}</p>}
@@ -124,3 +124,40 @@ export function CondicionesFisicas({paso}:{paso:number}) { return <Escena pagina
 export function RegionesPar({paso}:{paso:number}) { return <Escena pagina={51} paso={paso}/> }
 export function LibreCombinacion({paso}:{paso:number}) { return <Escena pagina={52} paso={paso}/> }
 export function DiferenciasFondos({paso}:{paso:number}) { return <Escena pagina={53} paso={paso}/> }
+
+export function ColisionParticular({ paso }: { paso: number }) {
+  return <section className="representacion-par">
+    <h1>¿Cuándo ocurre una colisión?</h1>
+    <div key={paso} className="desarrollo-par ejemplo-choque">
+      <h2>{['Dos fondos distintos', 'El oro compensa la diferencia', 'Una misma observación'][paso]}</h2>
+      <div role="math">
+        {paso === 0 && <>{f0} ≠ {f1}</>}
+        {paso === 1 && igualdad}
+        {paso === 2 && <>
+          <Termino color="azul" nombre={<>Diferencia<br/>de fondos</>}><b>f</b><sub>i₀</sub> − <b>f</b><sub>i₁</sub></Termino>
+          {' = '}<Termino nombre={<>Aporte<br/>del oro</>} color="oro">{c1}</Termino>
+        </>}
+      </div>
+      {paso < 2 && <p>{paso === 0 ? 'i₀ sin oro · i₁ con oro' : 'Las dos instancias producen las mismas presiones en ambas longitudes de onda.'}</p>}
+    </div>
+    <PlanoEspectral pagina="colision" paso={paso} eje={paso === 2 ? 'Diferencia de absorción' : 'Absorción'}/>
+  </section>
+}
+
+export function ResultadoCombinacion({ paso }: { paso: number }) {
+  const colision = paso === 0
+  return <section className="representacion-par">
+    <h1>¿Cuándo es posible la detección exacta?</h1>
+    <div key={paso} className="desarrollo-par ejemplo-choque criterio-choque">
+      <h2>{colision ? 'Hay intersección' : 'No hay intersección'}</h2>
+      <div role="math">
+        <Termino color="azul" nombre={<>Diferencias<br/>de fondos</>}>(ℱ₀ − ℱ₁)</Termino>
+        {' ∩ '}<Termino color="oro" nombre={<>Aportes<br/>del oro</>}>({rayo})</Termino>
+        {colision ? ' ≠ ∅' : ' = ∅'}
+      </div>
+      <p>{colision ? 'No existe' : 'Existe'} una regla de detección exacta.</p>
+    </div>
+    <PlanoEspectral pagina="criterio" paso={paso} eje="Diferencia de absorción"/>
+    <div className="conclusion-choque">La detección exacta es posible cuando ninguna diferencia entre fondos puede imitar el aporte del oro.</div>
+  </section>
+}

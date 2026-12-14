@@ -1,0 +1,35 @@
+.colision-local {
+  --vasos: 355 80%;
+  --tumor: 205 58%;
+  --oro: 44 100%;
+  --voxel-A: #79d5ff;
+  --voxel-B: #ffd161;
+  position: absolute;
+  inset: 0;
+  text-align: center;
+  font-weight: 550;
+}
+[data-tema="claro"] .colision-local { --tumor: 24 55%; --voxel-A: #00649e; --voxel-B: #a44800; }
+[data-tema="daltonismo"] .colision-local { --vasos: 205 90%; --tumor: 30 94%; }
+.colision-local .A { color: var(--voxel-A); }
+.colision-local .B { color: var(--voxel-B); }
+.colision-local h1 { margin: 1.65cqw 0 0; font-size: 3.6cqw; letter-spacing: -.045em; }
+.colision-local canvas {
+  position: absolute; width: 44cqw; height: calc(44cqw * 290 / 340);
+  left: 1cqw; top: 6.7cqw; cursor: grab; touch-action: none;
+}
+.colision-local canvas:active { cursor: grabbing; }
+.colision-local .claves-locales, .colision-local svg { position: absolute; width: 54cqw; left: 44cqw; }
+.colision-local .claves-locales { display: grid; grid-template-columns: 1fr 1fr; top: 10.5cqw; font-size: 2cqw; }
+.colision-local svg { top: 15.5cqw; fill: currentColor; }
+.colision-local svg g { fill: currentColor; }
+.colision-local h2, .colision-local p { position: absolute; width: 100%; margin: 0; }
+.colision-local h2 { top: 44.3cqw; font-size: 2.6cqw; font-weight: 550; }
+.colision-local p { top: 48.6cqw; font-size: 1.5cqw; color: var(--secundario); font-weight: 400; }
+@media (prefers-reduced-motion: no-preference) {
+  .colision-local rect { transform-box: fill-box; transform-origin: bottom; animation: crecer-local .6s ease-out both; }
+  .colision-local .valor { animation: revelar-local .2s .5s both; }
+  .colision-local h2 { animation: revelar-local .35s .75s both; }
+}
+@keyframes crecer-local { from { transform: scaleY(0); } }
+@keyframes revelar-local { from { opacity: 0; } }

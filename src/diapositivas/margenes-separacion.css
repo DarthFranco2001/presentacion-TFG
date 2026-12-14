@@ -1,0 +1,15 @@
+.fila-margen {
+  display: grid;
+  grid-template-columns: 45% 51%;
+  gap: 4%;
+  margin: 2.6cqw 4cqw 0;
+  align-items: center;
+}
+.fila-margen h2 { margin: 0 0 1.2cqw; font-size: 2.35cqw; }
+.fila-margen [role="math"] { font: 2.78cqw math, serif; white-space: nowrap; }
+.fila-margen svg { width: 100%; font-size: 19px; text-anchor: middle; fill: currentColor; }
+.margenes-separacion p { margin: 2.1cqw auto 0; font-size: 2.25cqw; font-weight: 600; }
+@media (prefers-reduced-motion: no-preference) {
+  .marca-umbral, .margenes-separacion p { animation: mostrar-margen .4s both; }
+}
+@keyframes mostrar-margen { from { opacity: 0; } }

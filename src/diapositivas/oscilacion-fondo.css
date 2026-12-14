@@ -1,0 +1,31 @@
+.oscilacion .desarrollo-par { left: 2%; width: 50%; }
+.oscilacion .desarrollo-par [role="math"] { font-size: 2.85cqw; }
+.oscilacion .extremo-fondo { display: inline-block; position: relative; }
+.extremo-fondo small {
+  position: absolute;
+  top: 92%;
+  left: 50%;
+  translate: -50% 0;
+  font-size: .49em;
+}
+.oscilacion .desarrollo-par p { margin-top: 3.8cqw; text-wrap: balance; }
+.oscilacion svg {
+  position: absolute;
+  left: 53%;
+  top: 49%;
+  translate: 0 -50%;
+  width: 44cqw;
+  text-anchor: middle;
+  font-size: 21px;
+  fill: currentColor;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .detalle-oscilacion { animation: mostrar-extremo .4s both; }
+  .oscilacion [role="math"] > span { transition: color .4s; }
+}
+@keyframes mostrar-extremo { from { opacity: 0; } }
+.oscilacion .ejemplos-fondo { margin-top: 4cqw; }
+.oscilacion .ejemplos-fondo h2 { font-size: 1.95cqw; margin: 1.6cqw auto .4cqw; }
+.oscilacion .ejemplos-fondo [role="math"] { font-size: 2.35cqw; }
+.fraccion-fondo { display: inline-grid; vertical-align: middle; line-height: 1.2; }
+.fraccion-fondo > span:first-child { border-bottom: .06em solid; }

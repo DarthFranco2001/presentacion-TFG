@@ -1,0 +1,22 @@
+.firmas-plano > svg {
+  display: block;
+  width: 96cqw;
+  margin: .6cqw auto 0;
+  font-size: 22px;
+  font-weight: 550;
+  text-anchor: middle;
+  fill: currentColor;
+}
+.firmas-plano .gris, .firmas-plano .verde { fill: currentColor; }
+.firmas-plano .curvas-centradas { transform: translateX(230px); }
+.firmas-plano .lectura-firma { margin-top: .7cqw; font-size: 2.1cqw; }
+.firmas-plano [role="math"] { font: 3cqw math,serif; }
+.firmas-plano sub { font-size: .65em; font-style: italic; }
+@media (prefers-reduced-motion: no-preference) {
+  .firmas-plano > svg > g:first-child { transition: transform .55s ease; }
+  .firmas-plano .seleccion-onda { animation: mostrar-firmas .35s both; }
+  .firmas-plano .plano-firmas { animation: mostrar-firmas .35s .42s both; }
+  .firmas-plano .vector-firma { animation: trazar-firma .65s .7s both; }
+}
+@keyframes mostrar-firmas { from { opacity: 0; } }
+@keyframes trazar-firma { from { transform: scale(0); } }

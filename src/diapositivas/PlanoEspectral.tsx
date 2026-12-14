@@ -21,9 +21,9 @@ const radio = 32
 const objetivo = sumar(base,oro(distancia))
 
 // Interpolación desde la posición actual, incluso al invertir la navegación.
-function useEtapa(paso: number) {
-  const [etapa, situar] = useState(paso)
-  const actual = useRef(paso)
+function useEtapa(paso: number, inicial = paso) {
+  const [etapa, situar] = useState(inicial)
+  const actual = useRef(inicial)
   useEffect(() => {
     const desde = actual.current
     if (desde===paso) return
@@ -63,30 +63,33 @@ function Marca({p,oro=false}: {p:Punto;oro?:boolean}) {
 
 const total = sumar(fondo,oro(110))
 
-function Construccion({t}: {t:number}) {
-  const presion: Punto = [total[0]*1.18*.84,total[1]*.74*.84]
-  const suma = limitar(t-2)
-  const a = escalar(hb,1+(165.11377185*.7/hb[0]-1)*(1-limitar(t-1)))
-  const b = escalar(oxi,1+(198.94335203*.7/oxi[0]-1)*(1-limitar(t-1)))
-  const inicio = escalar(a,suma)
+function Construccion({ t }: { t: number }) {
+  const avance = limitar(t)
+  const cambio = limitar(t - 1)
+  const extremo = sumar(fondo, oro(110 * avance))
+  const presion: Punto = [total[0] * 1.18 * .84, total[1] * .74 * .84]
+  const punto = sumar(escalar(extremo, 1 - cambio), escalar(presion, cambio))
   return <>
-    <g opacity={1-limitar(t)}>
-      <path d={`M0 ${presion[1]}H${presion[0]}V0`} stroke="currentColor" strokeDasharray="5 5" fill="none"/>
-      <Flecha b={presion}/><Marca p={presion} oro/>
-      <Nombre p={sumar(presion,[8,19])} texto="oₚ(i)"/>
+    <g opacity={1 - cambio}>
+      <Flecha b={fondo} tinta="azul"/>
+      <g opacity={1 - avance}>
+        <Flecha b={hb} tinta="gris"/>
+        <Nombre p={sumar(hb, [20, -16])} texto="Hb" tinta="gris"/>
+        <Flecha a={hb} b={fondo} tinta="verde"/>
+        <Nombre p={sumar(hb, [78, 48])} texto="HbO₂" tinta="verde"/>
+      </g>
+      <Nombre p={sumar(fondo, [-22, 10])} texto="𝐟ᵢ" tinta="azul"/>
+      <Flecha a={fondo} b={extremo} tinta="oro"/>
+      <g opacity={avance}>
+        <Nombre p={sumar(extremo, [7, 18])} texto="Oro" tinta="oro"/>
+      </g>
     </g>
-    <g opacity={limitar(t)}>
-      <g opacity={1-limitar(t-3)}>
-        <Flecha b={a} tinta="azul"/><Flecha a={inicio} b={sumar(inicio,b)} tinta="verde"/>
-        <Nombre p={sumar(a,[35,-10])} tinta="azul" texto="Hb"/>
-        <Nombre p={sumar(sumar(inicio,b),[-15,26])} tinta="verde" texto="HbO₂"/>
-      </g>
-      <g opacity={suma}>
-        <Flecha b={fondo} tinta="gris"/>
-        {t<=4 && <Nombre p={sumar(fondo,[-47,0])} texto="𝐟ᵢ"/>}
-        <Flecha a={fondo} b={sumar(fondo,oro(110*limitar(t-3)))} tinta="oro"/>
-        {t>3.2 && t<=4 && <Nombre p={sumar(total,[12,13])} tinta="oro" texto="Oro"/>}
-      </g>
+    <g opacity={avance}>
+      <path d={`M0 ${punto[1]}H${punto[0]}V0`} stroke="currentColor" strokeDasharray="5 5" fill="none"/>
+      <Flecha b={punto} tinta={cambio > 0 ? 'verde' : 'texto'}/>
+    </g>
+    <g opacity={cambio}>
+      <Nombre p={sumar(punto,[8,19])} texto="oₚ(i)" tinta="verde"/>
     </g>
   </>
 }
@@ -160,6 +163,55 @@ function Diferencias({t}: {t:number}) {
   </>
 }
 
+// La diferencia de fondos y el aporte de oro coinciden en t = 2.
+// En el segundo ejemplo cambia solo el intervalo de concentraciones admisibles.
+function DeColisionACriterio({ t }: { t: number }) {
+  const aporte = limitar(t)
+  const traslado = limitar(t - 1)
+  const region = limitar(t - 2)
+  const segmento = limitar(t - 3)
+  const recorte = limitar(t - 4)
+  const inicio = escalar(base, 1 - traslado)
+  const extremo = sumar(inicio, oro(distancia * aporte))
+  const centro = oro(distancia)
+  const desde = distancia - 155 * segmento
+  const hasta = distancia + 48 * segmento - 148 * recorte
+  return <>
+    <g opacity={1 - traslado}>
+      <Flecha b={objetivo} tinta="azul"/>
+      <Flecha b={base} tinta="gris"/>
+      <Nombre p={sumar(base, [-20, 9])} texto="𝐟ᵢ₁" tinta="gris"/>
+      <Nombre p={sumar(objetivo, [0, 25])} texto="𝐟ᵢ₀" tinta="azul"/>
+    </g>
+    <g opacity={traslado * (1 - region)}>
+      <Flecha b={centro} tinta="azul"/>
+      <Nombre p={sumar(centro, [-40, 27])} texto="𝐟ᵢ₀ − 𝐟ᵢ₁" tinta="azul"/>
+    </g>
+    <g opacity={1 - region} className="oro">
+      <path d={`M${inicio}L${extremo}`} stroke="currentColor" strokeWidth="4" strokeDasharray={traslado > .5 ? '8 7' : undefined}/>
+      {aporte > 0 && <Marca p={extremo} oro/>}
+      <g opacity={aporte}>
+        <Nombre p={sumar(inicio,[158,17])} texto="Aporte del oro" tinta="oro"/>
+      </g>
+    </g>
+    {t >= 1 && t < 3 && <g opacity={1-region}>
+      <circle cx={extremo[0]} cy={extremo[1]} r="12" className="azul" stroke="currentColor" fill="none" strokeWidth="2.5"/>
+    </g>}
+    {region > 0 && <>
+      <circle cx={centro[0]} cy={centro[1]} r={2*radio*region} className="azul region"/>
+      <g opacity={region}>
+        <Nombre p={sumar(centro,[0,85])} texto="ℱ₀ − ℱ₁" tinta="azul"/>
+        <path d={`M${oro(desde)}L${oro(hasta)}`} className="oro" stroke="currentColor" strokeWidth="6" strokeLinecap="round"/>
+        <g opacity={segmento}><Nombre p={[110,16]} texto="C₊ 𝛋ₘ" tinta="oro"/></g>
+        <g opacity={1 - limitar(recorte*3)}>
+          <Marca p={centro} oro/>
+          <circle cx={centro[0]} cy={centro[1]} r="12" fill="none" stroke="currentColor" strokeWidth="2"/>
+        </g>
+      </g>
+    </>}
+  </>
+}
+
 function Cono({ espacio }: { espacio: boolean }) {
   // Direcciones de la figura cono-fondos-espectrales del capítulo 3.
   const vectores: [Punto, string][] = [
@@ -181,16 +233,18 @@ function Cono({ espacio }: { espacio: boolean }) {
   </>
 }
 
-export default function PlanoEspectral({pagina,paso,eje}: {pagina:number;paso:number;eje:string}) {
-  const t=useEtapa(paso)
-  const transformacion=pagina===50 ? limitar(t) : pagina===48 ? limitar(t-4) : 0
-  const gamma=pagina===50 ? limitar(t-1) : pagina===48 ? limitar(t-5) : 0
+export default function PlanoEspectral({pagina,paso,eje}: {pagina:number | 'colision' | 'criterio';paso:number;eje:string}) {
+  const etapa = pagina === 'criterio' ? paso + 4 : paso
+  const t = useEtapa(etapa, pagina === 'criterio' && paso === 0 ? 2 : etapa)
+  const transformacion=pagina===50 ? limitar(t) : 0
+  const gamma=pagina===50 ? limitar(t-1) : 0
   const x=(1+.18*transformacion)*(1-.16*gamma)
   const y=(1-.26*transformacion)*(1-.16*gamma)
   return <svg className="plano-espectral" viewBox="0 0 460 390" role="img" aria-label={eje + ' en λ₁ y λ₂'}>
     <g transform="translate(48 343) scale(1 -1)">
       <g transform={`scale(${x} ${y})`}>
         {Array.from({length:7},(_,i)=><path key={i} d={`M${45*(i+1)} 0V315M0 ${45*(i+1)}H315`} fill="none" stroke="currentColor" opacity=".12"/>)}
+        {(pagina === 'colision' || pagina === 'criterio') && <DeColisionACriterio t={t}/>}
         {pagina===48 && <Construccion t={t}/>}
         {(pagina===51 || pagina===52) && <Regiones t={t} libre={pagina===52}/>}
         {pagina===53 && <Diferencias t={t}/>}
@@ -200,15 +254,62 @@ export default function PlanoEspectral({pagina,paso,eje}: {pagina:number;paso:nu
           <Nombre p={[314,32]} tinta="oro" texto="𝜿ₘ"/>
         </>}
       </g>
-      {pagina===48 && t>5 && <g opacity={limitar(t-5)}>
-        <path d={`M0 ${total[1]*y}H${total[0]*x}V0`} stroke="currentColor" strokeDasharray="5 5" fill="none"/>
-        <Marca p={[total[0]*x,total[1]*y]} oro/>
-        <Nombre p={[total[0]*x+8,total[1]*y+19]} texto="oₚ(i)"/>
-      </g>}
       {(pagina===49 || pagina===50) && <Colision t={t} comun={pagina===50} x={x} y={y}/>}
       <Flecha b={[390,0]} fina/><Flecha b={[0,332]} fina/>
       <Nombre p={[195,-30]} texto={eje + ' en λ₁'}/>
       <text transform="rotate(90) scale(1 -1)" x="166" y="-17" textAnchor="middle">{eje} en λ₂</text>
     </g>
   </svg>
+}
+
+// Fluencias relativas ilustrativas. La absorción y el factor de Grüneisen se mantienen fijos.
+const casosFluencia = [
+  ['=', 'Se conserva la dirección.'],
+  ['>', 'El vector de presión se inclina hacia el eje horizontal.'],
+  ['<', 'El vector de presión se inclina hacia el eje vertical.'],
+]
+
+export function DireccionFluencia({ paso }: { paso: number }) {
+  const t = useEtapa(paso)
+  const diferencia = limitar(t) - 2 * limitar(t - 1)
+  const phi1 = 1 + .55 * diferencia
+  const phi2 = 1 - .55 * diferencia
+  const [x, y] = total
+  const presion: Punto = [.72 * phi1 * x, .72 * phi2 * y]
+  const [signo, efecto] = casosFluencia[paso]
+  const anguloInicial = Math.atan2(y, x)
+  const anguloFinal = Math.atan2(presion[1], presion[0])
+  return <section className="representacion-par direccion-fluencia">
+    <h1>¿Cómo influye la fluencia en la dirección del vector?</h1>
+    <div className="desarrollo-par">
+      <div role="math">Φ(λ₁) {signo} Φ(λ₂)</div>
+      <svg viewBox="0 0 360 98" aria-hidden="true">
+        {[phi1, phi2].map((phi,j) => <g key={j} transform={`translate(0 ${j*48})`}>
+          <text x="58" y="31" textAnchor="end" fill="currentColor" fontSize="22">{j ? 'λ₂' : 'λ₁'}</text>
+          <rect x="76" y="14" width="250" height="18" rx="4" fill="currentColor" opacity=".12"/>
+          <rect x="76" y="14" width={160*phi} height="18" rx="4" fill="var(--oro)"/>
+        </g>)}
+      </svg>
+      <h2>{efecto}</h2>
+    </div>
+    <svg className="plano-espectral" viewBox="0 0 460 390" role="img" aria-label={'Absorción fija y presión inicial. '+efecto}>
+      <g transform="translate(48 343) scale(1 -1)">
+        <Flecha b={[390,0]} fina/><Flecha b={[0,332]} fina/>
+        <Nombre p={[195,-30]} texto="Componente en λ₁"/>
+        <text transform="rotate(90) scale(1 -1)" x="166" y="-17" textAnchor="middle">Componente en λ₂</text>
+        <g className="azul" transform={`rotate(${anguloInicial*180/Math.PI})`} stroke="currentColor" fill="none">
+          <path d={`M0 0H${Math.hypot(x,y)}`} strokeDasharray="8 6" strokeWidth="3"/>
+          <path d={`M${Math.hypot(x,y)-14} -6l14 6-14 6`} strokeWidth="3"/>
+        </g>
+        <Nombre p={[x+10,y+17]} texto="Absorción" tinta="azul"/>
+        <g className="verde" stroke="currentColor" fill="none">
+          <path d={`M0 ${presion[1]}H${presion[0]}V0`} strokeDasharray="4 5" opacity=".6"/>
+          <path d={`M${96*Math.cos(anguloInicial)} ${96*Math.sin(anguloInicial)} A96 96 0 0 ${anguloFinal>anguloInicial?1:0} ${96*Math.cos(anguloFinal)} ${96*Math.sin(anguloFinal)}`} strokeWidth="2.5"/>
+        </g>
+        <Flecha b={presion} tinta="verde"/>
+        <Nombre p={sumar(presion,[45,8])} texto="Presión" tinta="verde"/>
+      </g>
+    </svg>
+    <div className="nota-direccion">Valores relativos · Absorción y parámetro de Grüneisen constantes</div>
+  </section>
 }

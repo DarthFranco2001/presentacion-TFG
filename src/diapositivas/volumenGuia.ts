@@ -21,7 +21,7 @@ function proyectarTejido(datos: Uint8Array, estilo: CSSStyleDeclaration, vista: 
   }
   // Superponer la máscara de oro para ver los depósitos intratumorales.
   puntos.sort((a,b) => Number(a.tipo===2)-Number(b.tipo===2) || a.z-b.z)
-  function dibujar(cx: number, marco: CanvasRenderingContext2D, capa: 'tejido' | 'oro' | 'ambos') {
+  function dibujar(cx: number, marco: CanvasRenderingContext2D, capa: 'tejido' | 'oro' | 'ambos' | 'vasos' | 'cubo', opacidad = 1) {
     marco.strokeStyle = estilo.color
     marco.globalAlpha = .32
     marco.lineWidth = 1.2
@@ -35,12 +35,14 @@ function proyectarTejido(datos: Uint8Array, estilo: CSSStyleDeclaration, vista: 
       })
     }
     marco.stroke()
-    marco.globalAlpha = 1
+    marco.globalAlpha = opacidad
     for (const p of puntos) {
+      if (capa === 'cubo' || (capa === 'vasos' && p.tipo !== 0)) continue
       if (capa !== 'ambos' && (p.tipo === 2) !== (capa === 'oro')) continue
       marco.fillStyle = p.color
       marco.fillRect(cx+p.x-1.1,p.y-1.1,2.2,2.2)
     }
+    marco.globalAlpha = 1
   }
   return { vista, escala, dibujar }
 }

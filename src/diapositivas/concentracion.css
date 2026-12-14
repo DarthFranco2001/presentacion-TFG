@@ -1,0 +1,24 @@
+.concentracion .supuesto { margin: 1.1cqw auto 0; font-size: 1.78cqw; color: var(--secundario); }
+.concentracion .columnas-c { position:absolute; inset: 11cqw 3cqw 9cqw; display:grid; grid-template-columns: 1fr 1fr; gap: 2cqw; align-items:center; }
+.concentracion h2 { font-size: 2.45cqw; margin: 0 0 1cqw; letter-spacing:-.035em; }
+.concentracion svg { display:block; width:100%; text-anchor:middle; font: 19px system-ui; fill:currentColor; overflow:visible; }
+.concentracion svg text { fill:currentColor; paint-order:stroke; stroke:var(--fondo); stroke-width:3px; }
+.concentracion [role="math"] { font: 2.8cqw/1.45 math,serif; white-space:nowrap; margin:1.3cqw auto; }
+.concentracion :is(sub,sup) { font-size:.62em; }
+.concentracion .detalle-c { margin:1.6cqw auto 0; max-width:41cqw; font-size:1.9cqw; line-height:1.3; text-wrap:balance; }
+.fraccion-c { display:inline-grid; vertical-align:middle; line-height:1.35; }
+.fraccion-c > span:first-child { border-bottom:.06em solid; }
+.fraccion-c > span { padding:0 .18em; }
+.concentracion .comparacion-c svg { width:89%; margin:auto; }
+.concentracion .comparacion-c h2 { margin:0; }
+.concentracion .formula-critica { font-size:2.18cqw; }
+.concentracion .maximo-c { display:inline-grid; vertical-align:middle; line-height:1.1; }
+.maximo-c small { font-size:.57em; }
+@media (prefers-reduced-motion:no-preference) {
+  .concentracion .trazo-c { stroke-dasharray:1; animation: dibujar-c 1.1s ease-in-out both; }
+  .concentracion .movil-c { transition:x .85s ease-in-out, width .85s ease-in-out, transform .85s ease-in-out; }
+  .concentracion .medida-c { animation: aparecer-c .3s .83s both; }
+  .concentracion .entrada-c { animation: aparecer-c .45s both; }
+}
+@keyframes dibujar-c { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+@keyframes aparecer-c { from { opacity:0; } }

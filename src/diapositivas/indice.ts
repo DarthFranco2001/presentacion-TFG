@@ -40,6 +40,7 @@ import ModeloDiscreto from './ModeloDiscreto'
 import Voxeles from './Voxeles'
 import HipotesisModelo from './HipotesisModelo'
 import FactorizacionHadamard from './FactorizacionHadamard'
+import ColisionLocal from './ColisionLocal'
 import ProblemaDeteccion from './ProblemaDeteccion'
 import Observaciones from './Observaciones'
 import FormulacionDeteccion from './FormulacionDeteccion'
@@ -49,6 +50,13 @@ import IdentificabilidadParametrosLibres from './IdentificabilidadParametrosLibr
 import { SumaLibre, RestaLibre, ProductoLibre, CocienteLibre, CocienteFijo } from './CondicionesLibres'
 import FibrasOperaciones from './FibrasOperaciones'
 import HerenciaColisiones from './HerenciaColisiones'
+import RespuestaConcentracion from './RespuestaConcentracion'
+import CriticaResta from './CriticaResta'
+import LimiteCociente from './LimiteCociente'
+import CriticaCociente from './CriticaCociente'
+import VariacionFluencia from './VariacionFluencia'
+import OscilacionFondo from './OscilacionFondo'
+import MargenesSeparacion from './MargenesSeparacion'
 import DependenciaConcentracion from './DependenciaConcentracion'
 import IdentificabilidadOperaciones from './IdentificabilidadOperaciones'
 import ParametrosLibres from './ParametrosLibres'
@@ -58,12 +66,15 @@ import EspacioGenerado from './EspacioGenerado'
 import ConoFondos from './ConoFondos'
 import GeometriaEspectral from './GeometriaEspectral'
 import IdentificabilidadPar from './IdentificabilidadPar'
+import { DireccionFluencia } from './PlanoEspectral'
+import IgualdadCondicionesFisicas from './IgualdadCondicionesFisicas'
 import Instancias from './Instancias'
 import DeteccionBinaria from './DeteccionBinaria'
 import CriterioDisjuncion from './CriterioDisjuncion'
-import { RepresentacionPar, Compensacion, CondicionesFisicas, RegionesPar, LibreCombinacion, DiferenciasFondos } from './RepresentacionPar'
+import PortadaRepresentacionPar from './PortadaRepresentacionPar'
+import { RepresentacionPar, ColisionParticular, ResultadoCombinacion } from './RepresentacionPar'
 
-import { createElement } from 'react'
+import { createElement, lazy } from 'react'
 import { PortadaReferencias, Referencias } from './Referencias'
 import { claves } from './fuentes'
 
@@ -71,6 +82,12 @@ export type Diapositiva = {
   id: string
   pasos: number // Número de estados visibles, incluido el inicial.
   componente: ComponentType<{ paso: number }>
+}
+
+function simulacion(nombre: keyof typeof import('./simulacion/diapositivas')) {
+  return lazy<Diapositiva['componente']>(async () => ({
+    default: (await import('./simulacion/diapositivas'))[nombre],
+  }))
 }
 
 const porPagina = 5
@@ -124,6 +141,7 @@ export const diapositivas = [
   { id: 'hipotesis-modelo', pasos: 1, componente: HipotesisModelo },
   { id: 'factorizacion-hadamard', pasos: 1, componente: FactorizacionHadamard },
   { id: 'problema-deteccion', pasos: 1, componente: ProblemaDeteccion },
+  { id: 'colision-local', pasos: 4, componente: ColisionLocal },
   { id: 'observaciones', pasos: 5, componente: Observaciones },
   { id: 'formulacion-deteccion', pasos: 5, componente: FormulacionDeteccion },
   { id: 'fibras', pasos: 4, componente: Fibras },
@@ -132,12 +150,13 @@ export const diapositivas = [
   { id: 'instancias', pasos: 5, componente: Instancias },
   { id: 'deteccion-binaria', pasos: 4, componente: DeteccionBinaria },
   { id: 'criterio-disjuncion', pasos: 1, componente: CriterioDisjuncion },
-  { id: 'representacion-par', pasos: 7, componente: RepresentacionPar },
-  { id: 'compensacion', pasos: 4, componente: Compensacion },
-  { id: 'condiciones-fisicas', pasos: 4, componente: CondicionesFisicas },
-  { id: 'regiones-par', pasos: 4, componente: RegionesPar },
-  { id: 'libre-combinacion', pasos: 3, componente: LibreCombinacion },
-  { id: 'diferencias-fondos', pasos: 5, componente: DiferenciasFondos },
+  { id: 'portada-representacion-par', pasos: 1, componente: PortadaRepresentacionPar },
+  { id: 'firmas-espectrales', pasos: 3, componente: simulacion('FirmasEspectrales') },
+  { id: 'representacion-par', pasos: 3, componente: RepresentacionPar },
+  { id: 'direccion-fluencia', pasos: 3, componente: DireccionFluencia },
+  { id: 'igualdad-condiciones-fisicas', pasos: 1, componente: IgualdadCondicionesFisicas },
+  { id: 'colision-particular', pasos: 3, componente: ColisionParticular },
+  { id: 'resultado-combinacion', pasos: 2, componente: ResultadoCombinacion },
   { id: 'geometria-espectral', pasos: 1, componente: GeometriaEspectral },
   { id: 'cono-fondos', pasos: 1, componente: ConoFondos },
   { id: 'espacio-generado', pasos: 1, componente: EspacioGenerado },
@@ -154,6 +173,34 @@ export const diapositivas = [
   { id: 'cociente-libre', pasos: 1, componente: CocienteLibre },
   { id: 'cociente-fijo', pasos: 1, componente: CocienteFijo },
   { id: 'dependencia-concentracion', pasos: 1, componente: DependenciaConcentracion },
+  { id: 'margenes-separacion', pasos: 3, componente: MargenesSeparacion },
+  { id: 'oscilacion-fondo', pasos: 5, componente: OscilacionFondo },
+  { id: 'respuesta-concentracion', pasos: 3, componente: RespuestaConcentracion },
+  { id: 'critica-resta', pasos: 5, componente: CriticaResta },
+  { id: 'limite-cociente', pasos: 4, componente: LimiteCociente },
+  { id: 'critica-cociente', pasos: 5, componente: CriticaCociente },
+  { id: 'variacion-fluencia', pasos: 4, componente: VariacionFluencia },
+  { id: 'simulacion', pasos: 1, componente: simulacion('Simulacion') },
+  { id: 'construccion', pasos: 4, componente: simulacion('Construccion') },
+  { id: 'carga-agente', pasos: 4, componente: simulacion('CargaAgente') },
+  { id: 'imagenes-simuladas', pasos: 5, componente: simulacion('ImagenesSimuladas') },
+  { id: 'condiciones-evaluacion', pasos: 3, componente: simulacion('CondicionesEvaluacion') },
+  { id: 'detector-cociente', pasos: 5, componente: simulacion('DetectorCociente') },
+  { id: 'detector-resta', pasos: 5, componente: simulacion('DetectorResta') },
+  { id: 'calibracion', pasos: 3, componente: simulacion('Calibracion') },
+  { id: 'espectros-diseno', pasos: 4, componente: simulacion('EspectrosDiseno') },
+  { id: 'barrido', pasos: 5, componente: simulacion('Barrido') },
+  { id: 'pares-seleccionados', pasos: 1, componente: simulacion('ParesSeleccionados') },
+  { id: 'metricas', pasos: 3, componente: simulacion('Metricas') },
+  { id: 'respuesta-carga', pasos: 3, componente: simulacion('RespuestaCarga') },
+  { id: 'ruido', pasos: 2, componente: simulacion('Ruido') },
+  { id: 'adquisiciones', pasos: 2, componente: simulacion('Adquisiciones') },
+  { id: 'umbrales', pasos: 1, componente: simulacion('Umbrales') },
+  { id: 'localizacion', pasos: 1, componente: simulacion('Localizacion') },
+  { id: 'metodos-kim', pasos: 2, componente: simulacion('MetodosKim') },
+  { id: 'comparacion3d', pasos: 1, componente: simulacion('Comparacion3D') },
+  { id: 'comparacion-f1', pasos: 2, componente: simulacion('ComparacionF1') },
+  { id: 'requisitos', pasos: 3, componente: simulacion('Requisitos') },
   { id: 'referencias', pasos: 1, componente: PortadaReferencias },
   ...bibliografia,
 ] satisfies Diapositiva[]
