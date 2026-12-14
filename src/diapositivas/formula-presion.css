@@ -1,4 +1,14 @@
-.termino-presion[data-activo="true"] { color: var(--enfasis); }
+.formula-presion {
+  font-family: math, serif;
+  font-size: 5.2cqw;
+  font-weight: 400;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.formula-presion b { font-weight: 700; }
+.formula-presion [data-activo="true"] { color: var(--enfasis); }
+.formula-presion[data-resaltada="true"] > span:not([data-activo="true"]) { opacity: .55; }
 
 .portada.gruneisen {
   padding: 2cqw 4cqw 0;

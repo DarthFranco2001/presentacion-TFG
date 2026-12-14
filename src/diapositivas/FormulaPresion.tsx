@@ -1,19 +1,24 @@
 import './formula-presion.css'
 
+function PosicionYLongitud() {
+  return (<>(<b>r</b>, <i>λ</i>)</>)
+}
+
 export default function FormulaPresion({ activo }: { activo?: 'presion' | 'gamma' | 'absorcion' | 'fluencia' }) {
-  const secundario = activo ? .55 : 1
   return (
-    <div role="math" aria-label="Pe subíndice cero igual a gamma por mu subíndice a por fi"
-      style={{ fontFamily: 'math, serif', fontSize: '6cqw' }}>
-      <span className="termino-presion" data-activo={activo === 'presion'} style={{ opacity: activo && activo !== 'presion' ? .55 : 1 }}>
-        <i>P</i><sub>0</sub>
+    <div className="formula-presion" role="math" data-resaltada={Boolean(activo)}
+      aria-label="Presión inicial en la posición r y longitud de onda lambda, igual a gamma de r por mu sub a de r y lambda por fi de r y lambda">
+      <span data-activo={activo === 'presion'}>
+        <i>P</i><sub>0</sub><PosicionYLongitud />
       </span>
-      <span style={{ opacity: secundario }}> = </span>
-      <span className="termino-presion" data-activo={activo === 'gamma'} style={{ opacity: activo && activo !== 'gamma' ? .55 : 1 }}>Γ</span>
-      <span className="termino-presion" data-activo={activo === 'absorcion'} style={{ opacity: activo && activo !== 'absorcion' ? .55 : 1 }}>
-        <i>μ</i><sub><i>a</i></sub>
+      <span> = </span>
+      <span data-activo={activo === 'gamma'}>Γ(<b>r</b>)</span>
+      {' '}
+      <span data-activo={activo === 'absorcion'}>
+        <i>μ</i><sub><i>a</i></sub><PosicionYLongitud />
       </span>
-      <span className="termino-presion" data-activo={activo === 'fluencia'} style={{ opacity: activo && activo !== 'fluencia' ? .55 : 1 }}>Φ</span>
+      {' '}
+      <span data-activo={activo === 'fluencia'}>Φ<PosicionYLongitud /></span>
     </div>
   )
 }
