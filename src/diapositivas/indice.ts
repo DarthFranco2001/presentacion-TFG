@@ -31,6 +31,8 @@ import MetodoDumani from './MetodoDumani'
 import PropuestaInicial from './PropuestaInicial'
 import ProductoDirectoInverso from './ProductoDirectoInverso'
 import MontajeExperimental from './MontajeExperimental'
+import AntecedentesDeteccion from './AntecedentesDeteccion'
+import EjemplosDeteccion from './EjemplosDeteccion'
 
 export type Diapositiva = {
   id: string
@@ -68,4 +70,6 @@ export const diapositivas = [
   { id: 'propuesta-inicial', pasos: 1, componente: PropuestaInicial },
   { id: 'producto-directo-inverso', pasos: 1, componente: ProductoDirectoInverso },
   { id: 'montaje-experimental', pasos: 1, componente: MontajeExperimental },
+  { id: 'antecedentes-deteccion', pasos: 1, componente: AntecedentesDeteccion },
+  { id: 'ejemplos-deteccion', pasos: 1, componente: EjemplosDeteccion },
 ] satisfies Diapositiva[]

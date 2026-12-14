@@ -1,0 +1,39 @@
+.ejemplos-deteccion {
+  position: absolute;
+  inset: 1cqw 4cqw 12%;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+}
+
+.ejemplos-deteccion article {
+  display: grid;
+  grid-template-columns: 36cqw repeat(3, 1fr);
+  gap: 1.6cqw;
+  align-items: center;
+}
+
+.ejemplos-deteccion article + article { border-top: .1cqw solid color-mix(in srgb, currentColor 25%, transparent); }
+.detalle-operacion h2 { font-size: 2.55cqw; letter-spacing: -.04em; margin: 0; }
+.formula-operacion {
+  display: grid;
+  width: max-content;
+  justify-items: center;
+  margin: .85cqw 0;
+  font: 2.45cqw/1.1 math, serif;
+}
+
+.formula-operacion sub { font-size: .65em; }
+.formula-operacion > span:first-child {
+  min-width: 100%;
+  padding: 0 .35cqw .18cqw;
+  border-bottom: .13cqw solid;
+  margin-bottom: .18cqw;
+}
+
+.detalle-operacion p { font-size: 1.66cqw; line-height: 1.25; margin: 0 0 .65cqw; text-wrap: pretty; }
+.detalle-operacion a { font-size: 1.3cqw; color: var(--secundario); text-decoration: none; }
+.detalle-operacion a:hover { text-decoration: underline; }
+.ejemplos-deteccion figure { margin: 0; text-align: center; }
+.ejemplos-deteccion img { display: block; width: 100%; height: 16.8cqw; object-fit: contain; }
+.ejemplos-deteccion figcaption { margin-top: .7cqw; font-size: 1.55cqw; }
+.ejemplos-deteccion figure:last-child figcaption { color: var(--enfasis); font-weight: 650; }
