@@ -1,0 +1,28 @@
+.formulacion {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+  font-size: 2cqw;
+  font-weight: 550;
+}
+.formulacion h1 { margin: 1.6cqw 0 0; font-size: 3.6cqw; letter-spacing: -.045em; }
+.formulacion > div { position: absolute; translate: -50% 0; white-space: nowrap; }
+.formulacion canvas { width: 15.5cqw; height: 15.5cqw; display: block; margin: auto; cursor: grab; touch-action: none; }
+.formulacion canvas:active { cursor: grabbing; }
+.formulacion .estado-guia { left: 50%; top: 6.3cqw; }
+.formulacion[data-paso="0"] .estado-guia { transform: translateY(11cqw) scale(1.58); }
+.formulacion .par-guia { left: 22%; top: 23.85cqw; }
+.formulacion .par-guia canvas { width: 31cqw; }
+.formulacion .oro-guia { left: 78%; top: 23.85cqw; }
+.formulacion div[aria-hidden="true"] { visibility: hidden; opacity: 0; }
+.formulacion [role="math"] { font: 2.65cqw/1 math, serif; margin-left: .5cqw; }
+.formulacion .regla-guia { top: 27.5cqw; left: 53.25%; }
+.formulacion .exactitud-guia { top: 45cqw; left: 50%; margin: 0; font-size: 3.55cqw; }
+.formulacion svg { position: absolute; inset: 0; width: 100%; pointer-events: none; }
+.formulacion svg > path { stroke: currentColor; stroke-width: 2.6; marker-end: url(#punta-guia); }
+@media (prefers-reduced-motion: no-preference) {
+  .formulacion .estado-guia { transition: transform .48s ease; }
+  .formulacion div[aria-hidden="false"] { transition: opacity .45s .2s; }
+  .formulacion svg > path, .regla-guia, .exactitud-guia { animation: entrada-voxel .45s ease both; }
+}
+.formulacion svg > path.enfasis { marker-end: none; fill: currentColor; }

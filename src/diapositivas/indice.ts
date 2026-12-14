@@ -42,6 +42,7 @@ import HipotesisModelo from './HipotesisModelo'
 import FactorizacionHadamard from './FactorizacionHadamard'
 import ProblemaDeteccion from './ProblemaDeteccion'
 import Observaciones from './Observaciones'
+import FormulacionDeteccion from './FormulacionDeteccion'
 
 export type Diapositiva = {
   id: string
@@ -90,4 +91,5 @@ export const diapositivas = [
   { id: 'factorizacion-hadamard', pasos: 1, componente: FactorizacionHadamard },
   { id: 'problema-deteccion', pasos: 1, componente: ProblemaDeteccion },
   { id: 'observaciones', pasos: 5, componente: Observaciones },
+  { id: 'formulacion-deteccion', pasos: 5, componente: FormulacionDeteccion },
 ] satisfies Diapositiva[]

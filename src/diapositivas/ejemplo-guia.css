@@ -2,12 +2,14 @@
   position: absolute;
   inset: 0;
   text-align: center;
+}
+.ejemplo-guia, .formulacion {
   --vasos: 355 80%;
   --tumor: 205 58%;
   --oro: 44 100%;
 }
-[data-tema="claro"] .ejemplo-guia { --tumor: 24 55%; }
-[data-tema="daltonismo"] .ejemplo-guia { --vasos: 205 90%; --tumor: 30 94%; }
+[data-tema="claro"] :is(.ejemplo-guia, .formulacion) { --tumor: 24 55%; }
+[data-tema="daltonismo"] :is(.ejemplo-guia, .formulacion) { --vasos: 205 90%; --tumor: 30 94%; }
 .ejemplo-guia h1 { margin: 1.6cqw 0 0; font-size: 3.6cqw; letter-spacing: -.045em; }
 .ejemplo-guia p { margin: .3cqw 0; font-size: 2.35cqw; }
 .ejemplo-guia canvas { display: block; width: 100cqw; height: 29cqw; cursor: grab; touch-action: none; }

@@ -3,7 +3,7 @@ import { camara, presion } from './volumenDiscreto'
 // JanusPA eta_08_0p1000, 810 y 931 nm. Para la visualización se conserva
 // la misma región en ambas imágenes (suma > 3300 Pa). Cada registro contiene
 // x,y,z (uint8) y ambas presiones (float32 LE, Pa) antes de normalizar.
-function separar(buffer: ArrayBuffer) {
+export function separar(buffer: ArrayBuffer) {
   const datos = new DataView(buffer)
   const series = [0,1,2].map(() => ({ puntos: [] as number[][], local: 0 }))
   for (let i=0; i<datos.byteLength; i+=11) {
@@ -26,8 +26,8 @@ function separar(buffer: ArrayBuffer) {
 
 const limitar = (v: number) => Math.min(1, Math.max(0,v))
 const suave = (v: number) => (1-Math.cos(Math.PI*limitar(v)))/2
-const naranja = ['#873e40','#a74637','#bd5737','#d86c33','#ed873a','#ffa957','#ffcf88','#fff0c6']
-const azul = ['#31568e','#396ca7','#3d85c3','#49a1d7','#65bbeb','#84d7fc','#a7e5ff','#d6f6ff']
+export const naranja = ['#873e40','#a74637','#bd5737','#d86c33','#ed873a','#ffa957','#ffcf88','#fff0c6']
+export const azul = ['#31568e','#396ca7','#3d85c3','#49a1d7','#65bbeb','#84d7fc','#a7e5ff','#d6f6ff']
 
 export function iniciarObservaciones(canvas: HTMLCanvasElement) {
   const ctx = canvas.getContext('2d')!
