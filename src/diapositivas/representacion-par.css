@@ -1,0 +1,36 @@
+.representacion-par { position: absolute; inset: 0 0 12%; text-align: center; }
+.representacion-par h1 { margin: 1.6cqw 0 0; font-size: 3.6cqw; letter-spacing: -.045em; }
+.representacion-par h2 { margin: 0 0 2cqw; font-size: 2.5cqw; font-weight: 550; }
+.representacion-par [role="math"] { font: 4.5cqw/1.1 math, serif; white-space: nowrap; }
+.representacion-par sub { font-size: .61em; }
+.representacion-par .referencia-par {
+  display: grid;
+  align-items: center;
+  height: 16cqw;
+  margin-top: 1.2cqw;
+  color: var(--secundario);
+  font-size: 3.5cqw;
+}
+.desarrollo-par { position: absolute; top: 54%; translate: 0 -50%; width: 100%; }
+.referencia-par + .desarrollo-par { top: 73%; }
+.matriz-par {
+  position: relative;
+  display: inline-grid;
+  vertical-align: middle;
+  padding: .12em .5em;
+  gap: .25em .9em;
+}
+.diagonal-par { grid-template-columns: repeat(2, auto); }
+.matriz-par::before, .matriz-par::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  width: .58em;
+  border-radius: 50%;
+}
+.matriz-par::before { left: 0; border-left: .065em solid; }
+.matriz-par::after { right: 0; border-right: .065em solid; }
+@media (prefers-reduced-motion: no-preference) {
+  .referencia-par, .desarrollo-par { animation: entrada-voxel .4s both; }
+}
+.representacion-par .abreviatura-par { margin-top: 3cqw; font-size: 2.8cqw; color: var(--secundario); }
