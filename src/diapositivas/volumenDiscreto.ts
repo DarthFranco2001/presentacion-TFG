@@ -8,7 +8,7 @@ function suave(x: number) {
 const mezclar = (a: number, b: number, t: number) => a + (b - a) * t
 
 // Base ortográfica: las dos primeras coordenadas son de pantalla y la tercera ordena las caras.
-function camara(a: number, e: number) {
+export function camara(a: number, e: number) {
   const c = Math.cos(a), s = Math.sin(a), h = Math.cos(e), v = Math.sin(e)
   const proyectar = (x: number, y: number, z: number): Punto =>
     [x*c - y*s, (x*s + y*c)*v + z*h, (x*s + y*c)*h - z*v]
@@ -92,12 +92,12 @@ function malla(ctx: Contexto, vista: Camara, etapa: number, colores: string[], t
 // JanusPA, 840 nm, η=0.1, 12 millones de paquetes. Registros x,y,z y
 // 255 sqrt(p₀/max p₀). Para visualizar el interior se omiten presiones ≤ 300 Pa.
 const paleta = ['#643e91','#905098','#b85582','#d8636c','#f2824e','#ffab49','#ffd564','#fff4b0']
-function presion(ctx: Contexto, vista: Camara, datos: Uint8Array, cambio: number, local: number, acento: string, texto: string) {
+export function presion(ctx: Contexto, vista: Camara, datos: Uint8Array, cambio: number, local: number, acento: string, texto: string, escala = paleta, opacidad = 1) {
   const lado = 185
   const paso = lado/128
   ctx.translate(-100*local,0)
   ctx.strokeStyle = texto
-  ctx.globalAlpha = .32*cambio
+  ctx.globalAlpha = .32*cambio*opacidad
   ctx.lineWidth = 1
   ctx.beginPath()
   for (let i=0;i<8;i++) {
@@ -110,12 +110,12 @@ function presion(ctx: Contexto, vista: Camara, datos: Uint8Array, cambio: number
     }
   }
   ctx.stroke()
-  ctx.globalAlpha = cambio*(1-.78*local)
+  ctx.globalAlpha = cambio*(1-.78*local)*opacidad
   // Por intensidad creciente, para mantener visibles las presiones máximas.
   for (let i=0;i<datos.length;i+=4) {
     if (datos[i+2] > cambio*128) continue
     const [x,y] = vista.proyectar(datos[i]-63.5, datos[i+1]-63.5, datos[i+2]-63.5)
-    ctx.fillStyle = paleta[datos[i+3] >> 5]
+    ctx.fillStyle = escala[datos[i+3] >> 5]
     ctx.fillRect(x*paso-1,y*paso-1,2,2)
   }
   if (!local) return
@@ -134,7 +134,7 @@ function presion(ctx: Contexto, vista: Camara, datos: Uint8Array, cambio: number
   ctx.stroke()
   ctx.setLineDash([])
   vista.cubo(ctx,px,py,paso,[acento,acento,acento])
-  vista.cubo(ctx,mezclar(px,305,local),mezclar(py,0,local),78*local,[acento,'#d66b21','#ffce77'])
+  vista.cubo(ctx,mezclar(px,305,local),mezclar(py,0,local),78*local,escala === paleta ? [acento,'#d66b21','#ffce77'] : [acento,escala[2],escala[6]])
   ctx.fillStyle = texto
   ctx.textAlign = 'center'
   ctx.font = 'italic 26px math, serif'

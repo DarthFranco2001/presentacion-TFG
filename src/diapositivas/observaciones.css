@@ -1,0 +1,26 @@
+.observaciones {
+  --primera: #ff9f48;
+  --segunda: #69c9ff;
+  position: absolute;
+  inset: 0 0 13%;
+  text-align: center;
+}
+[data-tema="claro"] .observaciones { --primera: #b84500; --segunda: #00669c; }
+[data-tema="daltonismo"] .observaciones { --primera: #ffdc62; --segunda: #75c4ff; }
+.observaciones h1 { margin: 1.6cqw 0 .6cqw; font-size: 3.6cqw; letter-spacing: -.045em; }
+.observaciones canvas { width: 100cqw; height: 31cqw; display: block; cursor: grab; touch-action: none; }
+.observaciones canvas:active { cursor: grabbing; }
+.expresion-observacion, .observaciones td { font: 3.95cqw/1.1 math, serif; }
+.observaciones :is(sub, sup) { font-size: .6em; }
+.onda-primera { color: var(--primera); }
+.onda-segunda { color: var(--segunda); }
+.operaciones-posibles { margin-top: 1.1cqw; font: 2.5cqw/1 math, serif; }
+.observaciones table { width: 76cqw; margin: 5cqw auto 0; border-collapse: collapse; }
+.observaciones th { font-size: 2.45cqw; font-weight: 550; }
+.observaciones tbody th { text-align: left; }
+.observaciones thead th { width: 40%; }
+.observaciones :is(td,th) { padding: 2cqw 0; }
+.observaciones tbody tr { border-top: .1cqw solid color-mix(in srgb, currentColor 30%, transparent); }
+@media (prefers-reduced-motion: no-preference) {
+  .observaciones table, .expresion-observacion { animation: entrada-voxel .4s both; }
+}

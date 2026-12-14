@@ -39,6 +39,8 @@ import ModeloDiscreto from './ModeloDiscreto'
 import Voxeles from './Voxeles'
 import HipotesisModelo from './HipotesisModelo'
 import FactorizacionHadamard from './FactorizacionHadamard'
+import ProblemaDeteccion from './ProblemaDeteccion'
+import Observaciones from './Observaciones'
 
 export type Diapositiva = {
   id: string
@@ -84,4 +86,6 @@ export const diapositivas = [
   { id: 'voxeles', pasos: 6, componente: Voxeles },
   { id: 'hipotesis-modelo', pasos: 1, componente: HipotesisModelo },
   { id: 'factorizacion-hadamard', pasos: 1, componente: FactorizacionHadamard },
+  { id: 'problema-deteccion', pasos: 1, componente: ProblemaDeteccion },
+  { id: 'observaciones', pasos: 5, componente: Observaciones },
 ] satisfies Diapositiva[]
