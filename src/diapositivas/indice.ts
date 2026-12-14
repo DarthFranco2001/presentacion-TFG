@@ -27,6 +27,7 @@ import SpectralColoring from './SpectralColoring'
 import PreguntaDeteccion from './PreguntaDeteccion'
 import AplicacionContraste from './AplicacionContraste'
 import Ganglios from './Ganglios'
+import MetodoDumani from './MetodoDumani'
 
 export type Diapositiva = {
   id: string
@@ -60,4 +61,5 @@ export const diapositivas = [
   { id: 'pregunta-deteccion', pasos: 1, componente: PreguntaDeteccion },
   { id: 'aplicacion-contraste', pasos: 1, componente: AplicacionContraste },
   { id: 'ganglios', pasos: 5, componente: Ganglios },
+  { id: 'metodo-dumani', pasos: 4, componente: MetodoDumani },
 ] satisfies Diapositiva[]

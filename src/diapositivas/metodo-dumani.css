@@ -1,0 +1,101 @@
+.metodo-dumani {
+  --hb: #ff817d;
+  --hbo: #66caff;
+  --oro: #f9cc50;
+  position: absolute;
+  inset: 0 0 13%;
+  text-align: center;
+}
+[data-tema="claro"] .metodo-dumani {
+  --hb: #b42535;
+  --hbo: #0068ad;
+  --oro: #936400;
+}
+[data-tema="daltonismo"] .metodo-dumani {
+  --hb: #ef96ca;
+  --hbo: #69caff;
+  --oro: #ffdf58;
+}
+.metodo-dumani h1 {
+  font-size: 3.7cqw;
+  letter-spacing: -.05em;
+  margin: 1.9cqw 0 0;
+}
+.espectros-dumani {
+  position: absolute;
+  width: 61cqw;
+  left: 3cqw;
+  top: 11cqw;
+  transition: width .55s, left .55s, top .55s, opacity .35s;
+}
+[data-paso="0"] .espectros-dumani {
+  width: 72cqw;
+  left: 14cqw;
+  top: 8cqw;
+}
+.leyenda-dumani, .leyenda-dumani span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6cqw;
+}
+.leyenda-dumani { gap: 2.4cqw; font-size: 1.65cqw; margin-bottom: 1cqw; }
+.leyenda-dumani svg { width: 3.8cqw; }
+.espectros-dumani > svg { width: 100%; font-size: 20px; fill: currentColor; text-anchor: middle; }
+.espectros-dumani text[text-anchor="end"] { text-anchor: end; }
+.pendiente-dumani { stroke-dasharray: 1; animation: trazar-pendiente 1s ease both; }
+@keyframes trazar-pendiente { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+.indicador-dumani {
+  font: 2.85cqw/1.1 math, serif;
+  white-space: nowrap;
+}
+.indicador-dumani sub { font-size: .62em; }
+.razon-dumani, .resultado-dumani, .factor-dumani {
+  position: absolute;
+  top: 26cqw;
+  transform: translate(-50%, -50%);
+}
+.razon-dumani {
+  left: 84.5cqw;
+  top: 15cqw;
+  transition: left .8s ease, top .8s ease, font-size .8s ease, opacity .35s;
+}
+.razon-dumani + .razon-dumani { top: 24cqw; }
+.razon-dumani[data-visible="false"], [data-paso="3"] .espectros-dumani { opacity: 0; }
+[data-paso="1"] .razon-dumani:first-of-type { top: 19.5cqw; }
+[data-paso="2"] .razon-dumani:first-of-type { opacity: .55; }
+.nombre-razon, .producto-dumani {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.nombre-razon { right: calc(100% + 1cqw); transition: opacity .25s; }
+.fraccion-dumani { display: grid; gap: .35cqw; }
+.fraccion-dumani > span:first-child { padding-bottom: .35cqw; border-bottom: .15cqw solid; }
+[data-paso="3"] .razon-dumani { top: 26cqw; left: 32cqw; font-size: 3.8cqw; }
+[data-paso="3"] .razon-dumani + .razon-dumani { left: 57cqw; }
+[data-paso="3"] .nombre-razon { opacity: 0; }
+.producto-dumani { left: calc(50% + 12cqw); }
+.resultado-dumani, .factor-dumani, .producto-dumani {
+  font-size: 3.8cqw;
+  animation: completar-dumani .35s .65s both;
+}
+.resultado-dumani { left: 14cqw; }
+.factor-dumani { left: 82cqw; }
+@keyframes completar-dumani { from { opacity: 0; } to { opacity: 1; } }
+.intuicion-dumani {
+  position: absolute;
+  left: 66cqw;
+  width: 32cqw;
+  top: 32cqw;
+  margin: 0;
+  font-size: 1.95cqw;
+  line-height: 1.35;
+  text-wrap: balance;
+  animation: completar-dumani .4s both;
+}
+[data-paso="1"] .intuicion-dumani { top: 28cqw; }
+@media (prefers-reduced-motion: reduce) {
+  .metodo-dumani * { transition: none; animation: none; }
+}
