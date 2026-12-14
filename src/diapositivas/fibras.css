@@ -1,0 +1,41 @@
+.fibras {
+  --caso: #67dca7;
+  position: absolute;
+  inset: 0;
+  text-align: center;
+}
+.fibras[data-colision="true"] { --caso: #ff9185; }
+[data-tema="claro"] .fibras { --caso: #087451; }
+[data-tema="claro"] .fibras[data-colision="true"] { --caso: #b23022; }
+[data-tema="daltonismo"] .fibras { --caso: #89d7ff; }
+[data-tema="daltonismo"] .fibras[data-colision="true"] { --caso: #ffca63; }
+.fibras h1 { margin: 1.6cqw 0 0; font-size: 3.6cqw; letter-spacing: -.045em; }
+.conjuntos { position: absolute; inset: 0; width: 100%; fill: currentColor; }
+.conjuntos text { font: 550 23px system-ui; text-anchor: middle; }
+.conjuntos tspan { font: 30px math, serif; }
+.conjuntos ellipse { fill: none; stroke: currentColor; stroke-width: 1.8; }
+.conjuntos > ellipse { opacity: .56; }
+.otros-estados { opacity: .45; }
+.otros-estados path, .misma-observacion path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  marker-end: url(#flecha-fibra);
+}
+[data-fibra="true"] .otros-estados { opacity: .23; }
+[data-fibra="true"] .misma-observacion { color: var(--enfasis); fill: currentColor; }
+.conjuntos .contorno-fibra { stroke-dasharray: 6 5; fill: currentColor; fill-opacity: .07; }
+.presencia-oro text { font-size: 20px; }
+[data-colision="true"] .presencia-oro text:last-child { fill: var(--caso); }
+.pie-fibra { position: absolute; top: 39.5cqw; width: 100%; }
+.pie-fibra strong { display: inline-flex; gap: .6cqw; align-items: center; font-size: 2.45cqw; }
+.pie-fibra [role="math"] { margin-top: .75cqw; font: 3.2cqw/1.1 math, serif; }
+.pie-fibra sup { font-size: .6em; }
+.caso-fibra strong { color: var(--caso); }
+.caso-fibra svg { width: 2.4cqw; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .otros-estados, .misma-observacion { transition: color .35s, opacity .35s; }
+  .contorno-fibra, .presencia-oro text, .pie-fibra > *, .caso-fibra strong { animation: entrada-voxel .4s ease both; }
+}
+.misma-observacion path { marker-end: url(#punta-observacion); }
+[data-fibra="true"] #punta-observacion { fill: var(--enfasis); }
