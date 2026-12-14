@@ -43,7 +43,7 @@ export const diapositivas = [
   { id: 'ecuacion-presion-inicial', pasos: 1, componente: EcuacionPresionInicial },
   { id: 'formula-presion-inicial', pasos: 1, componente: FormulaPresionInicial },
   { id: 'gruneisen', pasos: 1, componente: Gruneisen },
-  { id: 'espectros-absorcion', pasos: 1, componente: EspectrosAbsorcion },
+  { id: 'espectros-absorcion', pasos: 3, componente: EspectrosAbsorcion },
   { id: 'fluencia', pasos: pasosFluencia, componente: Fluencia },
   { id: 'presion-inicial', pasos: 1, componente: PresionInicial },
   { id: 'preguntas-uso', pasos: 1, componente: PreguntasUso },

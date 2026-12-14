@@ -13,11 +13,54 @@ const curvas = [
 const x = (nm: number) => 104 + (nm - 680) * 872 / 290
 const y = (mu: number) => 22 + 62 * (3 - Math.log10(mu))
 
-export default function EspectrosAbsorcion() {
+export default function EspectrosAbsorcion({ paso }: { paso: number }) {
   return (
     <section className="portada espectros" aria-labelledby="titulo-espectros">
       <FormulaPresion activo="absorcion" />
       <h1 id="titulo-espectros">Coeficiente de absorción</h1>
+      {paso === 0 ? <GraficoEspectros /> : <SumatoriaAbsorcion desarrollada={paso === 1} />}
+    </section>
+  )
+}
+
+function SumatoriaAbsorcion({ desarrollada }: { desarrollada: boolean }) {
+  const coeficiente = <span className="enfasis"><i>μ</i><sub><i>a</i></sub>(<b>r</b>, <i>λ</i>)</span>
+
+  if (desarrollada) {
+    return (
+      <div className="sumatoria-absorcion desarrollada" role="math"
+        aria-label="El coeficiente de absorción local es la suma de los productos de concentración por coeficiente de absorción de Hb, HbO₂, agua y lípidos.">
+        {coeficiente}
+        {curvas.map(({ nombre }, indice) => (
+          <span className="termino-absorcion" key={nombre}>
+            <span>{indice === 0 ? '=' : '+'}</span>
+            <span>
+              <i>c</i><sub>{nombre}</sub>(<b>r</b>)&thinsp;<i>κ</i><sub>{nombre}</sub>(<i>λ</i>)
+            </span>
+          </span>
+        ))}
+      </div>
+    )
+  }
+
+  return (
+    <div className="sumatoria-absorcion" role="math"
+      aria-label="Mu sub a de posición r y longitud de onda lambda es la suma, desde n igual a uno hasta N, de la concentración local de cada cromóforo por su coeficiente de absorción molar a esa longitud de onda">
+      {coeficiente}
+      <span>=</span>
+      <span className="signo-suma">
+        <i>N</i>
+        <span>∑</span>
+        <span><i>n</i> = 1</span>
+      </span>
+      <span><i>c</i><sub><i>n</i></sub>(<b>r</b>)&thinsp;<i>κ</i><sub><i>n</i></sub>(<i>λ</i>)</span>
+    </div>
+  )
+}
+
+function GraficoEspectros() {
+  return (
+    <>
       <div className="leyenda-espectros">
         {curvas.map(({ nombre, trazo, clase }) => (
           <span key={nombre}>
@@ -48,6 +91,6 @@ export default function EspectrosAbsorcion() {
             strokeDasharray={trazo} points={valores.map((mu, i) => `${x(680 + i)},${y(mu)}`).join(' ')} />
         ))}
       </svg>
-    </section>
+    </>
   )
 }
