@@ -40,7 +40,7 @@ export default function DeteccionBinaria({ paso }: { paso: number }) {
   return <section className="binaria">
     <h1>Detección binaria</h1>
     <canvas ref={canvas} data-paso={paso} role="img" aria-hidden={paso===3}
-      aria-label={['Vóxeles con y sin oro en JanusPA','Proyección de cada vóxel al plano de presiones a 810 y 931 nm','Pares de presión separados según la máscara de oro de JanusPA'][paso]} />
+      aria-label={['Vóxeles con y sin oro en JanusPA','Proyección de cada vóxel al plano de presiones en λ₁ y λ₂','Pares de presión separados según la máscara de oro de JanusPA'][paso]} />
     <div key={paso} className="contenido-binario">
       {paso===0 && <div className="definicion-binaria" role="math">
         <span>{t} =</span>

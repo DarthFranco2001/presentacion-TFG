@@ -90,7 +90,7 @@ export function iniciarPlano(canvas: HTMLCanvasElement) {
       ctx.fillText(String(k),u,298)
     }
     ctx.font = '500 19px system-ui'
-    ctx.fillText('810 nm · Presión (kPa)',740,329)
+    ctx.fillText('Presión inicial en λ₁ (kPa)',740,329)
     ctx.font = '16px system-ui'
     ctx.fillStyle = color('secundario')
     ctx.fillText('Escala ln(1 + p) en ambos ejes',740,17)
@@ -99,7 +99,7 @@ export function iniciarPlano(canvas: HTMLCanvasElement) {
     ctx.save()
     ctx.translate(478,152)
     ctx.rotate(-Math.PI/2)
-    ctx.fillText('931 nm · Presión (kPa)',0,0)
+    ctx.fillText('Presión inicial en λ₂ (kPa)',0,0)
     ctx.restore()
     const revelar = suave((t-1500)/1400)
     if (revelar) {

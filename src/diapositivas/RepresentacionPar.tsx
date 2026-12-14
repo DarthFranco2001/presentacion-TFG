@@ -44,62 +44,62 @@ const criterio = <>({diferencia}) ∩ ({rayo}) = ∅</>
 const hipotesis = 'Condiciones físicas equivalentes'
 const libertad = 'Libre combinación de fondo y concentración'
 
-type Paso = { titulo: ReactNode; formula: ReactNode; nota?: ReactNode }
+type Paso = { eje: string; titulo: ReactNode; formula: ReactNode; nota?: ReactNode }
 const pasos: Paso[] = [
-  { titulo: <>Observación local para <i>i</i> ≔ (<i>S</i>, <i>v</i>)</>, formula: <>{local} = {columna}</>,
+  { eje: 'Presión inicial', titulo: <>Observación local para <i>i</i> ≔ (<i>S</i>, <i>v</i>)</>, formula: <>{local} = {columna}</>,
     nota: <><i>p</i><span className="indices-voxel"><i>j</i><i>i</i></span> ≔ <i>p</i><span className="indices-voxel"><i>S</i><i>v</i></span>(<i>λ</i><sub><i>j</i></sub>),&emsp;<i>j</i> ∈ {'{1, 2}'}</> },
-  { titulo: 'Vector de absorción molar', formula: <>
+  { eje: 'Absorción molar', titulo: 'Vector de absorción molar', formula: <>
     <span className="enfasis"><Kappa/></span> ≔ <Matriz>{([1,2] as const).map(n =>
       <span key={n}><i>κ</i><sub><i>n</i></sub><Onda n={n}/></span>
     )}</Matriz>
   </> },
-  { titulo: 'Peso de cada cromóforo', formula: <><i>c</i><sub><i>n,i</i></sub><Kappa/></>, nota: 'La concentración cambia la longitud del vector.' },
-  { titulo: 'Fondo espectral', formula: <>
+  { eje: 'Aporte a la absorción', titulo: 'Peso de cada cromóforo', formula: <><i>c</i><sub><i>n,i</i></sub><Kappa/></>, nota: 'La concentración cambia la longitud del vector.' },
+  { eje: 'Absorción del fondo', titulo: 'Fondo espectral', formula: <>
     <span className="enfasis"><b>f</b>{indice}</span> ≔ {' '}
     <span className="producto-indices"><i>N</i><span>∑</span><span><i>n</i> = 1</span><span><i>n</i> ≠ <i>m</i></span></span>
     {' '}<i>c</i><sub><i>n,i</i></sub><Kappa/>
   </> },
-  { titulo: 'Aporte de las nanopartículas de oro', formula: <>{f} + {aporte}</> },
-  { titulo: 'Matriz de fluencias', formula: <>
+  { eje: 'Absorción total', titulo: 'Aporte de las nanopartículas de oro', formula: <>{f} + {aporte}</> },
+  { eje: 'Energía absorbida por volumen', titulo: 'Matriz de fluencias', formula: <>
     <span className="enfasis"><b>D</b><sub>Φ,<i>i</i></sub></span> ≔ <Matriz diagonal>
       <span><i>ϕ</i>{indice}<Onda n={1}/></span><span>0</span>
       <span>0</span><span><i>ϕ</i>{indice}<Onda n={2}/></span>
     </Matriz>
   </> },
-  { titulo: 'Representación por instancia', formula: producto, nota: 'El parámetro de Grüneisen escala ambas componentes por igual.' },
+  { eje: 'Presión inicial', titulo: 'Representación por instancia', formula: producto, nota: 'El parámetro de Grüneisen escala ambas componentes por igual.' },
 ]
 
 const secuencia: { titulo:string; pasos:Paso[] }[] = [
   { titulo:'Representación conjunta del par', pasos },
   { titulo:'¿Puede el fondo ocultar la presencia del oro?', pasos:[
-    { titulo:'Dos fondos distintos', formula:<>{f0} ≠ {f1}</>, nota:'i₀ sin oro · i₁ con oro' },
-    { titulo:'Aumenta la concentración de oro', formula:<>{f1} + {c1}</> },
-    { titulo:'Coincidencia espectral', formula:igualdad, nota:'La contribución del oro compensa la diferencia entre los fondos.' },
-    { titulo:'Condición de compensación', formula:choque },
+    { eje: 'Absorción del fondo', titulo:'Dos fondos distintos', formula:<>{f0} ≠ {f1}</>, nota:'i₀ sin oro · i₁ con oro' },
+    { eje: 'Absorción', titulo:'Aumenta la concentración de oro', formula:<>{f1} + {c1}</> },
+    { eje: 'Absorción', titulo:'Coincidencia espectral', formula:igualdad, nota:'La contribución del oro compensa la diferencia entre los fondos.' },
+    { eje: 'Absorción', titulo:'Condición de compensación', formula:choque },
   ] },
   { titulo:hipotesis, pasos:[
-    { titulo:'Misma fluencia en cada longitud de onda', formula:<><b>D</b><sub>Φ,i₀</sub> = <b>D</b><sub>Φ,i₁</sub> = {D}<sub>Φ</sub></>, nota:'Ambas fluencias son estrictamente positivas.' },
-    { titulo:'Escalamiento por eje', formula:<>{D}<sub>Φ</sub>{f0} = {D}<sub>Φ</sub>({f1} + {c1})</>, nota:'La matriz diagonal común es invertible.' },
-    { titulo:'Mismo parámetro de Grüneisen', formula:<>γ<sub>i₀</sub> = γ<sub>i₁</sub> &gt; 0</>, nota:'Los dos puntos siguen coincidiendo.' },
-    { titulo:'Colisión', formula:<><i>o</i><sub>p</sub>(i₀) = <i>o</i><sub>p</sub>(i₁)<br/>⇕<br/>{choque}</>, nota:config },
+    { eje: 'Absorción', titulo:'Misma fluencia en cada longitud de onda', formula:<><b>D</b><sub>Φ,i₀</sub> = <b>D</b><sub>Φ,i₁</sub> = {D}<sub>Φ</sub></>, nota:'Ambas fluencias son estrictamente positivas.' },
+    { eje: 'Energía absorbida por volumen', titulo:'Escalamiento por eje', formula:<>{D}<sub>Φ</sub>{f0} = {D}<sub>Φ</sub>({f1} + {c1})</>, nota:'La matriz diagonal común es invertible.' },
+    { eje: 'Presión inicial', titulo:'Mismo parámetro de Grüneisen', formula:<>γ<sub>i₀</sub> = γ<sub>i₁</sub> &gt; 0</>, nota:'Los dos puntos siguen coincidiendo.' },
+    { eje: 'Presión inicial', titulo:'Colisión', formula:<><i>o</i><sub>p</sub>(i₀) = <i>o</i><sub>p</sub>(i₁)<br/>⇕<br/>{choque}</>, nota:config },
   ] },
   { titulo:'Identificabilidad del par', pasos:[
-    { titulo:'Fondos sin oro', formula:<>{F0} ≔ {'{'}{f} ∣ <i>t</i><sub>m</sub>(i) = 0{'}'}</>, nota:'i ∈ ℐ' },
-    { titulo:'Fondos en presencia de oro', formula:<>{F1} ≔ {'{'}{f} ∣ <i>t</i><sub>m</sub>(i) = 1{'}'}</>, nota:'i ∈ ℐ' },
-    { titulo:'Contribuciones totales con oro', formula:<>{C} ≔ {'{'}{f} + {aporte} ∣ <i>t</i><sub>m</sub>(i) = 1{'}'}</>, nota:'Cada fondo conserva la concentración de su propia instancia.' },
-    { titulo:'Resultado 3', formula:disjuntos, nota:'En condiciones físicas equivalentes, existe una regla local exacta si y solo si se cumple esta condición.' },
+    { eje: 'Absorción del fondo', titulo:'Fondos sin oro', formula:<>{F0} ≔ {'{'}{f} ∣ <i>t</i><sub>m</sub>(i) = 0{'}'}</>, nota:'i ∈ ℐ' },
+    { eje: 'Absorción del fondo', titulo:'Fondos en presencia de oro', formula:<>{F1} ≔ {'{'}{f} ∣ <i>t</i><sub>m</sub>(i) = 1{'}'}</>, nota:'i ∈ ℐ' },
+    { eje: 'Absorción', titulo:'Contribuciones totales con oro', formula:<>{C} ≔ {'{'}{f} + {aporte} ∣ <i>t</i><sub>m</sub>(i) = 1{'}'}</>, nota:'Cada fondo conserva la concentración de su propia instancia.' },
+    { eje: 'Absorción', titulo:'Resultado 3', formula:disjuntos, nota:'En condiciones físicas equivalentes, existe una regla local exacta si y solo si se cumple esta condición.' },
   ] },
   { titulo:libertad, pasos:[
-    { titulo:'Concentraciones positivas admisibles', formula:<>{positivo} ≔ {'{'}<i>c</i><sub>m,i</sub> ∣ <i>t</i><sub>m</sub>(i) = 1{'}'}</>, nota:'i ∈ ℐ' },
-    { titulo:'Cualquier fondo con cualquier concentración', formula:<>{F1} × {positivo} =<br/>{'{'}({f}, <i>c</i><sub>m,i</sub>) ∣ <i>t</i><sub>m</sub>(i) = 1{'}'}</>, nota:'Cada fondo admite ahora todas las concentraciones positivas de C₊.' },
-    { titulo:'Todos los desplazamientos admisibles', formula:<>{C} = {F1} + {rayo}</>, nota:'En este ejemplo, la nueva región alcanza los fondos sin oro.' },
+    { eje: 'Absorción', titulo:'Concentraciones positivas admisibles', formula:<>{positivo} ≔ {'{'}<i>c</i><sub>m,i</sub> ∣ <i>t</i><sub>m</sub>(i) = 1{'}'}</>, nota:'i ∈ ℐ' },
+    { eje: 'Absorción', titulo:'Cualquier fondo con cualquier concentración', formula:<>{F1} × {positivo} =<br/>{'{'}({f}, <i>c</i><sub>m,i</sub>) ∣ <i>t</i><sub>m</sub>(i) = 1{'}'}</>, nota:'Cada fondo admite ahora todas las concentraciones positivas de C₊.' },
+    { eje: 'Absorción', titulo:'Todos los desplazamientos admisibles', formula:<>{C} = {F1} + {rayo}</>, nota:'En este ejemplo, la nueva región alcanza los fondos sin oro.' },
   ] },
   { titulo:'Diferencias de fondos', pasos:[
-    { titulo:'Condición de compensación', formula:choque },
-    { titulo:'Todas las diferencias posibles', formula:<>{diferencia} =<br/>{'{'}{f0} − {f1} ∣ {f0} ∈ {F0}, {f1} ∈ {F1}{'}'}</> },
-    { titulo:'Aportes posibles del oro', formula:<>{rayo} = {'{'}<i>c</i><Kappa n="m"/> ∣ <i>c</i> ∈ {positivo}{'}'}</> },
-    { titulo:'Intersección en el ejemplo', formula:<>({diferencia}) ∩ ({rayo}) ≠ ∅</>, nota:'Una diferencia de fondos coincide con un aporte admisible del oro.' },
-    { titulo:'Resultado 4', formula:criterio, nota:'Con condiciones físicas equivalentes y libre combinación, existe una regla local exacta si y solo si se cumple esta condición.' },
+    { eje: 'Absorción del fondo', titulo:'Condición de compensación', formula:choque },
+    { eje: 'Diferencia de absorción', titulo:'Todas las diferencias posibles', formula:<>{diferencia} =<br/>{'{'}{f0} − {f1} ∣ {f0} ∈ {F0}, {f1} ∈ {F1}{'}'}</> },
+    { eje: 'Diferencia de absorción', titulo:'Aportes posibles del oro', formula:<>{rayo} = {'{'}<i>c</i><Kappa n="m"/> ∣ <i>c</i> ∈ {positivo}{'}'}</> },
+    { eje: 'Diferencia de absorción', titulo:'Intersección en el ejemplo', formula:<>({diferencia}) ∩ ({rayo}) ≠ ∅</>, nota:'Una diferencia de fondos coincide con un aporte admisible del oro.' },
+    { eje: 'Diferencia de absorción', titulo:'Resultado 4', formula:criterio, nota:'Con condiciones físicas equivalentes y libre combinación, existe una regla local exacta si y solo si se cumple esta condición.' },
   ] },
 ]
 
@@ -113,8 +113,8 @@ function Escena({ pagina,paso }: {pagina:number;paso:number}) {
       <div role="math">{actual.formula}</div>
       {actual.nota && <p>{actual.nota}</p>}
     </div>
-    <PlanoEspectral pagina={pagina} paso={paso}/>
-    <div className="origen-par">{pagina===48 ? 'JanusPA · Magnitudes ilustrativas' : pagina===53 && paso===4 ? 'Ejemplo con un intervalo de concentraciones menor' : 'Ejemplo geométrico'}</div>
+    <PlanoEspectral pagina={pagina} paso={paso} eje={actual.eje}/>
+    {pagina!==48 && <div className="origen-par">{pagina===53 && paso===4 ? 'Ejemplo con un intervalo de concentraciones menor' : 'Ejemplo geométrico'}</div>}
   </section>
 }
 

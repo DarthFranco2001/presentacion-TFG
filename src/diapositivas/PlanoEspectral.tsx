@@ -160,13 +160,13 @@ function Diferencias({t}: {t:number}) {
   </>
 }
 
-export default function PlanoEspectral({pagina,paso}: {pagina:number;paso:number}) {
+export default function PlanoEspectral({pagina,paso,eje}: {pagina:number;paso:number;eje:string}) {
   const t=useEtapa(paso)
   const transformacion=pagina===50 ? limitar(t) : pagina===48 ? limitar(t-4) : 0
   const gamma=pagina===50 ? limitar(t-1) : pagina===48 ? limitar(t-5) : 0
   const x=(1+.18*transformacion)*(1-.16*gamma)
   const y=(1-.26*transformacion)*(1-.16*gamma)
-  return <svg className="plano-espectral" viewBox="0 0 460 390" role="img" aria-label="Plano de las componentes espectrales a 810 y 931 nanómetros">
+  return <svg className="plano-espectral" viewBox="0 0 460 390" role="img" aria-label={eje + ' en λ₁ y λ₂'}>
     <g transform="translate(48 343) scale(1 -1)">
       <g transform={`scale(${x} ${y})`}>
         {Array.from({length:7},(_,i)=><path key={i} d={`M${45*(i+1)} 0V315M0 ${45*(i+1)}H315`} fill="none" stroke="currentColor" opacity=".12"/>)}
@@ -181,8 +181,8 @@ export default function PlanoEspectral({pagina,paso}: {pagina:number;paso:number
       </g>}
       {(pagina===49 || pagina===50) && <Colision t={t} comun={pagina===50} x={x} y={y}/>}
       <Flecha b={[390,0]} fina/><Flecha b={[0,332]} fina/>
-      <Nombre p={[337,-30]} texto="810 nm"/>
-      <text transform="rotate(90) scale(1 -1)" x="273" y="-17" textAnchor="middle">931 nm</text>
+      <Nombre p={[195,-30]} texto={eje + ' en λ₁'}/>
+      <text transform="rotate(90) scale(1 -1)" x="166" y="-17" textAnchor="middle">{eje} en λ₂</text>
     </g>
   </svg>
 }
