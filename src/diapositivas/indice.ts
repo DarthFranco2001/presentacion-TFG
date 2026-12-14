@@ -1,4 +1,4 @@
-import type { ComponentType } from 'react'
+import { createElement, type ComponentType } from 'react'
 import Portada from './Portada'
 import ImagenesBiomedicas from './ImagenesBiomedicas'
 import Modalidades from './Modalidades'
@@ -70,11 +70,25 @@ import { RepresentacionPar, ColisionParticular, ResultadoCombinacion } from './R
 
 import { FirmasEspectrales } from './simulacion/FirmasEspectrales'
 
+import { PortadaReferencias, Referencias } from './Referencias'
+import { claves } from './fuentes'
+
 export type Diapositiva = {
   id: string
   pasos: number // Número de estados visibles, incluido el inicial.
   componente: ComponentType<{ paso: number }>
 }
+
+const porPagina = 5
+const bibliografia = Array.from({ length: Math.ceil(claves.length / porPagina) }, (_, pagina) => {
+  const inicio = pagina * porPagina
+  const fuentes = claves.slice(inicio, inicio + porPagina)
+  return {
+    id: 'referencias-' + (pagina + 1),
+    pasos: 1,
+    componente: () => createElement(Referencias, { fuentes }),
+  }
+})
 
 export const diapositivas = [
   { id: 'portada', pasos: 1, componente: Portada },
@@ -147,4 +161,6 @@ export const diapositivas = [
   { id: 'critica-resta', pasos: 5, componente: CriticaResta },
   { id: 'derivada-cociente', pasos: 3, componente: DerivadaCociente },
   { id: 'critica-cociente', pasos: 4, componente: CriticaCociente },
+  { id: 'referencias', pasos: 1, componente: PortadaReferencias },
+  ...bibliografia,
 ] satisfies Diapositiva[]

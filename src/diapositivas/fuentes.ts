@@ -185,7 +185,7 @@ const catalogo = {
 } satisfies Record<string, Ficha>
 
 export type Fuente = keyof typeof catalogo
-export const claves: Fuente[] = (Object.keys(catalogo) as Fuente[]).filter(k => k !== 'Garcia' && k !== 'Dana')
+export const claves: Fuente[] = Object.keys(catalogo) as Fuente[]
 export const numero = (clave: Fuente) => claves.indexOf(clave) + 1
 export const ficha = (clave: Fuente): Ficha => catalogo[clave]
 
