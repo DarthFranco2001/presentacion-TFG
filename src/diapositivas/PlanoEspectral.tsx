@@ -42,7 +42,7 @@ function useEtapa(paso: number) {
   return etapa
 }
 
-function Flecha({ a=origen,b,tinta='texto',fina=false }: {a?:Punto;b:Punto;tinta?:Tinta;fina?:boolean}) {
+export function Flecha({ a=origen,b,tinta='texto',fina=false }: {a?:Punto;b:Punto;tinta?:Tinta;fina?:boolean}) {
   const l = Math.hypot(b[0]-a[0],b[1]-a[1])
   if(l<1) return null
   const punta = Math.min(l/2, fina ? 9 : 13)

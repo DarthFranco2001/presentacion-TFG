@@ -45,6 +45,7 @@ import Observaciones from './Observaciones'
 import FormulacionDeteccion from './FormulacionDeteccion'
 import Fibras from './Fibras'
 import CriterioFibras from './CriterioFibras'
+import ClasificacionEspectral from './ClasificacionEspectral'
 import CriterioConico from './CriterioConico'
 import EspacioGenerado from './EspacioGenerado'
 import ConoFondos from './ConoFondos'
@@ -134,6 +135,7 @@ export const diapositivas = [
   { id: 'cono-fondos', pasos: 1, componente: ConoFondos },
   { id: 'espacio-generado', pasos: 1, componente: EspacioGenerado },
   { id: 'criterio-conico', pasos: 1, componente: CriterioConico },
+  { id: 'clasificacion-espectral', pasos: 1, componente: ClasificacionEspectral },
   { id: 'referencias', pasos: 1, componente: PortadaReferencias },
   ...bibliografia,
 ] satisfies Diapositiva[]

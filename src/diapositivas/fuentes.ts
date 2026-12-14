@@ -160,7 +160,7 @@ const catalogo = {
   },
   Analisis: {
     autor: 'F. Castro Chaves', titulo: 'Formulación del problema de detección e identificabilidad del par',
-    detalle: 'Desarrollo propio del TFG, cap. 3, §§ 3.1–3.2 · Resultados 1–5 y ejemplos geométricos de la defensa',
+    detalle: 'Desarrollo propio del TFG, cap. 3, §§ 3.1–3.2 · Resultados 1–6 y ejemplos geométricos de la defensa',
   },
   Tu: {
     autor: 'L. W. Tu (2011)', titulo: 'An Introduction to Manifolds',
@@ -216,6 +216,7 @@ const porDiapositiva: Record<string, Citas | ((paso: number) => Citas)> = {
   'cono-fondos': ['Analisis'],
   'espacio-generado': ['Analisis'],
   'criterio-conico': ['Analisis'],
+  'clasificacion-espectral': ['Analisis'],
   'diferencias-fondos': ['Oro','Analisis'],
 }
 
