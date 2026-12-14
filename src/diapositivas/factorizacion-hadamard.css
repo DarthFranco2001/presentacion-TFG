@@ -1,0 +1,26 @@
+.portada.hadamard {
+  text-align: center;
+  gap: 3.5cqw;
+}
+
+.portada.hadamard h1 {
+  font-size: 3.8cqw;
+  line-height: 1.13;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.hadamard h2 {
+  margin: 0 0 1cqw;
+  font-size: 2cqw;
+  font-weight: 500;
+  color: var(--secundario);
+}
+
+.hadamard [role="math"] {
+  font: 4.6cqw/1 math, serif;
+  white-space: nowrap;
+}
+
+.hadamard sup { font-size: .61em; }
+.hadamard .indices-voxel { text-align: left; }

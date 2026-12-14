@@ -1,0 +1,53 @@
+.portada.voxeles {
+  --local: #ff973f;
+  --cara: #c3dce9;
+  --lateral: #769eb9;
+  --sombra: #466983;
+  padding: 0;
+  align-content: start;
+}
+[data-tema="claro"] .voxeles {
+  --local: #be4b00;
+  --cara: #9bbfd5;
+  --lateral: #537f9e;
+  --sombra: #284960;
+}
+[data-tema="daltonismo"] .voxeles { --local: #ffdb60; }
+.voxeles canvas {
+  display: block;
+  width: 100cqw;
+  height: 39cqw;
+  touch-action: none;
+  cursor: grab;
+}
+.voxeles canvas:active { cursor: grabbing; }
+.notacion-voxel {
+  display: grid;
+  place-items: center;
+  white-space: nowrap;
+  height: 9.5cqw;
+  font: 4cqw/1 math, serif;
+}
+.notacion-voxel :is(sub,sup) { font-size: .62em; }
+.indices-voxel {
+  display: inline-grid;
+  font-size: .61em;
+  vertical-align: middle;
+  margin: 0 .1em;
+  gap: .1em;
+}
+.valor-voxel { color: var(--local); }
+.producto-indices {
+  display: inline-grid;
+  justify-items: center;
+  vertical-align: middle;
+  font-size: .49em;
+  gap: .22cqw;
+}
+.producto-indices span:nth-child(2) { font-size: 2.4em; }
+@media (prefers-reduced-motion: no-preference) {
+  .notacion-voxel > span { animation: entrada-voxel .45s ease both; }
+}
+@keyframes entrada-voxel {
+  from { opacity: 0; transform: translateY(.6cqw); }
+}

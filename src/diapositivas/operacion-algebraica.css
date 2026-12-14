@@ -1,0 +1,54 @@
+.operacion-algebraica {
+  font: 6cqw/1 math, serif;
+  white-space: nowrap;
+}
+
+.operacion-algebraica :is(sub, sup) { font-size: .62em; }
+.operacion-algebraica :where([role="math"]) > * {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+}
+
+.prefijo-producto {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  transform: translateX(-12cqw);
+}
+
+.barra-cociente {
+  width: 24cqw;
+  height: .2cqw;
+  background: currentColor;
+  transform: translateX(16cqw);
+}
+
+.termino-operacion {
+  display: grid;
+  place-items: center;
+  left: 66%;
+  top: 40%;
+  transition: left .6s ease .35s, top .4s ease;
+}
+.termino-operacion[data-indice="2"] { top: 60%; }
+.termino-operacion > span { grid-area: 1 / 1; transition: opacity .35s ease .2s; }
+.presion-general, .operador-estrella { opacity: 0; font-size: 8cqw; }
+.operador-estrella { transition: opacity .2s; }
+.prefijo-producto, .barra-cociente { transition: opacity .3s ease .8s; }
+
+.operacion-algebraica[data-general="true"] :is(.prefijo-producto, .barra-cociente, .presion-original) {
+  opacity: 0;
+  transition-delay: 0s;
+}
+.operacion-algebraica[data-general="true"] .termino-operacion { left: 35%;
+  top: 50%;
+  transition-delay: .15s, .6s; }
+.operacion-algebraica[data-general="true"] [data-indice="2"] { left: 65%; }
+.operacion-algebraica[data-general="true"] .presion-general { opacity: 1; }
+.operacion-algebraica[data-general="true"] .operador-estrella { opacity: 1; transition-delay: .8s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .operacion-algebraica * { transition: none !important; }
+}

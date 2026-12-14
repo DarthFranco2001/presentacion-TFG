@@ -31,8 +31,14 @@ import MetodoDumani from './MetodoDumani'
 import PropuestaInicial from './PropuestaInicial'
 import ProductoDirectoInverso from './ProductoDirectoInverso'
 import MontajeExperimental from './MontajeExperimental'
+import OperacionAlgebraica from './OperacionAlgebraica'
 import AntecedentesDeteccion from './AntecedentesDeteccion'
 import EjemplosDeteccion from './EjemplosDeteccion'
+import PreguntaInvestigacion from './PreguntaInvestigacion'
+import ModeloDiscreto from './ModeloDiscreto'
+import Voxeles from './Voxeles'
+import HipotesisModelo from './HipotesisModelo'
+import FactorizacionHadamard from './FactorizacionHadamard'
 
 export type Diapositiva = {
   id: string
@@ -70,6 +76,12 @@ export const diapositivas = [
   { id: 'propuesta-inicial', pasos: 1, componente: PropuestaInicial },
   { id: 'producto-directo-inverso', pasos: 1, componente: ProductoDirectoInverso },
   { id: 'montaje-experimental', pasos: 1, componente: MontajeExperimental },
+  { id: 'operacion-algebraica', pasos: 2, componente: OperacionAlgebraica },
   { id: 'antecedentes-deteccion', pasos: 1, componente: AntecedentesDeteccion },
   { id: 'ejemplos-deteccion', pasos: 1, componente: EjemplosDeteccion },
+  { id: 'pregunta-investigacion', pasos: 1, componente: PreguntaInvestigacion },
+  { id: 'modelo-discreto', pasos: 1, componente: ModeloDiscreto },
+  { id: 'voxeles', pasos: 6, componente: Voxeles },
+  { id: 'hipotesis-modelo', pasos: 1, componente: HipotesisModelo },
+  { id: 'factorizacion-hadamard', pasos: 1, componente: FactorizacionHadamard },
 ] satisfies Diapositiva[]
