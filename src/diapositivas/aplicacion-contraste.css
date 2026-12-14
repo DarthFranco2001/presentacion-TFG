@@ -1,0 +1,20 @@
+.portada.aplicacion-contraste { text-align: center; }
+
+.portada.aplicacion-contraste h1 {
+  font-size: 4.6cqw;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.aplicacion-contraste footer {
+  position: absolute;
+  inset: auto 4cqw 1cqw;
+  font-size: 1.45cqw;
+  line-height: 1.55;
+  color: var(--secundario);
+}
+
+.aplicacion-contraste a {
+  color: inherit;
+  text-underline-offset: .2em;
+}

@@ -25,6 +25,7 @@ import Cuantificacion from './Cuantificacion'
 import SpectralUnmixing from './SpectralUnmixing'
 import SpectralColoring from './SpectralColoring'
 import PreguntaDeteccion from './PreguntaDeteccion'
+import AplicacionContraste from './AplicacionContraste'
 
 export type Diapositiva = {
   id: string
@@ -56,4 +57,5 @@ export const diapositivas = [
   { id: 'spectral-unmixing', pasos: 1, componente: SpectralUnmixing },
   { id: 'spectral-coloring', pasos: 4, componente: SpectralColoring },
   { id: 'pregunta-deteccion', pasos: 1, componente: PreguntaDeteccion },
+  { id: 'aplicacion-contraste', pasos: 1, componente: AplicacionContraste },
 ] satisfies Diapositiva[]
