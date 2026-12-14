@@ -49,7 +49,7 @@ import IdentificabilidadPar from './IdentificabilidadPar'
 import Instancias from './Instancias'
 import DeteccionBinaria from './DeteccionBinaria'
 import CriterioDisjuncion from './CriterioDisjuncion'
-import RepresentacionPar from './RepresentacionPar'
+import { RepresentacionPar, Compensacion, CondicionesFisicas, RegionesPar, LibreCombinacion, DiferenciasFondos } from './RepresentacionPar'
 
 export type Diapositiva = {
   id: string
@@ -105,5 +105,10 @@ export const diapositivas = [
   { id: 'instancias', pasos: 5, componente: Instancias },
   { id: 'deteccion-binaria', pasos: 4, componente: DeteccionBinaria },
   { id: 'criterio-disjuncion', pasos: 1, componente: CriterioDisjuncion },
-  { id: 'representacion-par', pasos: 5, componente: RepresentacionPar },
+  { id: 'representacion-par', pasos: 7, componente: RepresentacionPar },
+  { id: 'compensacion', pasos: 4, componente: Compensacion },
+  { id: 'condiciones-fisicas', pasos: 4, componente: CondicionesFisicas },
+  { id: 'regiones-par', pasos: 4, componente: RegionesPar },
+  { id: 'libre-combinacion', pasos: 3, componente: LibreCombinacion },
+  { id: 'diferencias-fondos', pasos: 5, componente: DiferenciasFondos },
 ] satisfies Diapositiva[]
