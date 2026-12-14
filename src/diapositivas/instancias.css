@@ -1,0 +1,31 @@
+.instancias {
+  --configuracion: #ffab64;
+  --posicion: #73d6ff;
+  position: absolute;
+  inset: 0;
+  text-align: center;
+}
+[data-tema="claro"] .instancias { --configuracion: #b44700; --posicion: #00649e; }
+[data-tema="daltonismo"] .instancias { --configuracion: #ffdb60; --posicion: #9be4ff; }
+.instancias h1 { margin: 1.6cqw 0 0; font-size: 3.6cqw; letter-spacing: -.045em; }
+.instancias h2 { margin: 1cqw 0; font-size: 2.45cqw; font-weight: 550; }
+.instancias canvas { position: absolute; left: 0; top: 10.8cqw; width: 100cqw; height: 29cqw; cursor: grab; touch-action: none; }
+.instancias canvas:active { cursor: grabbing; }
+.detalle-instancia { pointer-events: none; }
+.instancias [role="math"] { font: 3.5cqw/1.15 math, serif; }
+.instancias sub { font-size: .65em; }
+.instancias .configuracion { color: var(--configuracion); }
+.instancias .posicion-voxel { color: var(--posicion); }
+.dependencias { position: absolute; left: 44%; top: 12cqw; width: 49%; font-size: 2.35cqw; }
+.dependencias [role="math"] { margin: 1.7cqw 0 2.1cqw; }
+.dependencias > div:not([role]) { text-align: left; margin: .5cqw 0 0 12.5cqw; }
+.dependencias > div:not([role]) i { font: italic 3cqw math,serif; display: inline-block; width: 2.3cqw; }
+.indice-instancia, .comparacion-instancias { position: absolute; top: 41cqw; left: 5%; width: 90%; display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+.comparacion-instancias { font-size: 2cqw; top: 40cqw; }
+.comparacion-instancias [role="math"] { margin-top: .65cqw; }
+.sintesis-instancias { display: grid; grid-template-columns: repeat(3,1fr); margin: 5.6cqw 1.25cqw 0; }
+.sintesis-instancias h2 { margin: 0 0 21cqw; font-size: 2.2cqw; }
+.sintesis-instancias [role="math"] { font-size: 3cqw; }
+@media (prefers-reduced-motion: no-preference) {
+  .detalle-instancia > * { animation: entrada-voxel .4s both; }
+}

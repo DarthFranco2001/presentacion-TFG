@@ -4,7 +4,52 @@ import { azul, naranja, separar } from './volumenObservaciones'
 // JanusPA vascular_tumor_gcau_v1. Cada registro de 7 bytes conserva x, y, z,
 // máscara (vasos, tumor u oro) y normal de superficie codificada en [0, 254].
 // Las normales suavizan la iluminación sin modificar el soporte de las máscaras.
-export function iniciarGuia(canvas: HTMLCanvasElement, diagrama?: { oro: HTMLCanvasElement; par: HTMLCanvasElement }) {
+function proyectarTejido(datos: Uint8Array, estilo: CSSStyleDeclaration, vista: ReturnType<typeof camara>) {
+  const paletas = ['vasos', 'tumor', 'oro'].map(nombre =>
+    Array.from({length: 32}, (_,i) => 'hsl(' + estilo.getPropertyValue('--'+nombre) + ' ' + (26+i*1.65) + '%)'))
+  const { proyectar, ejes } = vista
+
+  const altura = ejes.reduce((total, eje) => total + 128 * Math.abs(eje[1]), 0)
+  const escala = Math.min(1.48, 265 / altura)
+  const puntos: { tipo: number; x: number; y: number; z: number; color: string }[] = []
+  for (let i=0;i<datos.length;i+=7) {
+    const [x,y,z] = proyectar(datos[i]-63.5,datos[i+1]-63.5,datos[i+2]-63.5)
+    const tipo = datos[i+3]
+    const [nx,ny,nz] = proyectar(datos[i+4]-127,datos[i+5]-127,datos[i+6]-127)
+    const luz = Math.max(0,Math.round((-.42*nx-.67*ny+.6*nz)*31/127))
+    puntos.push({tipo, x:x*escala, y:145+y*escala, z, color:paletas[tipo][luz]})
+  }
+  // Superponer la máscara de oro para ver los depósitos intratumorales.
+  puntos.sort((a,b) => Number(a.tipo===2)-Number(b.tipo===2) || a.z-b.z)
+  function dibujar(cx: number, marco: CanvasRenderingContext2D, capa: 'tejido' | 'oro' | 'ambos') {
+    marco.strokeStyle = estilo.color
+    marco.globalAlpha = .32
+    marco.lineWidth = 1.2
+    marco.beginPath()
+    for (let i=0;i<8;i++) {
+      const [x,y] = proyectar(i&1 ? 64:-64,i&2 ? 64:-64,i&4 ? 64:-64)
+      ejes.forEach(([dx,dy],j) => {
+        if (i & (1<<j)) return
+        marco.moveTo(cx+x*escala,145+y*escala)
+        marco.lineTo(cx+(x+128*dx)*escala,145+(y+128*dy)*escala)
+      })
+    }
+    marco.stroke()
+    marco.globalAlpha = 1
+    for (const p of puntos) {
+      if (capa !== 'ambos' && (p.tipo === 2) !== (capa === 'oro')) continue
+      marco.fillStyle = p.color
+      marco.fillRect(cx+p.x-1.1,p.y-1.1,2.2,2.2)
+    }
+  }
+  return { vista, escala, dibujar }
+}
+
+export type Geometria = ReturnType<typeof proyectarTejido>
+type Modo = { oro: HTMLCanvasElement; par: HTMLCanvasElement } | ((canvas: HTMLCanvasElement, geometria: Geometria) => void)
+
+export function iniciarGuia(canvas: HTMLCanvasElement, modo?: Modo) {
+  const diagrama = typeof modo === 'function' ? undefined : modo
   const paneles = diagrama ? [canvas, diagrama.oro, diagrama.par] : [canvas]
   let series: ReturnType<typeof separar> = []
   const visor = canvas.closest('.visor')!
@@ -14,14 +59,14 @@ export function iniciarGuia(canvas: HTMLCanvasElement, diagrama?: { oro: HTMLCan
   let azimut = .72, elevacion = .48
   function pintar() {
     const estilo = getComputedStyle(canvas)
-    const paletas = ['vasos', 'tumor', 'oro'].map(nombre =>
-      Array.from({length: 32}, (_,i) => 'hsl(' + estilo.getPropertyValue('--'+nombre) + ' ' + (26+i*1.65) + '%)'))
     const vista = camara(azimut,elevacion)
-    const { proyectar, ejes } = vista
+    const geometria = proyectarTejido(datos,estilo,vista)
+    const { escala, dibujar } = geometria
     const ctx = canvas.getContext('2d')!
-
-    const altura = ejes.reduce((total, eje) => total + 128 * Math.abs(eje[1]), 0)
-    const escala = Math.min(1.48, 265 / altura)
+    if (typeof modo === 'function') {
+      modo(canvas,geometria)
+      return
+    }
     function preparar(panel: HTMLCanvasElement, ancho: number) {
       const c = panel.getContext('2d')!
       c.setTransform(panel.width/ancho,0,0,panel.height/290,0,0)
@@ -42,36 +87,8 @@ export function iniciarGuia(canvas: HTMLCanvasElement, diagrama?: { oro: HTMLCan
         par.restore()
       })
     }
-    for (const [indice,cx] of centros.entries()) {
-      const marco = indice ? oro : ctx
-      marco.strokeStyle = estilo.color
-      marco.globalAlpha = .32
-      marco.lineWidth = 1.2
-      marco.beginPath()
-      for (let i=0;i<8;i++) {
-        const [x,y] = proyectar(i&1 ? 64:-64,i&2 ? 64:-64,i&4 ? 64:-64)
-        ejes.forEach(([dx,dy],j) => {
-          if (i & (1<<j)) return
-          marco.moveTo(cx+x*escala,145+y*escala)
-          marco.lineTo(cx+(x+128*dx)*escala,145+(y+128*dy)*escala)
-        })
-      }
-      marco.stroke()
-      marco.globalAlpha = 1
-    }
-    const puntos = []
-    for (let i=0;i<datos.length;i+=7) {
-      const [x,y,z] = proyectar(datos[i]-63.5,datos[i+1]-63.5,datos[i+2]-63.5)
-      const tipo = datos[i+3]
-      const [nx,ny,nz] = proyectar(datos[i+4]-127,datos[i+5]-127,datos[i+6]-127)
-      const luz = Math.max(0,Math.round((-.42*nx-.67*ny+.6*nz)*31/127))
-      puntos.push({panel:tipo===2 ? oro : ctx, x:centros[tipo===2 ? 1:0]+x*escala, y:145+y*escala, z, color:paletas[tipo][luz]})
-    }
-    puntos.sort((a,b) => a.z-b.z)
-    for (const p of puntos) {
-      p.panel.fillStyle = p.color
-      p.panel.fillRect(p.x-1.1,p.y-1.1,2.2,2.2)
-    }
+    dibujar(centros[0],ctx,'tejido')
+    dibujar(centros[1],oro,'oro')
   }
   const tam = new ResizeObserver(() => {
     for (const panel of paneles) {
@@ -83,6 +100,7 @@ export function iniciarGuia(canvas: HTMLCanvasElement, diagrama?: { oro: HTMLCan
   tam.observe(canvas)
   const tema = new MutationObserver(pintar)
   tema.observe(visor,{attributes:true,attributeFilter:['data-tema']})
+  if (typeof modo === 'function') tema.observe(canvas,{attributes:true,attributeFilter:['data-paso']})
   for (const panel of paneles) {
     panel.addEventListener('pointerdown',e => panel.setPointerCapture(e.pointerId),{signal})
     panel.addEventListener('pointermove',e => {
