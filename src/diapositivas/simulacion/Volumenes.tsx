@@ -5,7 +5,7 @@ import '../ejemplo-guia.css'
 
 type Mascara=keyof typeof datos.mascaras
 type Capa='referencia'|'cubo'|'vasos'|'tejido'|'ambos'|'oro'|Mascara
-type Panel={capa:Capa;nombre:string}
+type Panel={capa:Capa;nombre:string;detalle?:string}
 export default function Volumenes({paneles}:{paneles:Panel[]}) {
   const ref=useRef<HTMLCanvasElement>(null)
   useEffect(()=>{
@@ -37,9 +37,10 @@ export default function Volumenes({paneles}:{paneles:Panel[]}) {
   },[])
   return <div className="volumenes ejemplo-guia" style={{position:'relative'}}>
     <canvas ref={ref} data-paso={paneles.map(p=>p.capa).join(',')} aria-label="Volúmenes tridimensionales con rotación sincronizada al arrastrar"/>
-    <div className="nombres">{paneles.map(({nombre,capa})=><div key={nombre}>{nombre}
-      {capa === 'referencia' && <small>{datos.oro.length/3} vóxeles con oro</small>}
-      {capa in datos.mascaras && <small>{datos.mascaras[capa as Mascara].map((x,i)=>x.length/3+' '+['VP','FP','FN'][i]).join(' · ')}</small>}
+    <div className="nombres">{paneles.map(({nombre,capa,detalle})=><div key={nombre}>{nombre}
+      {detalle && <small>{detalle}</small>}
+      {!detalle && capa === 'referencia' && <small>{datos.oro.length/3} vóxeles con oro</small>}
+      {!detalle && capa in datos.mascaras && <small>{datos.mascaras[capa as Mascara].map((x,i)=>x.length/3+' '+['VP','FP','FN'][i]).join(' · ')}</small>}
     </div>)}</div>
   </div>
 }

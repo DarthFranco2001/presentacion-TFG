@@ -14,14 +14,12 @@ function Comparacion({ colision }: { colision: boolean }) {
   )
 }
 
-export default function Fibras({ paso }: { paso: number }) {
+export function DiagramaFibras({ paso, compacto = false }: { paso: number; compacto?: boolean }) {
   const fibra = paso >= 1
   const comparar = paso >= 2
   const colision = paso === 3
   return (
-    <section className="fibras" data-fibra={fibra} data-colision={colision}>
-      <h1>¿Cuándo existe una regla exacta?</h1>
-      <svg className="conjuntos" viewBox="0 0 1000 390" role="img"
+      <svg className="conjuntos" viewBox={compacto ? '136 57 728 335' : '0 0 1000 390'} role="img"
         aria-label="Dos estados distintos, e y e prima, producen la misma observación o.">
         <defs>
           <marker id="flecha-fibra" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
@@ -60,6 +58,17 @@ export default function Fibras({ paso }: { paso: number }) {
           <text x="253" y="281" key={paso}>{colision ? 'Sin oro' : 'Con oro'}</text>
         </g>}
       </svg>
+  )
+}
+
+export default function Fibras({ paso }: { paso: number }) {
+  const fibra = paso >= 1
+  const comparar = paso >= 2
+  const colision = paso === 3
+  return (
+    <section className="fibras" data-fibra={fibra} data-colision={colision}>
+      <h1>¿Cuándo existe una regla exacta?</h1>
+      <DiagramaFibras paso={paso}/>
       <div className="pie-fibra" aria-live="polite">
         {paso === 0 && <div role="math">𝒪(<i>e</i>) = 𝒪(<i>e′</i>) = <i>o</i></div>}
         {paso === 1 && <>

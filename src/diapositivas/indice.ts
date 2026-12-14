@@ -81,6 +81,10 @@ export type Diapositiva = {
   componente: ComponentType<{ paso: number }>
 }
 
+function conclusion(nombre: keyof typeof import('./Conclusiones')) {
+  return lazy(async () => ({ default: (await import('./Conclusiones'))[nombre] }))
+}
+
 const PesoGlobal = lazy(() => import('./simulacion/PesoGlobal'))
 const Umbrales = lazy(() => import('./simulacion/Umbrales'))
 const ComparacionKim = lazy(async () => ({
@@ -208,6 +212,11 @@ export const diapositivas = [
   { id: 'umbrales', pasos: 1, componente: ComparacionUmbrales },
   { id: 'localizacion', pasos: 1, componente: Localizacion },
   { id: 'comparacion-kim', pasos: 1, componente: ComparacionKim },
+  { id: 'conclusion-deteccion', pasos: 3, componente: conclusion('Deteccion') },
+  { id: 'conclusion-factores', pasos: 1, componente: conclusion('Factores') },
+  { id: 'conclusion-simulacion', pasos: 1, componente: conclusion('Simulacion') },
+  { id: 'trabajo-futuro', pasos: 1, componente: conclusion('TrabajoFuturo') },
+  { id: 'cierre', pasos: 1, componente: conclusion('Cierre') },
   { id: 'referencias', pasos: 1, componente: PortadaReferencias },
   ...bibliografia,
 ] satisfies Diapositiva[]

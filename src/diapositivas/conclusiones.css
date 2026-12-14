@@ -1,0 +1,23 @@
+.sim .fibra-cierre { position: static; width: 46cqw; }
+.fibra-cierre .conjuntos { position: static; display: block; margin-bottom: 1.2cqw; }
+.fibra-cierre strong { color: var(--caso); font-size: 1.85cqw; }
+.ideas-cierre, .futuro-cierre { text-align: left; line-height: 1.32; margin: 0; }
+.ideas-cierre { width: 40cqw; padding-left: 2cqw; }
+.ideas-cierre li + li { margin-top: 2.3cqw; }
+.ideas-cierre strong, .ideas-cierre li::marker { color: var(--azul); }
+.factores-cierre { display: grid; grid-template-columns: 27cqw 34cqw 27cqw; align-items: center; }
+.factores-cierre .volumenes { grid-area: 1 / 2 / 3 / 3; }
+.factores-cierre span { font-size: 2.45cqw; font-weight: 550; text-wrap: balance; }
+.factores-cierre span:nth-of-type(odd) { text-align: right; }
+.factores-cierre span:nth-of-type(even) { text-align: left; }
+.sim .volumenes-cierre { width: 92cqw; }
+.sim .volumenes-cierre canvas { height: 23cqw; }
+.sim .volumenes-cierre .nombres small { font-size: 2cqw; }
+.volumenes-cierre > div:last-child { margin-top: 1.5cqw; color: var(--secundario); font-size: 1.6cqw; }
+.futuro-cierre { width: 76cqw; font-size: 2.35cqw; padding-left: 3cqw; }
+.futuro-cierre li { padding-left: 1cqw; }
+.futuro-cierre li + li { margin-top: 2.1cqw; }
+.futuro-cierre li::marker { color: var(--enfasis); font-weight: 650; }
+.portada.cierre-tfg { text-align: center; text-wrap: balance; }
+.portada.cierre-tfg h1 { font-size: 4.1cqw; line-height: 1.15; letter-spacing: -.035em; }
+.cierre-tfg p { margin: 3cqw 0 0; font-size: 3.5cqw; line-height: 1.18; font-weight: 550; color: var(--enfasis); }
