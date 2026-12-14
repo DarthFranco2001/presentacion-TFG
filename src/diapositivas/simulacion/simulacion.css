@@ -56,3 +56,29 @@
   border-bottom: 1px solid color-mix(in srgb,currentColor 22%,transparent);
 }
 .pares-elegidos tbody:last-child th { border-bottom: none; }
+
+.sim .metrica-f1 { width: 44cqw; }
+.sim .metrica-f1 .formula { font-size: 3cqw; margin-bottom: 2.4cqw; }
+.sim .metrica-f1 .filas { width: fit-content; margin: auto; line-height: 1.34; }
+
+.sim .carga-f1 { width: 44.5cqw; }
+.sim .carga-f1 h2 { margin-bottom: .2cqw; }
+.sim .carga-f1 .grafica { display: block; width: 100%; font-size: 23px; }
+.carga-f1 .grafica text[font-size="21"] { font-size: 25px; }
+.carga-f1 .grafica polyline { stroke-width: 4.2; }
+.carga-f1 .grafica text[font-size="16"] { font-size: 21px; }
+.sim .carga-f1 .series {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  gap: .35cqw 2cqw;
+  margin-top: .65cqw;
+}
+.sim .carga-f1 .serie { font-size: 1.67cqw; }
+.sim .ruido-f1 .curva { animation: none; }
+
+.grafica-kim { width: 56cqw; fill: currentColor; font: 18px system-ui; }
+.leyenda-kim { width: 31cqw; display: grid; gap: 1.7cqw; font-size: 1.85cqw; text-align: left; }
+.leyenda-kim > div { display: flex; align-items: center; gap: 1cqw; }
+.leyenda-kim svg { width: 4.6cqw; flex: none; }
+.leyenda-kim small { display: block; font-size: 1.52cqw; margin-top: .35cqw; }

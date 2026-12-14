@@ -83,6 +83,27 @@ export type Diapositiva = {
 
 const PesoGlobal = lazy(() => import('./simulacion/PesoGlobal'))
 const Umbrales = lazy(() => import('./simulacion/Umbrales'))
+const ComparacionKim = lazy(async () => ({
+  default: (await import('./simulacion/Validacion')).ComparacionKim,
+}))
+const Localizacion = lazy(async () => ({
+  default: (await import('./simulacion/Validacion')).Localizacion,
+}))
+const ComparacionUmbrales = lazy(async () => ({
+  default: (await import('./simulacion/Validacion')).Umbrales,
+}))
+const Adquisiciones = lazy(async () => ({
+  default: (await import('./simulacion/Validacion')).Adquisiciones,
+}))
+const Ruido = lazy(async () => ({
+  default: (await import('./simulacion/Validacion')).Ruido,
+}))
+const RespuestaCarga = lazy(async () => ({
+  default: (await import('./simulacion/Validacion')).RespuestaCarga,
+}))
+const Metricas = lazy(async () => ({
+  default: (await import('./simulacion/Validacion')).Metricas,
+}))
 const ParesSeleccionados = lazy(async () => ({
   default: (await import('./simulacion/Seleccion')).ParesSeleccionados,
 }))
@@ -180,6 +201,13 @@ export const diapositivas = [
   { id: 'calibracion-umbrales', pasos: 1, componente: Umbrales },
   { id: 'criterios-seleccion', pasos: 1, componente: CriteriosSeleccion },
   { id: 'pares-seleccionados', pasos: 1, componente: ParesSeleccionados },
+  { id: 'metricas', pasos: 1, componente: Metricas },
+  { id: 'respuesta-carga', pasos: 2, componente: RespuestaCarga },
+  { id: 'ruido', pasos: 5, componente: Ruido },
+  { id: 'adquisiciones', pasos: 5, componente: Adquisiciones },
+  { id: 'umbrales', pasos: 1, componente: ComparacionUmbrales },
+  { id: 'localizacion', pasos: 1, componente: Localizacion },
+  { id: 'comparacion-kim', pasos: 1, componente: ComparacionKim },
   { id: 'referencias', pasos: 1, componente: PortadaReferencias },
   ...bibliografia,
 ] satisfies Diapositiva[]

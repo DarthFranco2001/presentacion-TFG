@@ -4,7 +4,7 @@ import datos from './datos.json'
 import '../ejemplo-guia.css'
 
 type Mascara=keyof typeof datos.mascaras
-type Capa='cubo'|'vasos'|'tejido'|'ambos'|'oro'|Mascara
+type Capa='referencia'|'cubo'|'vasos'|'tejido'|'ambos'|'oro'|Mascara
 type Panel={capa:Capa;nombre:string}
 export default function Volumenes({paneles}:{paneles:Panel[]}) {
   const ref=useRef<HTMLCanvasElement>(null)
@@ -19,10 +19,10 @@ export default function Volumenes({paneles}:{paneles:Panel[]}) {
       const estilo=getComputedStyle(canvas.closest('.sim')!)
       capas.forEach((capa,p)=>{
         const centro=ancho*(p+.5)/capas.length
-        const deteccion=capa in datos.mascaras
-        if(!deteccion) {g.dibujar(centro,c,capa as Exclude<Capa,Mascara>);return}
+        const grupos = capa === 'referencia' ? [datos.oro] : datos.mascaras[capa as Mascara]
+        if(!grupos) {g.dibujar(centro,c,capa as Exclude<Capa,Mascara|'referencia'>);return}
         g.dibujar(centro,c,'tejido',.085)
-        datos.mascaras[capa as Mascara].forEach((puntos,j)=>{
+        grupos.forEach((puntos,j)=>{
           c.fillStyle=c.strokeStyle=estilo.getPropertyValue(['--azul','--oro','--s5'][j])
           for(let k=0;k<puntos.length;k+=3){
             const [u,v]=g.vista.proyectar(puntos[k]-63.5,puntos[k+1]-63.5,puntos[k+2]-63.5)
@@ -38,6 +38,7 @@ export default function Volumenes({paneles}:{paneles:Panel[]}) {
   return <div className="volumenes ejemplo-guia" style={{position:'relative'}}>
     <canvas ref={ref} data-paso={paneles.map(p=>p.capa).join(',')} aria-label="Volúmenes tridimensionales con rotación sincronizada al arrastrar"/>
     <div className="nombres">{paneles.map(({nombre,capa})=><div key={nombre}>{nombre}
+      {capa === 'referencia' && <small>{datos.oro.length/3} vóxeles con oro</small>}
       {capa in datos.mascaras && <small>{datos.mascaras[capa as Mascara].map((x,i)=>x.length/3+' '+['VP','FP','FN'][i]).join(' · ')}</small>}
     </div>)}</div>
   </div>
