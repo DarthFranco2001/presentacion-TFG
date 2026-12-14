@@ -47,3 +47,12 @@
 @keyframes sim-entrada {from{opacity:0;transform:translateY(.5cqw)}}
 @keyframes sim-trazo {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 .sim .requisitos canvas {width:13cqw;height:13cqw}
+
+.sim .pares-elegidos { width: 100%; font-size: 1.88cqw; }
+.pares-elegidos :is(th,td):first-of-type { text-align: left; }
+.pares-elegidos thead th:nth-child(2) { text-align: left; }
+.pares-elegidos th { white-space: nowrap; }
+.pares-elegidos tbody:first-of-type tr:last-child td {
+  border-bottom: 1px solid color-mix(in srgb,currentColor 22%,transparent);
+}
+.pares-elegidos tbody:last-child th { border-bottom: none; }

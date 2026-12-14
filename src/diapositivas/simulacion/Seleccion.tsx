@@ -38,9 +38,28 @@ export function Barrido({paso}:{paso:number}) {
 }
 
 export function ParesSeleccionados() {
-  return <Slide titulo="Longitudes de onda seleccionadas" nota="Resta ponderada · Margen máximo" pie="El mismo par maximiza el margen en ambos fondos de diseño.">
-    <table><thead><tr><th>Fondo de diseño</th><th>λ₁</th><th>λ₂</th></tr></thead>
-      <tbody>{['Hb y HbO₂','Hb, HbO₂, agua y lípidos'].map(n=><tr key={n}><td>{n}</td><td>733 nm</td><td>758 nm</td></tr>)}</tbody>
+  return <Slide titulo="Longitudes de onda seleccionadas" nota="Pares ordenados λ₁ / λ₂ en nanómetros"
+    pie="El fondo reducido incluye Hb y HbO₂. El fondo completo añade agua y lípidos.">
+    <table className="pares-elegidos">
+      <thead><tr>
+        <th scope="col">Detector</th><th scope="col">Criterio</th>
+        <th scope="col">Fondo reducido</th><th scope="col">Fondo completo</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <th scope="rowgroup" rowSpan={4} className="azul">Cociente</th>
+          <td>Separación relativa con restricciones de amplitud</td><td>810 / 944</td><td>No factible</td>
+        </tr>
+        <tr><td>Separación relativa con restricciones de dirección</td><td>810 / 931</td><td>810 / 931</td></tr>
+        <tr><td>Separación relativa positiva</td><td>810 / 944</td><td>810 / 944</td></tr>
+        <tr><td>Carga crítica mínima</td><td>886 / 926</td><td>731 / 751</td></tr>
+      </tbody>
+      <tbody>
+        <tr>
+          <th scope="row" className="oro">Resta ponderada</th>
+          <td>Margen sin normalización de ruido</td><td>733 / 758</td><td>733 / 758</td>
+        </tr>
+      </tbody>
     </table>
   </Slide>
 }

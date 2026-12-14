@@ -262,7 +262,7 @@ const porDiapositiva: Record<string, Citas | ((paso: number) => Citas)> = {
   'calibracion': ['Detectores'],
   'espectros-diseno': ['Detectores','Prahl','Agua','Lipidos','Oro'],
   'barrido': ['Detectores'],
-  'pares-seleccionados': ['Detectores'],
+  'pares-seleccionados': ['Detectores','Validacion'],
   'metricas': ['Validacion','Comparacion'],
   'respuesta-carga': ['Validacion'],
   'ruido': ['Validacion'],

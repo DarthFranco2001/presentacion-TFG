@@ -83,6 +83,9 @@ export type Diapositiva = {
 
 const PesoGlobal = lazy(() => import('./simulacion/PesoGlobal'))
 const Umbrales = lazy(() => import('./simulacion/Umbrales'))
+const ParesSeleccionados = lazy(async () => ({
+  default: (await import('./simulacion/Seleccion')).ParesSeleccionados,
+}))
 const CriteriosSeleccion = lazy(() => import('./simulacion/CriteriosSeleccion'))
 const Estadisticos = lazy(() => import('./simulacion/Estadisticos'))
 const ResumenSimulacion = lazy(() => import('./simulacion/ResumenSimulacion'))
@@ -176,6 +179,7 @@ export const diapositivas = [
   { id: 'peso-global', pasos: 1, componente: PesoGlobal },
   { id: 'calibracion-umbrales', pasos: 1, componente: Umbrales },
   { id: 'criterios-seleccion', pasos: 1, componente: CriteriosSeleccion },
+  { id: 'pares-seleccionados', pasos: 1, componente: ParesSeleccionados },
   { id: 'referencias', pasos: 1, componente: PortadaReferencias },
   ...bibliografia,
 ] satisfies Diapositiva[]
