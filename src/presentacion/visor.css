@@ -29,7 +29,15 @@ body { margin: 0; font-family: Inter, system-ui, sans-serif; }
   justify-content: flex-end; gap: 1.4cqw; color: var(--secundario);
 }
 .controles[data-oculta="true"]:not(:has(:focus-visible)) { opacity: 0; pointer-events: none; }
-.posicion { margin-right: auto; font-size: clamp(12px, 1.4cqw, 24px); font-variant-numeric: tabular-nums; }
+.posicion { position: relative; margin-right: auto; font-size: clamp(12px, 1.4cqw, 24px); font-variant-numeric: tabular-nums; }
+.posicion label { display: flex; align-items: center; min-height: 44px; cursor: text; }
+.posicion input {
+  color: inherit; font: inherit; font-variant-numeric: tabular-nums; text-align: center;
+  background: transparent; padding: .3em 0; border: 0; border-radius: .3em; margin-right: .2em;
+}
+.posicion label:hover input, .posicion input:focus { background: color-mix(in srgb, currentColor 12%, transparent); }
+.posicion input:focus { outline: 2px solid var(--enfasis); }
+.error-posicion { position: absolute; bottom: 100%; left: 0; white-space: nowrap; background: var(--fondo); color: var(--texto); padding: .3em; }
 .grupo { display: flex; }
 .controles button {
   display: grid; place-items: center; width: max(44px, 3.6cqw); height: max(44px, 3.6cqw);

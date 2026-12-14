@@ -1,0 +1,30 @@
+.binaria {
+  --sin-oro: #78caff;
+  --con-oro: #ffcb52;
+  position: absolute;
+  inset: 0;
+  text-align: center;
+}
+[data-tema="claro"] .binaria { --sin-oro: #006faa; --con-oro: #aa4900; }
+.binaria h1 { margin: 1.6cqw 0 0; font-size: 3.6cqw; letter-spacing: -.045em; }
+.binaria canvas { position: absolute; top: 7cqw; left: 0; width: 100cqw; height: 35cqw; cursor: grab; touch-action: none; }
+.binaria canvas:active { cursor: grabbing; }
+.binaria canvas[aria-hidden="true"] { visibility: hidden; }
+.binaria .con-oro { color: var(--con-oro); }
+.binaria .sin-oro { color: var(--sin-oro); }
+.binaria [role="math"] { font: 3.2cqw/1.2 math, serif; }
+.binaria sub { font-size: .63em; }
+.contenido-binario > div { position: absolute; display: flex; justify-content: center; align-items: center; width: 100%; }
+.binaria .definicion-binaria { top: 17cqw; left: 43%; width: 51%; font-size: 3.9cqw; gap: 1cqw; }
+.definicion-binaria svg { width: 2.4cqw; }
+.definicion-binaria > div { display: grid; gap: 2cqw; }
+.binaria .leyenda-binaria { top: 45.9cqw; gap: 5cqw; font-size: 2cqw; font-weight: 550; }
+.binaria .par-presiones { top: 43.6cqw; font-size: 3.7cqw; }
+.binaria .clases-binarias { top: 41.3cqw; gap: 6cqw; font-size: 2.55cqw; }
+.esquemas-binarios { top: 10cqw; gap: 5cqw; }
+.esquemas-binarios > div { width: 42cqw; }
+.esquemas-binarios h2 { margin: 0; font-size: 2.4cqw; }
+.esquemas-binarios svg { width: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .contenido-binario > div { animation: entrada-voxel .45s both; }
+}

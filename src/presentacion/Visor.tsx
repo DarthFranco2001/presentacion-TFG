@@ -10,6 +10,46 @@ const temas = {
   daltonismo: { siguiente: 'oscuro', accion: 'Usar tema oscuro', icono: 'luna' },
 } as const
 
+function Contador({ actual, total, ir }: { actual: number; total: number; ir: (numero: number) => void }) {
+  const [borrador, editar] = useState<string | null>(null)
+  const [error, marcarError] = useState(false)
+  return (
+    <form className="posicion" onSubmit={evento => {
+      evento.preventDefault()
+      const campo = evento.currentTarget.querySelector('input')!
+      const numero = Number(campo.value)
+      if (!/^\d+$/.test(campo.value) || numero < 1 || numero > total) {
+        marcarError(true)
+        campo.select()
+        return
+      }
+      campo.blur()
+      ir(numero)
+    }}>
+      <label title="Escribe el número de diapositiva y pulsa Enter">
+        <input
+          type="text" inputMode="numeric" enterKeyHint="go" autoComplete="off"
+          aria-label={`Ir a diapositiva, de 1 a ${total}`} aria-invalid={error}
+          style={{ width: `${String(total).length + 1}ch` }}
+          value={borrador ?? actual}
+          onFocus={evento => evento.currentTarget.select()}
+          onChange={evento => { editar(evento.target.value); marcarError(false) }}
+          onBlur={() => { editar(null); marcarError(false) }}
+          onKeyDown={evento => {
+            if (evento.key === 'Escape') {
+              evento.preventDefault()
+              evento.currentTarget.blur()
+            }
+          }}
+        />
+        <span aria-hidden="true">/ {total}</span>
+      </label>
+      <span className="solo-lector" aria-live="polite">Diapositiva {actual} de {total}</span>
+      {error && <span className="error-posicion" role="alert">Introduce un número del 1 al {total}</span>}
+    </form>
+  )
+}
+
 export default function Visor({ diapositivas }: { diapositivas: readonly Diapositiva[] }) {
   const marco = useRef<HTMLElement>(null)
   const [posicion, situar] = useState({ indice: 0, paso: 0 })
@@ -91,9 +131,8 @@ export default function Visor({ diapositivas }: { diapositivas: readonly Diaposi
         <Contenido key={id} paso={paso} />
         <nav className="controles" data-oculta={completa && barraOculta} aria-label="Controles de presentación">
           {diapositivas.length > 1 && (
-            <span className="posicion" aria-live="polite">
-              <span className="solo-lector">Diapositiva </span>{indice + 1} / {diapositivas.length}
-            </span>
+            <Contador actual={indice + 1} total={diapositivas.length}
+              ir={numero => situar({ indice: numero - 1, paso: 0 })} />
           )}
           {mostrarFlechas && (
             <div className="grupo">

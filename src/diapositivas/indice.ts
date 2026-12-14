@@ -47,6 +47,7 @@ import Fibras from './Fibras'
 import CriterioFibras from './CriterioFibras'
 import IdentificabilidadPar from './IdentificabilidadPar'
 import Instancias from './Instancias'
+import DeteccionBinaria from './DeteccionBinaria'
 
 export type Diapositiva = {
   id: string
@@ -100,4 +101,5 @@ export const diapositivas = [
   { id: 'criterio-fibras', pasos: 1, componente: CriterioFibras },
   { id: 'identificabilidad-par', pasos: 1, componente: IdentificabilidadPar },
   { id: 'instancias', pasos: 5, componente: Instancias },
+  { id: 'deteccion-binaria', pasos: 4, componente: DeteccionBinaria },
 ] satisfies Diapositiva[]
