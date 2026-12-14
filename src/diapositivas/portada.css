@@ -1,0 +1,22 @@
+.portada-tfg {
+  position: absolute;
+  inset: 4cqw 3cqw 8cqw;
+  display: grid;
+  align-content: space-between;
+  text-align: center;
+}
+.portada-tfg header { font-size: 2.25cqw; }
+.portada-tfg strong { font-weight: 600; letter-spacing: -.025em; }
+.portada-tfg p {
+  margin: .55cqw 0 0;
+  font-size: 1.8cqw;
+  color: var(--secundario);
+}
+.portada-tfg h1 {
+  margin: 0;
+  font-size: 4cqw;
+  font-weight: 600;
+  line-height: 1.13;
+  letter-spacing: -.045em;
+}
+.portada-tfg footer { font-size: 2.6cqw; color: var(--enfasis); }

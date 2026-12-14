@@ -27,9 +27,13 @@ import SpectralColoring from './SpectralColoring'
 import PreguntaDeteccion from './PreguntaDeteccion'
 import AplicacionContraste from './AplicacionContraste'
 import Ganglios from './Ganglios'
+import MetodoDumani from './MetodoDumani'
 import PropuestaInicial from './PropuestaInicial'
+import ProductoDirectoInverso from './ProductoDirectoInverso'
 import MontajeExperimental from './MontajeExperimental'
 import OperacionAlgebraica from './OperacionAlgebraica'
+import AntecedentesDeteccion from './AntecedentesDeteccion'
+import EjemplosDeteccion from './EjemplosDeteccion'
 import PreguntaInvestigacion from './PreguntaInvestigacion'
 import EjemploGuia from './EjemploGuia'
 import ModeloDiscreto from './ModeloDiscreto'
@@ -43,7 +47,7 @@ import FormulacionDeteccion from './FormulacionDeteccion'
 import Fibras from './Fibras'
 import CriterioFibras from './CriterioFibras'
 import IdentificabilidadParametrosLibres from './IdentificabilidadParametrosLibres'
-import { SumaLibre, RestaLibre, ProductoLibre } from './CondicionesLibres'
+import { SumaLibre, RestaLibre, ProductoLibre, CocienteLibre, CocienteFijo } from './CondicionesLibres'
 import FibrasOperaciones from './FibrasOperaciones'
 import HerenciaColisiones from './HerenciaColisiones'
 import RespuestaConcentracion from './RespuestaConcentracion'
@@ -152,9 +156,13 @@ export const diapositivas = [
   { id: 'pregunta-deteccion', pasos: 1, componente: PreguntaDeteccion },
   { id: 'aplicacion-contraste', pasos: 1, componente: AplicacionContraste },
   { id: 'ganglios', pasos: 5, componente: Ganglios },
+  { id: 'metodo-dumani', pasos: 4, componente: MetodoDumani },
   { id: 'propuesta-inicial', pasos: 1, componente: PropuestaInicial },
+  { id: 'producto-directo-inverso', pasos: 1, componente: ProductoDirectoInverso },
   { id: 'montaje-experimental', pasos: 1, componente: MontajeExperimental },
-  { id: 'operacion-algebraica', pasos: 1, componente: OperacionAlgebraica },
+  { id: 'operacion-algebraica', pasos: 2, componente: OperacionAlgebraica },
+  { id: 'antecedentes-deteccion', pasos: 1, componente: AntecedentesDeteccion },
+  { id: 'ejemplos-deteccion', pasos: 1, componente: EjemplosDeteccion },
   { id: 'pregunta-investigacion', pasos: 1, componente: PreguntaInvestigacion },
   { id: 'ejemplo-guia', pasos: 2, componente: EjemploGuia },
   { id: 'modelo-discreto', pasos: 1, componente: ModeloDiscreto },
@@ -191,6 +199,8 @@ export const diapositivas = [
   { id: 'suma-libre', pasos: 1, componente: SumaLibre },
   { id: 'producto-libre', pasos: 1, componente: ProductoLibre },
   { id: 'resta-libre', pasos: 1, componente: RestaLibre },
+  { id: 'cociente-libre', pasos: 1, componente: CocienteLibre },
+  { id: 'cociente-fijo', pasos: 1, componente: CocienteFijo },
   { id: 'dependencia-concentracion', pasos: 1, componente: DependenciaConcentracion },
   { id: 'margenes-separacion', pasos: 3, componente: MargenesSeparacion },
   { id: 'respuesta-concentracion', pasos: 3, componente: RespuestaConcentracion },

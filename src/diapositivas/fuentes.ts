@@ -136,7 +136,7 @@ const catalogo = {
   },
   Propuesta: {
     autor: 'F. Castro Chaves', titulo: 'Anteproyecto del TFG · Selección espectral y montaje experimental propuesto',
-    detalle: 'TFG, cap. 1 · Esquema del montaje y objetivos iniciales',
+    detalle: 'TFG, cap. 1 · Producto de cocientes, esquema del montaje y objetivos iniciales',
   },
   Kim: {
     autor: 'S. Kim et al. (2011)', titulo: 'In vivo three-dimensional spectroscopic photoacoustic imaging for monitoring nanoparticle delivery',
@@ -160,7 +160,7 @@ const catalogo = {
   },
   Analisis: {
     autor: 'F. Castro Chaves', titulo: 'Formulación del problema de detección e identificabilidad del par y de las operaciones algebraicas',
-    detalle: 'Desarrollo propio del TFG, cap. 3, §§ 3.1–3.3 · Resultados 1–6 y 8–12, 16 y 18–20 · Márgenes y oscilación del fondo',
+    detalle: 'Desarrollo propio del TFG, cap. 3, §§ 3.1–3.3 · Resultados 1–6 y 8–14, 16 y 18–20 · Márgenes y oscilación del fondo',
   },
   Tu: {
     autor: 'L. W. Tu (2011)', titulo: 'An Introduction to Manifolds',
@@ -209,6 +209,9 @@ const porDiapositiva: Record<string, Citas | ((paso: number) => Citas)> = {
   cuantificacion: ['Cox','Tarvainen'],
   'spectral-unmixing': ['Cox','Tzoumas'],
   'spectral-coloring': ['Cox','Tarvainen','Tzoumas'],
+  'metodo-dumani': ['Prahl','Dumani','Oro'],
+  'producto-directo-inverso': ['Prahl','Oro','Propuesta'],
+  'operacion-algebraica': ['Propuesta'],
   ganglios: ['Dumani'],
   'ejemplo-guia': ['Janus','Murray','Kruger'],
   voxeles: paso => paso<4 ? ['Toriwaki'] : ['Janus','Toriwaki'],
@@ -237,6 +240,8 @@ const porDiapositiva: Record<string, Citas | ((paso: number) => Citas)> = {
   'suma-libre': ['Analisis'],
   'resta-libre': ['Analisis'],
   'producto-libre': ['Analisis'],
+  'cociente-libre': ['Analisis'],
+  'cociente-fijo': ['Analisis'],
   'margenes-separacion': ['Analisis'],
   'respuesta-concentracion': ['Analisis'],
   estadisticos: ['Detectores'],
