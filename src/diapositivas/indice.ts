@@ -22,6 +22,7 @@ import Fluencia, { pasosFluencia } from './Fluencia'
 import PresionInicial from './PresionInicial'
 import VasosPalmares from './VasosPalmares'
 import Cuantificacion from './Cuantificacion'
+import SpectralUnmixing from './SpectralUnmixing'
 
 export type Diapositiva = {
   id: string
@@ -50,4 +51,5 @@ export const diapositivas = [
   { id: 'preguntas-uso', pasos: 1, componente: PreguntasUso },
   { id: 'vasos-palmares', pasos: 1, componente: VasosPalmares },
   { id: 'cuantificacion', pasos: 1, componente: Cuantificacion },
+  { id: 'spectral-unmixing', pasos: 1, componente: SpectralUnmixing },
 ] satisfies Diapositiva[]

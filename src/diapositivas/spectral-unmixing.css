@@ -1,0 +1,33 @@
+.portada.separacion-espectral {
+  text-align: center;
+  gap: 4cqw;
+}
+
+.portada.separacion-espectral h1 { font-size: 4.5cqw; }
+
+.diagrama-espectral {
+  display: grid;
+  grid-template-columns: 24cqw 16cqw 24cqw;
+  justify-content: center;
+  align-items: center;
+  gap: 5cqw;
+  font: 5cqw/1 math, serif;
+}
+
+.diagrama-espectral > div {
+  display: grid;
+  grid-template-rows: 7cqw 7cqw 5cqw 7cqw;
+  place-items: center;
+  white-space: nowrap;
+}
+
+.diagrama-espectral sub { font-size: .62em; }
+.diagrama-espectral svg { width: 100%; }
+.lambda-uno { color: #66caff; }
+.lambda-dos { color: #ffb454; }
+.lambda-final { color: #ec98d5; }
+[data-tema="claro"] .lambda-uno { color: #006ca8; }
+[data-tema="claro"] .lambda-dos { color: #ac5000; }
+[data-tema="claro"] .lambda-final { color: #a62b78; }
+[data-tema="daltonismo"] .lambda-dos { color: #ffe477; }
+[data-tema="daltonismo"] .lambda-final { color: #ee8eb6; }
