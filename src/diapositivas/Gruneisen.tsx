@@ -1,11 +1,12 @@
+import { Cita } from './Referencias'
 import FormulaPresion from './FormulaPresion'
 
 const medios = [
-  ['Agua', '0,12', '22 °C'],
-  ['Sangre humana', '≈ 0,16', '22 °C'],
-  ['Grasa subcutánea porcina', '0,81 ± 0,05', '22 °C'],
-  ['Carcinoma ductal invasivo de mama', '≈ 0,20', 'Corporal'],
-]
+  ['Agua', '0,12', '22 °C', 'Yao'],
+  ['Sangre humana', '≈ 0,16', '22 °C', 'Sangre'],
+  ['Grasa subcutánea porcina', '0,81 ± 0,05', '22 °C', 'Yao'],
+  ['Tejido mamario (valor supuesto)', '0,20', 'Corporal', 'Mama'],
+] as const
 
 export default function Gruneisen() {
   return (
@@ -17,9 +18,9 @@ export default function Gruneisen() {
           <tr><th scope="col">Medio</th><th scope="col">Γ</th><th scope="col">Temperatura</th></tr>
         </thead>
         <tbody>
-          {medios.map(([medio, gamma, temperatura]) => (
+          {medios.map(([medio, gamma, temperatura, fuente]) => (
             <tr key={medio}>
-              <th scope="row">{medio}</th><td>{gamma}</td><td>{temperatura}</td>
+              <th scope="row">{medio} <Cita fuente={fuente}/></th><td>{gamma}</td><td>{temperatura}</td>
             </tr>
           ))}
         </tbody>

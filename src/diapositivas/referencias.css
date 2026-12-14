@@ -1,0 +1,46 @@
+.cita {
+  font: 550 1.45cqw/1.15 system-ui, sans-serif;
+  color: var(--secundario);
+  white-space: nowrap;
+}
+.citas-pie {
+  position: absolute;
+  bottom: 2.5%;
+  height: max(44px, 3.6cqw);
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  gap: .75cqw;
+  align-items: center;
+  z-index: 1;
+}
+.modalidades figcaption { font-size: 1.74cqw; white-space: nowrap; letter-spacing: -.025em; }
+.modalidades .cita, .gruneisen .cita { font-size: .75em; }
+.montaje-experimental h1 .cita { font-size: .5em; letter-spacing: 0; }
+.montaje-experimental li .cita, .detalle-operacion .cita { font-size: .94em; }
+@container (width < 660px) {
+  .citas-pie { left: 32%; height: 44px; }
+}
+.bibliografia { position: absolute; inset: 1.8cqw 6cqw 6.2cqw; }
+.bibliografia h1 {
+  font-size: 3.4cqw;
+  letter-spacing: -.04em;
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.bibliografia h1 span { font-size: 1.7cqw; font-weight: 500; color: var(--secundario); letter-spacing: normal; }
+.bibliografia ol { margin: 1cqw 0 0; padding: 0; display: grid; height: 42.5cqw; grid-auto-rows: 1fr; }
+.bibliografia li {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 5.4cqw 1fr;
+  font-size: 1.72cqw;
+  line-height: 1.24;
+  border-top: .08cqw solid color-mix(in srgb, currentColor 24%, transparent);
+}
+.bibliografia .cita { color: var(--enfasis); font-size: 1.85cqw; }
+.bibliografia a { color: inherit; text-decoration: none; }
+.bibliografia a:hover, .bibliografia a:focus-visible { text-decoration: underline; }
+.datos-fuente { margin-top: .3cqw; color: var(--secundario); font-size: 1.43cqw; }

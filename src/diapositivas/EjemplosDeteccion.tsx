@@ -1,3 +1,4 @@
+import { Cita } from './Referencias'
 import './ejemplos-deteccion.css'
 
 const ejemplos = [
@@ -31,7 +32,7 @@ export default function EjemplosDeteccion() {
               <Imagen nm={ondas[1]} />
             </div>
             <p>{objetivo}</p>
-            <a href={`https://doi.org/${doi}`} target="_blank" rel="noreferrer">{fuente}</a>
+            <a href={`https://doi.org/${doi}`} target="_blank" rel="noreferrer">{fuente} <Cita fuente={id === 'azul' ? 'Garcia' : 'Dana'}/></a>
           </div>
           {[...ondas, 'resultado'].map(nm => (
             <figure key={nm}>

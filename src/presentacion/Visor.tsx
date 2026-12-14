@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Diapositiva } from '../diapositivas/indice'
 import { mover } from './navegacion'
+import { CitasAlPie } from '../diapositivas/Referencias'
 import Icono from './Icono'
 import './visor.css'
 
@@ -129,6 +130,7 @@ export default function Visor({ diapositivas }: { diapositivas: readonly Diaposi
     <main className="visor" data-tema={tema} ref={marco}>
       <div className="lienzo">
         <Contenido key={id} paso={paso} />
+        <CitasAlPie id={id} paso={paso} />
         <nav className="controles" data-oculta={completa && barraOculta} aria-label="Controles de presentación">
           {diapositivas.length > 1 && (
             <Contador actual={indice + 1} total={diapositivas.length}

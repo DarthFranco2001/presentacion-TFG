@@ -51,11 +51,26 @@ import DeteccionBinaria from './DeteccionBinaria'
 import CriterioDisjuncion from './CriterioDisjuncion'
 import { RepresentacionPar, Compensacion, CondicionesFisicas, RegionesPar, LibreCombinacion, DiferenciasFondos } from './RepresentacionPar'
 
+import { createElement } from 'react'
+import { PortadaReferencias, Referencias } from './Referencias'
+import { claves } from './fuentes'
+
 export type Diapositiva = {
   id: string
   pasos: number // Número de estados visibles, incluido el inicial.
   componente: ComponentType<{ paso: number }>
 }
+
+const porPagina = 5
+const bibliografia = Array.from({ length: Math.ceil(claves.length / porPagina) }, (_, pagina) => {
+  const inicio = pagina * porPagina
+  const fuentes = claves.slice(inicio, inicio + porPagina)
+  return {
+    id: 'referencias-' + (pagina + 1),
+    pasos: 1,
+    componente: () => createElement(Referencias, { fuentes }),
+  }
+})
 
 export const diapositivas = [
   { id: 'portada', pasos: 1, componente: Portada },
@@ -111,4 +126,6 @@ export const diapositivas = [
   { id: 'regiones-par', pasos: 4, componente: RegionesPar },
   { id: 'libre-combinacion', pasos: 3, componente: LibreCombinacion },
   { id: 'diferencias-fondos', pasos: 5, componente: DiferenciasFondos },
+  { id: 'referencias', pasos: 1, componente: PortadaReferencias },
+  ...bibliografia,
 ] satisfies Diapositiva[]
