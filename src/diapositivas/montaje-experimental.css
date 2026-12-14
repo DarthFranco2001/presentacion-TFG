@@ -1,0 +1,24 @@
+.portada.montaje-experimental {
+  padding: 0 4cqw;
+  justify-items: center;
+  gap: 1.8cqw;
+}
+
+.portada.montaje-experimental h1 { font-size: 3.55cqw; }
+
+.montaje-experimental img {
+  width: 57cqw;
+  padding: .7cqw 1cqw;
+  background: white;
+  border-radius: .55cqw;
+}
+
+.montaje-experimental ul {
+  margin: 0;
+  padding-left: 1.5em;
+  font-size: 1.87cqw;
+  line-height: 1.35;
+}
+
+.montaje-experimental li + li { margin-top: .5cqw; }
+.montaje-experimental li::marker { color: var(--enfasis); }
