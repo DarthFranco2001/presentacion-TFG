@@ -57,7 +57,7 @@ export default function Observaciones({ paso }: { paso: number }) {
           {par && '('}<Presion local={local} indice={1} />
           {par ? ', ' : <> {estrella} </>}<Presion local={local} indice={2} />{par && ')'}
         </div>
-        {!par && <div className="operaciones-posibles">{estrella} ∈ {'{'}+, −, ⊙, ⊘{'}'}</div>}
+        {!par && <div className="operaciones-posibles">{estrella} ∈ {'{'}+, −, ⊙{'}'}</div>}
       </div>
       {paso === 4 && <Resumen />}
     </section>

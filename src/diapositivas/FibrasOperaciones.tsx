@@ -6,7 +6,6 @@ const operaciones = [
   { nombre: 'Suma', signo: '+', niveles: [1,3,5,7,9,11,13], c: 5, final: 1, y: (x:number,c:number) => c-x },
   { nombre: 'Resta', signo: '−', niveles: [-5,-3,-1,1,3,5], c: -1, final: 3, y: (x:number,c:number) => x-c },
   { nombre: 'Producto', signo: '·', niveles: [1,3,6,10,16,24,34], c: 6, final: 3, y: (x:number,c:number) => c/x },
-  { nombre: 'Cociente', signo: '/', niveles: [.16,.35,2/3,1,1.6,3,6], c: 2/3, final: 4, y: (x:number,c:number) => x/c },
 ]
 type Operacion = typeof operaciones[number]
 
@@ -16,7 +15,7 @@ function curva(op: Operacion, c: number, desde: number, hasta: number) {
   for (let i=0; i<=160; i++) {
     const x = desde+(hasta-desde)*i/160
     const y = op.y(x,c)
-    if (y>=0 && y<=7 && !(op.signo==='/' && y===0)) puntos.push([x*27,y*27])
+    if (y>=0 && y<=7) puntos.push([x*27,y*27])
   }
   return 'M'+puntos.join(' L')
 }

@@ -9,8 +9,11 @@
 .fraccion-c { display:inline-grid; vertical-align:middle; line-height:1.35; }
 .fraccion-c > span:first-child { border-bottom:.06em solid; }
 .fraccion-c > span { padding:0 .18em; }
-.concentracion .comparacion-c svg { width:89%; margin:auto; }
-.concentracion .comparacion-c h2 { margin:0; }
+.concentracion .ecuacion-respuesta {
+  display:flex; align-items:center; justify-content:center; gap:.65cqw;
+  font-size:2.03cqw; line-height:1.32; height:6.8cqw; margin:.2cqw 0;
+}
+.concentracion .resta-expandida { display:grid; text-align:right; }
 .concentracion .formula-critica { font-size:2.18cqw; }
 .concentracion .maximo-c { display:inline-grid; vertical-align:middle; line-height:1.1; }
 .maximo-c small { font-size:.57em; }
@@ -22,3 +25,25 @@
 }
 @keyframes dibujar-c { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
 @keyframes aparecer-c { from { opacity:0; } }
+.concentracion .conclusion-monotonia { position: absolute; top: 48cqw; width: 100%; margin: 0; font-size: 1.85cqw; }
+.terminos-resta h3 { font-size: 1.95cqw; margin: 2.4cqw 0 .6cqw; }
+.terminos-resta [role="math"].formula-critica { margin: 0; }
+.terminos-resta .detalle-c { margin: 1cqw auto 0; font-size: 1.75cqw; }
+.concentracion .razones-c { inset: 12cqw 3cqw 6cqw; }
+.razones-c [role="math"] { font-size: 2.24cqw; margin: 1cqw auto; }
+.razones-puras { display: flex; justify-content: space-evenly; margin: 2.6cqw 0; }
+.razones-puras h2 { font-size: 1.85cqw; }
+.razones-c .detalle-c { font-size: 1.8cqw; min-height: 11cqw; }
+.razones-c .detalle-c [role="math"] { font-size: 2.55cqw; margin-bottom: 1.7cqw; }
+.derivada-cociente > [role="math"] { margin: 1.7cqw auto; font-size: 2.85cqw; }
+.derivada-cociente .columnas-c { inset: 20cqw 3cqw 5.5cqw; }
+.derivada-cociente .razones-puras { margin: 0 auto 2.5cqw; }
+.derivada-cociente .razones-puras [role="math"] { font-size: 2.45cqw; }
+.derivada-cociente .limite-presiones { margin: 0 auto .4cqw; font-size: 2.2cqw; }
+.derivada-cociente svg { width: 78%; margin: auto; font-size: 22px; }
+.caso-cociente { min-height: 12cqw; }
+.caso-cociente [role="math"] { margin: .5cqw auto; }
+.caso-cociente p { margin: .7cqw auto; width: 38cqw; font-size: 1.9cqw; text-wrap: balance; }
+.critica-cociente [role="math"] { font-size: 2.5cqw; margin: 2.6cqw auto; }
+.critica-cociente h2 { text-wrap: balance; }
+.pie-critica { position: absolute; top: 47.3cqw; width: 100%; font-size: 1.85cqw; }

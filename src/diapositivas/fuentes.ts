@@ -136,7 +136,7 @@ const catalogo = {
   },
   Propuesta: {
     autor: 'F. Castro Chaves', titulo: 'Anteproyecto del TFG · Selección espectral y montaje experimental propuesto',
-    detalle: 'TFG, cap. 1 · Producto de cocientes, esquema del montaje y objetivos iniciales',
+    detalle: 'TFG, cap. 1 · Esquema del montaje y objetivos iniciales',
   },
   Kim: {
     autor: 'S. Kim et al. (2011)', titulo: 'In vivo three-dimensional spectroscopic photoacoustic imaging for monitoring nanoparticle delivery',
@@ -160,7 +160,7 @@ const catalogo = {
   },
   Analisis: {
     autor: 'F. Castro Chaves', titulo: 'Formulación del problema de detección e identificabilidad del par y de las operaciones algebraicas',
-    detalle: 'Desarrollo propio del TFG, cap. 3, §§ 3.1–3.3 · Resultados 1–6 y 8–14, 16 y 18–20 · Márgenes y oscilación del fondo',
+    detalle: 'Desarrollo propio del TFG, cap. 3, §§ 3.1–3.3 · Resultados 1–6 y 8–12, 16, 18 y 19 · Márgenes y oscilación del fondo',
   },
   Tu: {
     autor: 'L. W. Tu (2011)', titulo: 'An Introduction to Manifolds',
@@ -178,10 +178,14 @@ const catalogo = {
     autor: 'F. Castro Chaves', titulo: 'Comparación del desempeño de los métodos de detección',
     detalle: 'TFG, cap. 4, § 4.4 · Mapas y métricas con 32 adquisiciones por longitud de onda. Adaptación de Kim et al.',
   },
+  Lasphys: {
+    autor: 'F. Castro y D. Dumani', titulo: 'A Dual-Wavelength Spectroscopic Framework for Contrast-Agent Detection in Photoacoustic Imaging',
+    detalle: 'Manuscrito LASPHYS · Conditional monotonicity and threshold separation',
+  },
 } satisfies Record<string, Ficha>
 
 export type Fuente = keyof typeof catalogo
-export const claves = Object.keys(catalogo) as Fuente[]
+export const claves: Fuente[] = (Object.keys(catalogo) as Fuente[]).filter(k => k !== 'Garcia' && k !== 'Dana')
 export const numero = (clave: Fuente) => claves.indexOf(clave) + 1
 export const ficha = (clave: Fuente): Ficha => catalogo[clave]
 
@@ -206,9 +210,6 @@ const porDiapositiva: Record<string, Citas | ((paso: number) => Citas)> = {
   'spectral-unmixing': ['Cox','Tzoumas'],
   'spectral-coloring': ['Cox','Tarvainen','Tzoumas'],
   ganglios: ['Dumani'],
-  'metodo-dumani': ['Prahl','Dumani','Oro'],
-  'producto-directo-inverso': ['Prahl','Oro','Propuesta'],
-  'operacion-algebraica': ['Propuesta'],
   'ejemplo-guia': ['Janus','Murray','Kruger'],
   voxeles: paso => paso<4 ? ['Toriwaki'] : ['Janus','Toriwaki'],
   'hipotesis-modelo': ['Tarvainen','Toriwaki'],
@@ -236,20 +237,15 @@ const porDiapositiva: Record<string, Citas | ((paso: number) => Citas)> = {
   'suma-libre': ['Analisis'],
   'resta-libre': ['Analisis'],
   'producto-libre': ['Analisis'],
-  'cociente-libre': ['Analisis'],
-  'cociente-fijo': ['Analisis'],
   'margenes-separacion': ['Analisis'],
-  'oscilacion-fondo': ['Analisis'],
   'respuesta-concentracion': ['Analisis'],
-  'critica-resta': ['Analisis'],
-  'limite-cociente': ['Analisis'],
   'critica-cociente': ['Analisis'],
-  'variacion-fluencia': ['Analisis'],
+  'derivada-cociente': ['Analisis','Lasphys'],
+  'critica-resta': ['Analisis'],
   'construccion': ['Janus','Murray','Kruger'],
   'carga-agente': ['Janus','Oro'],
   'imagenes-simuladas': ['Janus','MCML'],
   'condiciones-evaluacion': ['Janus','Validacion'],
-  'detector-cociente': ['Detectores'],
   'detector-resta': ['Detectores'],
   'calibracion': ['Detectores'],
   'espectros-diseno': ['Detectores','Prahl','Agua','Lipidos','Oro'],

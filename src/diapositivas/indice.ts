@@ -27,13 +27,9 @@ import SpectralColoring from './SpectralColoring'
 import PreguntaDeteccion from './PreguntaDeteccion'
 import AplicacionContraste from './AplicacionContraste'
 import Ganglios from './Ganglios'
-import MetodoDumani from './MetodoDumani'
 import PropuestaInicial from './PropuestaInicial'
-import ProductoDirectoInverso from './ProductoDirectoInverso'
 import MontajeExperimental from './MontajeExperimental'
 import OperacionAlgebraica from './OperacionAlgebraica'
-import AntecedentesDeteccion from './AntecedentesDeteccion'
-import EjemplosDeteccion from './EjemplosDeteccion'
 import PreguntaInvestigacion from './PreguntaInvestigacion'
 import EjemploGuia from './EjemploGuia'
 import ModeloDiscreto from './ModeloDiscreto'
@@ -47,15 +43,13 @@ import FormulacionDeteccion from './FormulacionDeteccion'
 import Fibras from './Fibras'
 import CriterioFibras from './CriterioFibras'
 import IdentificabilidadParametrosLibres from './IdentificabilidadParametrosLibres'
-import { SumaLibre, RestaLibre, ProductoLibre, CocienteLibre, CocienteFijo } from './CondicionesLibres'
+import { SumaLibre, RestaLibre, ProductoLibre } from './CondicionesLibres'
 import FibrasOperaciones from './FibrasOperaciones'
 import HerenciaColisiones from './HerenciaColisiones'
 import RespuestaConcentracion from './RespuestaConcentracion'
-import CriticaResta from './CriticaResta'
-import LimiteCociente from './LimiteCociente'
 import CriticaCociente from './CriticaCociente'
-import VariacionFluencia from './VariacionFluencia'
-import OscilacionFondo from './OscilacionFondo'
+import DerivadaCociente from './DerivadaCociente'
+import CriticaResta from './CriticaResta'
 import MargenesSeparacion from './MargenesSeparacion'
 import DependenciaConcentracion from './DependenciaConcentracion'
 import IdentificabilidadOperaciones from './IdentificabilidadOperaciones'
@@ -74,32 +68,13 @@ import CriterioDisjuncion from './CriterioDisjuncion'
 import PortadaRepresentacionPar from './PortadaRepresentacionPar'
 import { RepresentacionPar, ColisionParticular, ResultadoCombinacion } from './RepresentacionPar'
 
-import { createElement, lazy } from 'react'
-import { PortadaReferencias, Referencias } from './Referencias'
-import { claves } from './fuentes'
+import { FirmasEspectrales } from './simulacion/FirmasEspectrales'
 
 export type Diapositiva = {
   id: string
   pasos: number // Número de estados visibles, incluido el inicial.
   componente: ComponentType<{ paso: number }>
 }
-
-function simulacion(nombre: keyof typeof import('./simulacion/diapositivas')) {
-  return lazy<Diapositiva['componente']>(async () => ({
-    default: (await import('./simulacion/diapositivas'))[nombre],
-  }))
-}
-
-const porPagina = 5
-const bibliografia = Array.from({ length: Math.ceil(claves.length / porPagina) }, (_, pagina) => {
-  const inicio = pagina * porPagina
-  const fuentes = claves.slice(inicio, inicio + porPagina)
-  return {
-    id: 'referencias-' + (pagina + 1),
-    pasos: 1,
-    componente: () => createElement(Referencias, { fuentes }),
-  }
-})
 
 export const diapositivas = [
   { id: 'portada', pasos: 1, componente: Portada },
@@ -127,13 +102,9 @@ export const diapositivas = [
   { id: 'pregunta-deteccion', pasos: 1, componente: PreguntaDeteccion },
   { id: 'aplicacion-contraste', pasos: 1, componente: AplicacionContraste },
   { id: 'ganglios', pasos: 5, componente: Ganglios },
-  { id: 'metodo-dumani', pasos: 4, componente: MetodoDumani },
   { id: 'propuesta-inicial', pasos: 1, componente: PropuestaInicial },
-  { id: 'producto-directo-inverso', pasos: 1, componente: ProductoDirectoInverso },
   { id: 'montaje-experimental', pasos: 1, componente: MontajeExperimental },
-  { id: 'operacion-algebraica', pasos: 2, componente: OperacionAlgebraica },
-  { id: 'antecedentes-deteccion', pasos: 1, componente: AntecedentesDeteccion },
-  { id: 'ejemplos-deteccion', pasos: 1, componente: EjemplosDeteccion },
+  { id: 'operacion-algebraica', pasos: 1, componente: OperacionAlgebraica },
   { id: 'pregunta-investigacion', pasos: 1, componente: PreguntaInvestigacion },
   { id: 'ejemplo-guia', pasos: 2, componente: EjemploGuia },
   { id: 'modelo-discreto', pasos: 1, componente: ModeloDiscreto },
@@ -151,7 +122,7 @@ export const diapositivas = [
   { id: 'deteccion-binaria', pasos: 4, componente: DeteccionBinaria },
   { id: 'criterio-disjuncion', pasos: 1, componente: CriterioDisjuncion },
   { id: 'portada-representacion-par', pasos: 1, componente: PortadaRepresentacionPar },
-  { id: 'firmas-espectrales', pasos: 3, componente: simulacion('FirmasEspectrales') },
+  { id: 'firmas-espectrales', pasos: 3, componente: FirmasEspectrales },
   { id: 'representacion-par', pasos: 3, componente: RepresentacionPar },
   { id: 'direccion-fluencia', pasos: 3, componente: DireccionFluencia },
   { id: 'igualdad-condiciones-fisicas', pasos: 1, componente: IgualdadCondicionesFisicas },
@@ -170,37 +141,10 @@ export const diapositivas = [
   { id: 'suma-libre', pasos: 1, componente: SumaLibre },
   { id: 'producto-libre', pasos: 1, componente: ProductoLibre },
   { id: 'resta-libre', pasos: 1, componente: RestaLibre },
-  { id: 'cociente-libre', pasos: 1, componente: CocienteLibre },
-  { id: 'cociente-fijo', pasos: 1, componente: CocienteFijo },
   { id: 'dependencia-concentracion', pasos: 1, componente: DependenciaConcentracion },
   { id: 'margenes-separacion', pasos: 3, componente: MargenesSeparacion },
-  { id: 'oscilacion-fondo', pasos: 5, componente: OscilacionFondo },
   { id: 'respuesta-concentracion', pasos: 3, componente: RespuestaConcentracion },
   { id: 'critica-resta', pasos: 5, componente: CriticaResta },
-  { id: 'limite-cociente', pasos: 4, componente: LimiteCociente },
-  { id: 'critica-cociente', pasos: 5, componente: CriticaCociente },
-  { id: 'variacion-fluencia', pasos: 4, componente: VariacionFluencia },
-  { id: 'simulacion', pasos: 1, componente: simulacion('Simulacion') },
-  { id: 'construccion', pasos: 4, componente: simulacion('Construccion') },
-  { id: 'carga-agente', pasos: 4, componente: simulacion('CargaAgente') },
-  { id: 'imagenes-simuladas', pasos: 5, componente: simulacion('ImagenesSimuladas') },
-  { id: 'condiciones-evaluacion', pasos: 3, componente: simulacion('CondicionesEvaluacion') },
-  { id: 'detector-cociente', pasos: 5, componente: simulacion('DetectorCociente') },
-  { id: 'detector-resta', pasos: 5, componente: simulacion('DetectorResta') },
-  { id: 'calibracion', pasos: 3, componente: simulacion('Calibracion') },
-  { id: 'espectros-diseno', pasos: 4, componente: simulacion('EspectrosDiseno') },
-  { id: 'barrido', pasos: 5, componente: simulacion('Barrido') },
-  { id: 'pares-seleccionados', pasos: 1, componente: simulacion('ParesSeleccionados') },
-  { id: 'metricas', pasos: 3, componente: simulacion('Metricas') },
-  { id: 'respuesta-carga', pasos: 3, componente: simulacion('RespuestaCarga') },
-  { id: 'ruido', pasos: 2, componente: simulacion('Ruido') },
-  { id: 'adquisiciones', pasos: 2, componente: simulacion('Adquisiciones') },
-  { id: 'umbrales', pasos: 1, componente: simulacion('Umbrales') },
-  { id: 'localizacion', pasos: 1, componente: simulacion('Localizacion') },
-  { id: 'metodos-kim', pasos: 2, componente: simulacion('MetodosKim') },
-  { id: 'comparacion3d', pasos: 1, componente: simulacion('Comparacion3D') },
-  { id: 'comparacion-f1', pasos: 2, componente: simulacion('ComparacionF1') },
-  { id: 'requisitos', pasos: 3, componente: simulacion('Requisitos') },
-  { id: 'referencias', pasos: 1, componente: PortadaReferencias },
-  ...bibliografia,
+  { id: 'derivada-cociente', pasos: 3, componente: DerivadaCociente },
+  { id: 'critica-cociente', pasos: 4, componente: CriticaCociente },
 ] satisfies Diapositiva[]

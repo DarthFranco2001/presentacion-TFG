@@ -1,5 +1,5 @@
 export { Simulacion, Construccion, CargaAgente, ImagenesSimuladas, CondicionesEvaluacion } from './Entorno'
-export { DetectorCociente, DetectorResta, Calibracion } from './Detectores'
+export { DetectorResta, Calibracion } from './Detectores'
 export { EspectrosDiseno, Barrido, ParesSeleccionados } from './Seleccion'
 export { Metricas, RespuestaCarga, Ruido, Adquisiciones, Umbrales, Localizacion, Comparacion3D, ComparacionF1 } from './Validacion'
 export { MetodosKim, Requisitos } from './Comparacion'

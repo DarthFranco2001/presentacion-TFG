@@ -2,60 +2,73 @@ import { Flecha } from './PlanoEspectral'
 import './representacion-par.css'
 import './oscilacion-fondo.css'
 
-const valores = [68, 88, 119, 132, 167, 192, 218, 235, 273, 295, 315, 348, 370, 392]
-const minimo = valores[0]
-const maximo = valores[valores.length - 1]
+// Ejemplo ascendente de una resta con fluencias y Grüneisen comunes.
+// Una concentración fija desplaza por igual la respuesta de cada fondo.
+const fondos = [100, 128, 166, 191, 208, 240, 267, 285, 321, 350, 370, 400]
+const minimo = fondos[0]
+const maximo = fondos[fondos.length - 1]
+const centro = (minimo + maximo) / 2
+const desplazamiento = 490
+const titulos = ['Fondo homogéneo', 'Fondo heterogéneo', 'Añadimos oro', 'Oscilación del fondo']
 
-function Extremo({ x, nombre }: { x: number; nombre: string }) {
-  return <g className="detalle-oscilacion">
-    <text x={x} y="51">{nombre}</text>
-    <path d={`M${x} 63V100`} stroke="currentColor" strokeWidth="2" strokeDasharray="5 4"/>
-    <circle cx={x} cy="115" r="11" fill="none" stroke="currentColor" strokeWidth="2"/>
+function Distancia({ a, b, nombre }: { a: number; b: number; nombre: string }) {
+  const medio = (a + b) / 2
+  return <g className="medida-fondo">
+    <path d={`M${a} 108V150M${b} 108V150`} stroke="currentColor" strokeWidth="1.6"/>
+    <Flecha a={[medio,140]} b={[a,140]} fina/>
+    <Flecha a={[medio,140]} b={[b,140]} fina/>
+    <text x={medio} y="181">{nombre}</text>
   </g>
 }
 
-function Ejemplos() {
-  const f = <b>f</b>
-  const componente = (j: number) => <>[{f}]<sub>{j}</sub></>
-  const termino = (j: number) => <><i>ϕ</i><sub>i</sub>(λ<sub>{j}</sub>){componente(j)}</>
-  return <div className="ejemplos-fondo detalle-oscilacion">
-    <h2>Resta</h2>
-    <div role="math"><i>g</i>({f}) = <i>L</i><sub>−</sub>({f}) = {termino(1)} − {termino(2)}</div>
-    <h2>Cociente espectral del fondo</h2>
-    <div role="math">
-      <i>g</i>({f}) = <i>q</i>({f}) = <span className="fraccion-fondo">
-        <span>{componente(1)}</span><span>{componente(2)}</span>
-      </span>,&emsp;{componente(2)} &gt; 0
-    </div>
-  </div>
+function Extremo({ operador }: { operador: 'inf' | 'sup' }) {
+  return <span>
+    <span className="extremo-fondo">{operador}<small><b>f</b> ∈ ℱ</small></span> <i>g</i>(<b>f</b>)
+  </span>
 }
 
 export default function OscilacionFondo({ paso }: { paso: number }) {
-  const termino = (op: 'sup' | 'inf') => <span className={paso >= (op==='inf' ? 1 : 2) ? 'azul' : undefined}>
-    <span className="extremo-fondo">{op}<small><b>f</b> ∈ ℱ</small></span> <i>g</i>(<b>f</b>)
-  </span>
+  const definicion = paso === 3
   return <section className="representacion-par oscilacion">
-    <h1>Oscilación del fondo</h1>
-    <div className="desarrollo-par">
-      <div role="math">
-        <span className={paso>=3 ? 'oro' : undefined}>osc<sub>ℱ</sub> <i>g</i></span>
-        {' ≔ '}{termino('sup')} − {termino('inf')}
-      </div>
-      {paso===4 ? <Ejemplos/> : <p>La función acotada <i>g</i> asigna un valor real a cada fondo admisible 𝐟.</p>}
-    </div>
-    <svg viewBox="0 0 460 250" role="img" aria-label="Valores de g para distintos fondos admisibles. La oscilación es la distancia entre su ínfimo y su supremo.">
-      <Flecha a={[8,115]} b={[450,115]} fina/>
-      <g className="azul" fill="currentColor">
-        {valores.map(x => <circle key={x} cx={x} cy="115" r="5.5"/>)}
-        {paso>=1 && <Extremo x={minimo} nombre="Ínfimo"/>}
-        {paso>=2 && <Extremo x={maximo} nombre="Supremo"/>}
+    <h1>¿Cuánto puede variar la respuesta del tejido sin oro?</h1>
+    <h2>{titulos[paso]}</h2>
+    <svg viewBox="0 0 1000 220" role="img" aria-label={[
+      'Las respuestas sin oro coinciden en un solo punto.',
+      'Los puntos azules se separan al variar la composición del tejido.',
+      'Los cuadrados con oro quedan separados de los puntos sin oro por un margen positivo.',
+      'La oscilación mide la distancia entre el ínfimo y el supremo de las respuestas sin oro.',
+    ][paso]}>
+      <Flecha a={[30,90]} b={[970,90]} fina/>
+      <g className="azul">
+        <text x={centro} y="31">Sin oro</text>
+        {fondos.map(x => <circle key={x} cx={paso === 0 ? centro : x} cy="90" r="7"/>)}
+        {paso > 0 && <Distancia a={minimo} b={maximo} nombre={definicion ? 'Oscilación' : 'Variación del fondo'}/>}
+        {definicion && <g className="limites-fondo">
+          <text x={minimo} y="65">Ínfimo</text>
+          <text x={maximo} y="65">Supremo</text>
+        </g>}
       </g>
-      {paso>=3 && <g className="oro detalle-oscilacion" fill="currentColor">
-        <path d={`M${minimo} 132V187M${maximo} 132V187`} stroke="currentColor" strokeWidth="1.6"/>
-        <Flecha a={[230,177]} b={[minimo,177]} tinta="oro" fina/>
-        <Flecha a={[230,177]} b={[maximo,177]} tinta="oro" fina/>
-        <text x="230" y="215" style={{font:'27px math, serif'}}>osc<tspan dy="6" fontSize="17">ℱ</tspan><tspan dy="-6"> 𝑔</tspan></text>
+      {paso >= 2 && <g opacity={definicion ? .25 : 1} className="presencia-fondo">
+        <g className="oro">
+          <text x={centro+desplazamiento} y="31">Con oro</text>
+          <g className="puntos-oro">
+            {fondos.map(x => <rect key={x} x={x+desplazamiento-7} y="83" width="14" height="14" rx="1"/>)}
+          </g>
+        </g>
+        {!definicion && <Distancia a={maximo} b={minimo+desplazamiento} nombre="Margen"/>}
       </g>}
     </svg>
+    <div key={paso} className="explicacion-fondo">
+      {paso === 0 && <p>Con la misma composición y las mismas condiciones físicas,<br/>todos los vóxeles dan el mismo valor.</p>}
+      {paso === 1 && <p>Si cambia la composición del tejido, la respuesta puede variar<br/>incluso sin nanopartículas de oro.</p>}
+      {paso === 2 && <p>¿Cuánto oro necesitamos para distinguir su aporte<br/>de la variación natural del tejido?</p>}
+      {definicion && <>
+        <div role="math">
+          <span className="azul">osc<sub>ℱ</sub> <i>g</i></span>
+          {' ≔ '}<Extremo operador="sup"/> − <Extremo operador="inf"/>
+        </div>
+        <p><i>g</i>(<b>f</b>) es el valor de la operación para un fondo <b>f</b> sin oro.</p>
+      </>}
+    </div>
   </section>
 }

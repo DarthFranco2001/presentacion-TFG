@@ -1,31 +1,33 @@
-.oscilacion .desarrollo-par { left: 2%; width: 50%; }
-.oscilacion .desarrollo-par [role="math"] { font-size: 2.85cqw; }
+.oscilacion h2 { margin: 3.1cqw 0 1.4cqw; font-size: 2.55cqw; font-weight: 550; }
+.oscilacion svg {
+  display: block;
+  width: 91cqw;
+  margin: auto;
+  text-anchor: middle;
+  font-size: 24px;
+  font-weight: 550;
+}
+.oscilacion svg g { fill: currentColor; }
+.oscilacion .limites-fondo { font-size: 20px; }
+.explicacion-fondo { margin-top: 2cqw; }
+.explicacion-fondo p { font-size: 2.2cqw; line-height: 1.4; margin: 0; }
+.explicacion-fondo [role="math"] { font: 3.1cqw/1.2 math,serif; }
+.explicacion-fondo [role="math"] + p { margin-top: 2.2cqw; font-size: 1.8cqw; color: var(--secundario); }
 .oscilacion .extremo-fondo { display: inline-block; position: relative; }
-.extremo-fondo small {
+.oscilacion .extremo-fondo small {
   position: absolute;
-  top: 92%;
+  top: 94%;
   left: 50%;
   translate: -50% 0;
   font-size: .49em;
-}
-.oscilacion .desarrollo-par p { margin-top: 3.8cqw; text-wrap: balance; }
-.oscilacion svg {
-  position: absolute;
-  left: 53%;
-  top: 49%;
-  translate: 0 -50%;
-  width: 44cqw;
-  text-anchor: middle;
-  font-size: 21px;
-  fill: currentColor;
+  white-space: nowrap;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .detalle-oscilacion { animation: mostrar-extremo .4s both; }
-  .oscilacion [role="math"] > span { transition: color .4s; }
+  .oscilacion circle { transition: cx .75s ease-in-out; }
+  .oscilacion .puntos-oro { animation: desplazar-oro .85s ease-in-out both; }
+  .oscilacion .medida-fondo { animation: mostrar-fondo .3s .65s both; }
+  .oscilacion .presencia-fondo { transition: opacity .35s; }
+  .oscilacion .limites-fondo, .explicacion-fondo { animation: mostrar-fondo .35s both; }
 }
-@keyframes mostrar-extremo { from { opacity: 0; } }
-.oscilacion .ejemplos-fondo { margin-top: 4cqw; }
-.oscilacion .ejemplos-fondo h2 { font-size: 1.95cqw; margin: 1.6cqw auto .4cqw; }
-.oscilacion .ejemplos-fondo [role="math"] { font-size: 2.35cqw; }
-.fraccion-fondo { display: inline-grid; vertical-align: middle; line-height: 1.2; }
-.fraccion-fondo > span:first-child { border-bottom: .06em solid; }
+@keyframes mostrar-fondo { from { opacity: 0; } }
+@keyframes desplazar-oro { from { translate: -490px 0; opacity: 0; } }
