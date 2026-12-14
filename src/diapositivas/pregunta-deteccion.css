@@ -1,0 +1,12 @@
+.portada.pregunta-deteccion h1 {
+  text-align: center;
+  font-size: 5cqw;
+  line-height: 1.3;
+}
+
+.pregunta-deteccion .cantidad { color: #ff922e; }
+.pregunta-deteccion .presencia { color: #66caff; }
+[data-tema="claro"] .pregunta-deteccion .cantidad { color: #bd4900; }
+[data-tema="claro"] .pregunta-deteccion .presencia { color: #006ca8; }
+[data-tema="daltonismo"] .pregunta-deteccion .cantidad { color: #ffe477; }
+[data-tema="daltonismo"] .pregunta-deteccion .presencia { color: #67baff; }
