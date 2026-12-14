@@ -1,9 +1,22 @@
 import type { ComponentType } from 'react'
 import Portada from './Portada'
+import ImagenesBiomedicas from './ImagenesBiomedicas'
 import Modalidades from './Modalidades'
-import Diagrama from './Diagrama'
+import EfectoFotoacustico from './EfectoFotoacustico'
 import Disposicion from './Disposicion'
-import ModalidadesFotoacusticas from './ModalidadesFotoacusticas'
+import ExperimentoMental from './ExperimentoMental'
+import Equilibrio from './Equilibrio'
+import TomografiaFotoacustica from './TomografiaFotoacustica'
+
+import ArregloTransductores from './ArregloTransductores'
+import Reconstruccion from './Reconstruccion'
+import EcuacionPresionInicial from './EcuacionPresionInicial'
+import FormulaPresionInicial from './FormulaPresionInicial'
+
+import Gruneisen from './Gruneisen'
+import EspectrosAbsorcion from './EspectrosAbsorcion'
+
+import Fluencia, { pasosFluencia } from './Fluencia'
 
 export type Diapositiva = {
   id: string
@@ -13,8 +26,18 @@ export type Diapositiva = {
 
 export const diapositivas = [
   { id: 'portada', pasos: 1, componente: Portada },
+  { id: 'imagenes-biomedicas', pasos: 1, componente: ImagenesBiomedicas },
   { id: 'modalidades', pasos: 1, componente: Modalidades },
-  { id: 'diagrama', pasos: 1, componente: Diagrama },
-  { id: 'disposicion', pasos: 6, componente: Disposicion },
-  { id: 'modalidades-fotoacusticas', pasos: 1, componente: ModalidadesFotoacusticas },
+  { id: 'efecto-fotoacustico', pasos: 1, componente: EfectoFotoacustico },
+  { id: 'disposicion', pasos: 5, componente: Disposicion },
+  { id: 'experimento-mental', pasos: 1, componente: ExperimentoMental },
+  { id: 'equilibrio', pasos: 8, componente: Equilibrio },
+  { id: 'tomografia-fotoacustica', pasos: 1, componente: TomografiaFotoacustica },
+  { id: 'arreglo-transductores', pasos: 1, componente: ArregloTransductores },
+  { id: 'reconstruccion', pasos: 2, componente: Reconstruccion },
+  { id: 'ecuacion-presion-inicial', pasos: 1, componente: EcuacionPresionInicial },
+  { id: 'formula-presion-inicial', pasos: 2, componente: FormulaPresionInicial },
+  { id: 'gruneisen', pasos: 1, componente: Gruneisen },
+  { id: 'espectros-absorcion', pasos: 1, componente: EspectrosAbsorcion },
+  { id: 'fluencia', pasos: pasosFluencia, componente: Fluencia },
 ] satisfies Diapositiva[]

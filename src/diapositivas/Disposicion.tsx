@@ -23,8 +23,8 @@ function Bloque({ x, y, z, ancho, largo, alto, tejido = false }: {
 export default function Disposicion({ paso }: { paso: number }) {
   const absorcion = paso === 3
   return (
-    <svg data-absorcion={absorcion} data-presion={paso >= 4} viewBox="0 0 960 570" role="img" aria-labelledby="titulo-disposicion" style={{ width: '100%', height: '89%', color: 'var(--texto)' }}>
-      <title id="titulo-disposicion">Tejido con un emisor láser circular sobre su cara superior{paso === 5 && '. Cuatro transductores alrededor del tejido registran las ondas acústicas.'}{paso === 4 && '. La expansión termoelástica genera presión inicial y las ondas se propagan desde las regiones absorbentes.'}{absorcion && '. Energía absorbida por unidad de volumen, calculada como la fluencia por el coeficiente de absorción local.'}{paso === 2 && '. La fluencia simulada a 840 nm se revela desde la superficie hasta el fondo del tejido.'}{paso === 1 && '. El pulso ilumina toda la cara superior del tejido.'}</title>
+    <svg data-absorcion={absorcion} data-presion={paso === 4} viewBox="0 0 960 570" role="img" aria-labelledby="titulo-disposicion" style={{ width: '100%', height: '89%', color: 'var(--texto)' }}>
+      <title id="titulo-disposicion">Tejido con un emisor láser circular sobre su cara superior{paso === 4 && '. La expansión termoelástica genera presión inicial y las ondas se propagan desde las regiones absorbentes.'}{absorcion && '. Energía absorbida por unidad de volumen, calculada como la fluencia por el coeficiente de absorción local.'}{paso === 2 && '. La fluencia simulada a 840 nm se revela desde la superficie hasta el fondo del tejido.'}{paso === 1 && '. El pulso ilumina toda la cara superior del tejido.'}</title>
       <Bloque x={-6.4} y={-6.4} z={0} ancho={12.8} largo={12.8} alto={12.8} tejido />
       {(['oscuro', 'claro', 'daltonismo'] as const).map(tema => (
         <image key={tema} className={`tejido tejido-${tema}`}
@@ -67,17 +67,19 @@ export default function Disposicion({ paso }: { paso: number }) {
           </g>
           <image className="volumen-absorcion" x="279" y="128.6" width="402" height="410"
             href={import.meta.env.BASE_URL + 'figuras/januspa/absorcion-840-volumen.png'} />
-          <g transform="translate(706 280)" fill="currentColor">
-            <text fontSize="22">{absorcion ? 'Energía absorbida' : 'Fluencia (J/m²)'}</text>
-            <text y="27" fontSize="17">{absorcion ? 'H = μₐ Φ  (kJ/m³)' : 'Volumen · 840 nm'}</text>
-            <rect y="44" width="156" height="12" fill="url(#escala-fluencia)" />
-            <text y="79" fontSize="16">0</text>
-            {absorcion && <text x="78" y="79" fontSize="16" textAnchor="middle">25</text>}
-            <text x="156" y="79" fontSize="16" textAnchor="end">{absorcion ? '100' : '220'}</text>
+          <g transform="translate(738 280)" fill="currentColor">
+            <text x="78" textAnchor="middle" fontSize="22">
+              <tspan x="78" y="-28">{absorcion ? 'Energía absorbida' : 'Fluencia'}</tspan>
+              <tspan x="78" y="0" fontSize="19">{absorcion ? '(kJ/m³)' : '(J/m²)'}</tspan>
+            </text>
+            <rect width="212" height="32" transform="translate(54 230) rotate(-90)"
+              fill="url(#escala-fluencia)" stroke="currentColor" strokeWidth="1" />
+            <text x="98" y="20" dominantBaseline="hanging" fontSize="20">Máx.</text>
+            <text x="98" y="230" fontSize="20">0</text>
           </g>
         </g>
       )}
-      {paso >= 4 && <PresionAcustica key={paso} recepcion={paso === 5} />}
+      {paso === 4 && <PresionAcustica />}
       <g stroke="#53616a" strokeWidth="1.5">
         <path d="M402 63a78 22 0 0 0 156 0v16a78 22 0 0 1-156 0Z" fill="#657580" />
         <ellipse cx="480" cy="63" rx="78" ry="22" fill="#b7c0c6" />

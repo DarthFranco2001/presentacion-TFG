@@ -1,0 +1,29 @@
+.portada.espectros {
+  align-content: start;
+  justify-items: center;
+  padding: 2cqw 4cqw 0;
+}
+
+.portada.espectros h1 {
+  margin: .3cqw 0 1cqw;
+  font-size: 2.4cqw;
+  letter-spacing: normal;
+}
+
+.leyenda-espectros, .leyenda-espectros span {
+  display: flex;
+  align-items: center;
+  gap: .65cqw;
+}
+
+.leyenda-espectros { gap: 3cqw; font-size: 1.6cqw; }
+.leyenda-espectros svg { width: 4cqw; }
+.grafico-espectros { width: 84cqw; font-size: 20px; fill: currentColor; }
+.espectros .hb { stroke: #ff8b87; }
+.espectros .hbo2 { stroke: #ffb895; }
+.espectros .agua { stroke: #71c8ff; }
+.espectros .lipidos { stroke: #d9b17d; }
+[data-tema="claro"] .espectros .hb { stroke: #8b0000; }
+[data-tema="claro"] .espectros .hbo2 { stroke: #ad493a; }
+[data-tema="claro"] .espectros .agua { stroke: #0072b2; }
+[data-tema="claro"] .espectros .lipidos { stroke: #8b5a2b; }

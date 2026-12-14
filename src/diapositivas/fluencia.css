@@ -1,0 +1,18 @@
+.portada.fluencia { justify-items: center; padding: 1cqw 4cqw 0; align-content: start; }
+.portada.fluencia h1 { font-size: 2.4cqw; margin: .3cqw 0 1cqw; letter-spacing: normal; }
+.escena-fluencia { position: relative; width: 64cqw; height: 35cqw; }
+.volumen-referencia { position: absolute; inset: 0; transition: opacity .75s ease .12s; }
+.volumen-referencia > svg { display: block; height: 100% !important; }
+.plano-fluencia {
+  position: absolute; top: 0; left: 50%; height: 100%; aspect-ratio: 128 / 80;
+  background: #192a39 url('/figuras/januspa/corte-fluencia.svg') center / cover;
+  border: 1px solid var(--secundario); overflow: hidden; opacity: 0;
+  transform: translate(-50%, 12%) scale(.23, .31) skewY(19deg);
+  transition: transform .95s cubic-bezier(.25,.75,.2,1), opacity .4s;
+}
+.plano-fluencia canvas { display: block; width: 100%; height: 100%; }
+.escena-fluencia[data-abierta="true"] .volumen-referencia { opacity: 0; }
+.escena-fluencia[data-abierta="true"] .plano-fluencia { opacity: 1; transform: translateX(-50%); }
+@media (prefers-reduced-motion: reduce) {
+  .plano-fluencia, .volumen-referencia { transition: none; }
+}

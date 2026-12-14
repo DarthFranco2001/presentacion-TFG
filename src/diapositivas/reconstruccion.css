@@ -1,0 +1,20 @@
+.corte-en-volumen {
+  transform: matrix(.55, .194, .55, -.194, -14, 83.3);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .corte-en-volumen { animation: inclinar-corte 900ms ease-in-out both; }
+  .plano-reconstruido { animation: revelar-plano 430ms ease-out both; }
+}
+@keyframes inclinar-corte {
+  from { transform: matrix(1, 0, 0, 1, 0, 0); }
+}
+@keyframes revelar-plano {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.corte-referencia-atenuado { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .corte-referencia-atenuado { animation: atenuar-corte 650ms 850ms both; }
+}
+@keyframes atenuar-corte { from { opacity: 1; } to { opacity: 0; } }

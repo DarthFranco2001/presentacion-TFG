@@ -4,7 +4,7 @@ export default function Modalidades() {
   const ruta = import.meta.env.BASE_URL + 'figuras/modalidades/'
   return (
     <section className="modalidades" aria-labelledby="titulo-modalidades">
-      <h1 id="titulo-modalidades">¿Qué es una imagen biomédica?</h1>
+      <h1 id="titulo-modalidades">Ejemplos</h1>
       <figure>
         <div className="imagen-modalidad"><img src={ruta + 'radiografia.jpg'} alt="Huesos de la mano izquierda en una radiografía frontal" /></div>
         <figcaption>Radiografía</figcaption>

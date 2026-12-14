@@ -1,0 +1,34 @@
+.termino-presion[data-activo="true"] {
+  color: #f4c969;
+}
+
+[data-tema="claro"] .termino-presion[data-activo="true"] {
+  color: #e65c00;
+}
+
+[data-tema="daltonismo"] .termino-presion[data-activo="true"] {
+  color: #aad9ff;
+}
+
+.portada.gruneisen {
+  padding: 2cqw 4cqw 0;
+  align-content: start;
+  text-align: center;
+}
+.portada.gruneisen h1 { margin: .3cqw 0 0; font-size: 2.4cqw; letter-spacing: normal; }
+.gruneisen table {
+  width: 76cqw;
+  margin: 2cqw auto 1cqw;
+  border-collapse: collapse;
+  font-size: 2.05cqw;
+  font-variant-numeric: tabular-nums;
+}
+
+.gruneisen th, .gruneisen td {
+  padding: .65cqw 1cqw;
+  border-bottom: 1px solid var(--secundario);
+}
+
+.gruneisen th:first-child { text-align: left; }
+.gruneisen tbody th { font-weight: 400; }
+.gruneisen p { margin: .3cqw 0; font-size: 1.55cqw; }

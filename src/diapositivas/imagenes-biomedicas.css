@@ -1,0 +1,26 @@
+.imagenes-biomedicas {
+  position: absolute;
+  inset: 12% 5% 15%;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  text-align: center;
+}
+.imagenes-biomedicas h1 { margin: 0; font-size: 3.8cqw; line-height: 1.1; }
+.proceso-imagen {
+  display: grid;
+  grid-template-columns: 1fr 5cqw 1fr 5cqw 1fr;
+  align-items: center;
+}
+.proceso-imagen > span { font-size: 3.6cqw; }
+.bloque-imagen {
+  height: 16cqw;
+  padding: 1.4cqw;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  border: max(1px, .15cqw) solid currentColor;
+  font-size: 2.45cqw;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.bloque-imagen ul { margin: .8cqw 0 0; padding-inline-start: 1.25em; text-align: left; font-size: 1.85cqw; }
