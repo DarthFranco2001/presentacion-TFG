@@ -65,5 +65,5 @@ export const diapositivas = [
   { id: 'ganglios', pasos: 5, componente: Ganglios },
   { id: 'metodo-dumani', pasos: 4, componente: MetodoDumani },
   { id: 'propuesta-inicial', pasos: 1, componente: PropuestaInicial },
-  { id: 'producto-directo-inverso', pasos: 3, componente: ProductoDirectoInverso },
+  { id: 'producto-directo-inverso', pasos: 1, componente: ProductoDirectoInverso },
 ] satisfies Diapositiva[]

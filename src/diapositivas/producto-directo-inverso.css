@@ -1,8 +1,10 @@
-.pdi .espectros-dumani { left: 41cqw; width: 57cqw; top: 8cqw; transition: none; }
+.pdi h1 { margin-top: 1.6cqw; }
+.pdi > p { margin: .5cqw 0 0; font-size: 2cqw; color: var(--secundario); }
+.pdi .espectros-dumani { left: 41cqw; width: 57cqw; top: 12.5cqw; transition: none; }
 .pdi .leyenda-dumani { font-size: 1.55cqw; }
 .formulacion-pdi {
   position: absolute;
-  top: 8cqw;
+  top: 12.5cqw;
   width: 41cqw;
   font: 3.35cqw/1.1 math, serif;
 }
@@ -47,6 +49,3 @@
 [data-tema="claro"] .directo-pdi { color: #b64500; }
 [data-tema="claro"] .inverso-pdi { color: #0065ac; }
 [data-tema="daltonismo"] .directo-pdi { color: #ffb34f; }
-@media (prefers-reduced-motion: no-preference) {
-  .pdi :is(g, div):is(.directo-pdi, .inverso-pdi) { animation: completar-dumani .55s both; }
-}
